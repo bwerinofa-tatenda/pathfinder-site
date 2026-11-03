@@ -202,6 +202,8 @@ const links = [
   .nav-toggle[aria-expanded='true'] .nav-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
 
   @media (max-width: 1120px) {
+    /* backdrop-filter would make the header the containing block of the fixed panel. */
+    .nav { backdrop-filter: none; background: var(--white); }
     .nav-toggle { display: block; }
     .nav-panel {
       position: fixed;
@@ -278,7 +280,9 @@ const links = [
     const button = item.querySelector<HTMLButtonElement>('[data-menu-button]')!;
     let timer = 0;
     button.addEventListener('click', () => {
-      const open = !item.classList.contains('is-open');
+      // A pointer click on desktop lands after hover has already opened the menu: keep it open.
+      const hovered = desktop.matches && item.matches(':hover');
+      const open = hovered || !item.classList.contains('is-open');
       closeAll(item);
       setMenu(item, open);
     });

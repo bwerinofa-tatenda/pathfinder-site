@@ -1,0 +1,21 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../config';
+---
+<LegalPage
+  title="Cookie notice"
+  description="Pathfinder Technologies does not use tracking or advertising cookies on this website."
+  lede="Short version: this website doesn't use cookies to track you, so there is no cookie banner to dismiss."
+>
+  <h2>What we use</h2>
+  <p>This site sets no cookies of its own, and it runs no analytics, advertising or social-media trackers. Its fonts are served from our own domain, so loading a page doesn't send your details to a font provider.</p>
+
+  <h2>Booking links</h2>
+  <p>If you follow a link to book a call through a scheduling service, that service may set its own cookies on its own site. Its cookie notice applies there.</p>
+
+  <h2>If this changes</h2>
+  <p>If we add analytics or any other cookie that isn't strictly necessary, we will update this notice first and ask for your consent before setting it.</p>
+
+  <h2>Questions</h2>
+  <p>Email <a href={`mailto:${site.email}`}>{site.email}</a>. See also our <a href="/privacy">privacy notice</a>.</p>
+</LegalPage>

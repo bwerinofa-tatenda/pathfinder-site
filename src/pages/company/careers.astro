@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site } from '../../config';
+
+const applyHref = `mailto:${site.email}?subject=${encodeURIComponent('Careers at Pathfinder Technologies')}`;
+
+const work = [
+  { title: 'Real problems', body: 'You’ll work on the processes that slow businesses down: invoices, onboarding, CRM, reporting and the data in between. Every project starts from a measured baseline.' },
+  { title: 'Build, not just advise', body: 'We design, build, test and support what we make, in Make, n8n, Airtable, Pipedrive and HubSpot, and in Python, C# and SQL when the job needs code.' },
+  { title: 'Flexible and remote', body: 'Our roles are flexible and remote-based, with time on site at a client when a workshop needs it.' },
+];
+
+const people = [
+  'Builders who have shipped automations or integrations, and looked after them afterwards',
+  'Developers comfortable with APIs, data and at least one of Python, C# or SQL',
+  'Consultants who can map a process with the people who run it, and explain the trade-offs plainly',
+  'People who take data protection seriously and write things down',
+];
+---
+<Base
+  title="Careers"
+  description="Careers at Pathfinder Technologies: flexible, remote-based roles building AI and automation for South African businesses."
+>
+  <PageHero
+    label="Careers at Pathfinder Technologies"
+    title="Build the automations growing businesses run on."
+    lede="We design and build AI and automation for South African businesses. If you like untangling messy processes and shipping things that work, we'd like to hear from you."
+    cta={false}
+  >
+    <div class="actions">
+      <a class="btn btn-primary" href={applyHref}>Email us about a role</a>
+      <a class="btn btn-secondary" href="/company/about">About Pathfinder</a>
+    </div>
+  </PageHero>
+
+  <section class="section is-white">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">The work</p>
+        <h2>What working here is like</h2>
+      </div>
+      <div class="grid" style="--min: 280px">
+        {work.map((w) => (
+          <article class="card">
+            <h3>{w.title}</h3>
+            <p>{w.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-paper">
+    <div class="wrap split">
+      <div class="section-head">
+        <p class="label">Who we look for</p>
+        <h2>Practical people who finish things</h2>
+      </div>
+      <ul class="people">{people.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section is-ink on-ink">
+    <div class="wrap split">
+      <div class="section-head">
+        <p class="label">How to apply</p>
+        <h2>Tell us what you've built</h2>
+      </div>
+      <div class="apply">
+        <p>We don't run a jobs board. Email us a short note about what you've built, a CV or LinkedIn profile, and the kind of work you want to do. We'll get in touch when there's a fit, for a current role or a future one.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={applyHref}>Email us about a role</a>
+        </div>
+        <p class="small">Or write to <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>. We use what you send only to consider you for a role, as set out in our <a class="text-link" href="/privacy">privacy notice</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .people { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .people li { padding: 20px 0 20px 34px; border-bottom: 1px solid var(--line-strong); font-size: var(--fs-md); line-height: 1.4; position: relative; }
+  .people li::before { content: ''; position: absolute; left: 4px; top: 30px; width: 14px; height: 2px; background: var(--purple); }
+  .apply { display: grid; gap: 24px; font-size: var(--fs-md); line-height: 1.55; color: var(--muted-dark); max-width: 60ch; }
+  .apply .small { font-size: var(--fs-sm); }
+</style>

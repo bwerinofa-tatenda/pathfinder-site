@@ -1,0 +1,31 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site, placeholder } from '../config';
+---
+<LegalPage
+  title="Terms of use"
+  description="The terms that apply when you use the Pathfinder Technologies website."
+  lede="The terms that apply when you use this website. Work we do for you is governed by the written agreement we sign with you, not by this page."
+>
+  <h2>About us</h2>
+  <p>This website is run by {site.legalName}, registration number <span class:list={[{ placeholder: !site.registrationNumber }]}>{placeholder(site.registrationNumber, 'registration number')}</span>, VAT number <span class:list={[{ placeholder: !site.vatNumber }]}>{placeholder(site.vatNumber, 'VAT number')}</span>, of <span class:list={[{ placeholder: !site.address }]}>{placeholder(site.address, 'business address')}</span>. You can contact us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+  <h2>Information on this site</h2>
+  <p>The content on this site is general information about our services. It isn't professional, legal or financial advice for your business. Figures shown in examples and in the ROI calculator are illustrations based on the numbers you enter or on stated assumptions; they are not quotes or promises of a result.</p>
+  <p>Prices on this site are starting prices, exclude VAT where it applies, and may change. The price for any engagement is the one agreed in writing before work starts.</p>
+
+  <h2>Our guarantee</h2>
+  <p>The AI Readiness Assessment guarantee described on this site applies as set out in the engagement agreement for that assessment. Where the two differ, the agreement applies.</p>
+
+  <h2>Using this site</h2>
+  <p>You may read, print and share pages from this site for your own information. You may not copy its content for commercial use, or try to disrupt or gain unauthorised access to the site.</p>
+
+  <h2>Links to other sites</h2>
+  <p>We link to other websites for convenience. We aren't responsible for their content or how they handle your information.</p>
+
+  <h2>Liability</h2>
+  <p>We take care to keep this site accurate and available, but we can't guarantee that it always will be. To the extent the law allows, we aren't liable for loss arising from your use of the site. Nothing in these terms limits rights you have under the Consumer Protection Act, 2008, or the Electronic Communications and Transactions Act, 2002, where they apply.</p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the law of the Republic of South Africa.</p>
+</LegalPage>

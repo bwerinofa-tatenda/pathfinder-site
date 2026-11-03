@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Page not found" description="The page you were looking for doesn't exist.">
+  <PageHero
+    label="404"
+    title="This page doesn’t exist."
+    lede="It may have moved, or the link may be mistyped. These are the pages most people are looking for."
+    cta={false}
+  >
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Go to the home page</a>
+      <a class="btn btn-secondary" href="/services">See services</a>
+      <a class="btn btn-secondary" href="/pricing">See pricing</a>
+    </div>
+  </PageHero>
+</Base>

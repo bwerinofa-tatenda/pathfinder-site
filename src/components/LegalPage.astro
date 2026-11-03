@@ -1,0 +1,18 @@
+---
+// Shell for the privacy, terms and cookies pages: a plain hero, a dated prose column.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import { site } from '../config';
+
+interface Props { title: string; description: string; lede: string }
+const { title, description, lede } = Astro.props;
+const updated = new Date(site.legalUpdated).toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={title} description={description}>
+  <PageHero label="Legal" title={title} lede={lede} cta={false} note={`Last updated ${updated}`} />
+  <section class="section is-white">
+    <div class="wrap">
+      <article class="prose"><slot /></article>
+    </div>
+  </section>
+</Base>

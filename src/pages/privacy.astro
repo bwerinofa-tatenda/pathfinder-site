@@ -1,0 +1,40 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site, placeholder } from '../config';
+---
+<LegalPage
+  title="Privacy notice"
+  description="How Pathfinder Technologies collects, uses and protects personal information under the Protection of Personal Information Act (POPIA)."
+  lede="What personal information we collect, why we collect it, and your rights under the Protection of Personal Information Act, 2013 (POPIA)."
+>
+  <h2>Who we are</h2>
+  <p>{site.legalName} is the responsible party for the personal information described in this notice. Registration number: <span class:list={[{ placeholder: !site.registrationNumber }]}>{placeholder(site.registrationNumber, 'registration number')}</span>. Address: <span class:list={[{ placeholder: !site.address }]}>{placeholder(site.address, 'business address')}</span>.</p>
+  <p>Our Information Officer is <span class:list={[{ placeholder: !site.informationOfficer }]}>{placeholder(site.informationOfficer, 'Information Officer name')}</span>, who can be reached at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>When you contact us or book a call:</strong> your name, company, work email, phone number if you give it, and what you tell us about your business.</li>
+    <li><strong>When you apply for a role:</strong> your CV or profile and anything else you choose to send.</li>
+    <li><strong>When we work for you:</strong> the business information and system access needed to deliver the engagement, as set out in our agreement with you.</li>
+  </ul>
+  <p>This website does not use analytics, advertising trackers or cookies that identify you. See our <a href="/cookies">cookie notice</a>.</p>
+
+  <h2>Why we use it</h2>
+  <p>We use your information to reply to you, to prepare for and hold a discovery call, to deliver work you have engaged us for, to consider you for a role, and to meet our legal obligations. We process it because you have asked us to, because it is needed for a contract with you, or because we have a legitimate interest in running our business. We don't sell personal information, and we don't use it for direct marketing without your consent.</p>
+
+  <h2>Who we share it with</h2>
+  <p>We share personal information only with service providers who help us run the business, such as our email and file-storage providers, and only as far as they need it. Some of these providers store data outside South Africa. Where they do, we use providers bound by laws or agreements that give a level of protection comparable to POPIA, as section 72 of the Act requires.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep enquiry and call details for up to 12 months after our last contact, unless you become a client. Client records are kept for as long as the engagement lasts and for as long afterwards as tax and other laws require. Applications are kept for up to 12 months so we can consider you for future roles, unless you ask us to delete them sooner.</p>
+
+  <h2>How we protect it</h2>
+  <p>We use access controls, multi-factor authentication, encryption in transit and the principle of least privilege on the systems we use and build. If we have reason to believe your personal information has been accessed without authorisation, we will notify you and the Information Regulator as POPIA requires.</p>
+
+  <h2>Your rights</h2>
+  <p>You may ask us what personal information we hold about you, ask us to correct or delete it, object to how we use it, or withdraw consent you have given. Email <a href={`mailto:${site.email}`}>{site.email}</a> and we will respond within a reasonable time.</p>
+  <p>If you are not satisfied with our response, you may complain to the Information Regulator (South Africa) at <a href="https://inforegulator.org.za">inforegulator.org.za</a>.</p>
+
+  <h2>Changes to this notice</h2>
+  <p>We will update this page if how we handle personal information changes. The date at the top shows when it was last revised.</p>
+</LegalPage>

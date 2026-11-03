@@ -32,7 +32,7 @@ export const industryList: (Industry & { steps: ReturnType<typeof approach> })[]
     description:
       'Automation and AI for South African MSPs, MSSPs, cyber security firms and tech companies: ticket triage, client onboarding, alert handling, compliance evidence and renewals.',
     h1: 'AI and automation for cyber security and technology firms',
-    lede: 'More clients, more alerts and more compliance evidence, without adding analysts at the same rate.',
+    lede: 'Take on more clients and protect your margin, without hiring engineers at the same rate.',
     context:
       'Managed service providers, security firms and technology companies run on a constant stream of tickets, alerts, onboarding tasks and renewals. Most of it follows rules, and most of it is still handled by skilled people who should be doing something harder.',
     pressures: [
@@ -73,9 +73,9 @@ export const industryList: (Industry & { steps: ReturnType<typeof approach> })[]
       },
     ],
     workflows: ['Alert enrichment and routing', 'Ticket classification and first-response drafting', 'New client set-up across PSA, CRM and documentation', 'Continuous compliance evidence collection', 'Licence reconciliation against billing', 'Security incident notification workflows', 'Monthly client reports generated automatically', 'Quote-to-contract automation'],
-    approachTitle: 'Secure by default, automated second.',
+    approachTitle: 'Secure by default, automated second',
     approachIntro: 'In a security business, the automation itself has to meet your own standards: least privilege, full logging and nothing irreversible without approval.',
-    closing: { title: 'Scale the service, not the headcount.', body: 'Tell us where your engineers lose the most time. We will show you which of it a workflow can take over.' },
+    closing: { title: 'Grow the client base, not the headcount', body: 'Tell us where your engineers lose the most time. We’ll show you what automating it is worth, and what it would cost.' },
     steps: approach('We look at ticket and alert volumes, onboarding effort, audit preparation and renewal tracking to find where engineering time is leaking.'),
   },
   {
@@ -84,7 +84,7 @@ export const industryList: (Industry & { steps: ReturnType<typeof approach> })[]
     description:
       'Automation and AI for South African financial advisers, wealth managers, brokers and finance teams: FICA onboarding, document collection, client reviews, approvals and reporting.',
     h1: 'AI and automation for financial services firms',
-    lede: 'Stronger compliance, less paperwork and a better experience for your clients.',
+    lede: 'Onboard clients faster, cut the cost of paperwork and stay inspection-ready, without adding staff.',
     context:
       'Financial advisers, wealth managers, insurance brokers and lenders work under close regulatory scrutiny. FICA due diligence, FAIS record-keeping and POPIA all add steps to every client interaction. Automation can take on the routine parts of that work while keeping a complete record of who did what.',
     pressures: [
@@ -125,11 +125,11 @@ export const industryList: (Industry & { steps: ReturnType<typeof approach> })[]
       },
     ],
     workflows: ['FICA document collection and tracking', 'Client onboarding across CRM and platforms', 'Annual review scheduling and pack preparation', 'Application data extraction', 'Approval routing by value', 'Commission and fee reconciliation', 'Board and management reporting packs', 'Client milestone notifications'],
-    approachTitle: 'Compliance first, automation second.',
+    approachTitle: 'Compliance first, automation second',
     approachIntro: 'In financial services, every automation has to be auditable, permissioned, secure and compatible with the systems you already run.',
     focus: {
       label: 'Finance teams',
-      title: 'Automating the finance function.',
+      title: 'Close the month in days, not weeks',
       intro: 'Finance teams lose days every month to work that follows the same rules each time. We automate three areas first.',
       items: [
         { title: 'Approvals', body: 'Route invoices and expenses by threshold, match invoices to purchase orders, check them against policy and flag duplicates before they reach the ledger.' },
@@ -138,7 +138,7 @@ export const industryList: (Industry & { steps: ReturnType<typeof approach> })[]
       ],
       outro: 'Every workflow keeps a full audit trail, so the time your team gets back does not cost you control.',
     },
-    closing: { title: 'Build an operating model that keeps up.', body: 'Ready to take the paperwork out of onboarding, reviews and back-office work? Start with a free call.' },
+    closing: { title: 'Serve more clients with the team you have', body: 'Tell us where onboarding, reviews and back-office work slow you down. We’ll show you what automating it is worth.' },
     steps: approach('We look at onboarding effort, review backlogs, re-keying between systems and reporting time to find the highest-return opportunities.'),
   },
   {
@@ -147,7 +147,7 @@ export const industryList: (Industry & { steps: ReturnType<typeof approach> })[]
     description:
       'Automation and AI for South African law firms and legal teams: matter intake, conflict checks, FICA, document assembly, billing and client updates.',
     h1: 'AI and automation for law firms',
-    lede: 'Less admin per matter, faster intake and more time for legal work.',
+    lede: 'More billable hours per fee earner, faster intake and invoices that go out on time.',
     context:
       'Attorneys and legal teams carry a heavy load of administration around the legal work itself: intake, conflict checks, FICA documents, drafting from precedents, time capture and billing. Much of it is predictable, and all of it has to be done carefully.',
     pressures: [
@@ -188,9 +188,9 @@ export const industryList: (Industry & { steps: ReturnType<typeof approach> })[]
       },
     ],
     workflows: ['Matter intake and conflict search', 'FICA collection for new clients', 'Engagement letter generation', 'Precedent-based first drafts', 'Contract summary and clause extraction', 'Time capture prompts', 'Debtor follow-up sequences', 'Client milestone updates'],
-    approachTitle: 'Confidentiality first, automation second.',
+    approachTitle: 'Confidentiality first, automation second',
     approachIntro: 'Every automation respects privilege and confidentiality, keeps data in places you control, and leaves legal judgement with a person.',
-    closing: { title: 'Give fee earners their time back.', body: 'Tell us where admin slows your matters down. We will show you what can be automated safely.' },
+    closing: { title: 'Turn admin hours into billable hours', body: 'Tell us where admin slows your matters down. We’ll show you what can be automated safely, and what it’s worth.' },
     steps: approach('We look at intake, document work, time capture and billing to find where fee-earner time is being lost.'),
   },
   {
@@ -240,9 +240,9 @@ export const industryList: (Industry & { steps: ReturnType<typeof approach> })[]
       },
     ],
     workflows: ['CV parsing and candidate record creation', 'Shortlist matching for consultant review', 'Interview booking and reminders', 'Candidate status updates on WhatsApp', 'Duplicate candidate clean-up', 'Reference check tracking', 'Offer and contract generation', 'Placement invoicing'],
-    approachTitle: 'People decide, automation does the rest.',
+    approachTitle: 'People decide, automation does the rest',
     approachIntro: 'Hiring decisions affect people’s lives, so we keep them with your consultants. Automation handles the scheduling, chasing and paperwork around them.',
-    closing: { title: 'Place more, chase less.', body: 'Tell us where candidates drop out of your process. We will show you where automation can keep them.' },
+    closing: { title: 'More placements, less chasing', body: 'Tell us where candidates drop out of your process. We’ll show you where automation can keep them, and what that’s worth in fees.' },
     steps: approach('We look at screening effort, scheduling delays, candidate drop-off and placement admin to find the biggest wins.'),
   },
 ];

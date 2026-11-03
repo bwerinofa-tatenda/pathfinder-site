@@ -4,37 +4,37 @@ export const services: NavItem[] = [
   {
     href: '/services/ai-readiness-assessment',
     title: 'AI Readiness Assessment',
-    blurb: 'Find out where automation pays before you build anything.',
+    blurb: 'See where AI will save you the most money, before you spend any.',
   },
   {
     href: '/services/ai-agents',
     title: 'AI Agents',
-    blurb: 'Agents that read, sort, draft and hand over, with a person in charge.',
+    blurb: 'Serve customers and process documents around the clock.',
   },
   {
     href: '/services/operational-automation',
     title: 'Operational Automation',
-    blurb: 'Take the repetitive admin out of approvals, onboarding and reporting.',
+    blurb: 'Cut the cost of admin across approvals, invoices and onboarding.',
   },
   {
     href: '/services/system-data-integration',
     title: 'System & Data Integration',
-    blurb: 'Connect the tools you already pay for, so data stops being re-keyed.',
+    blurb: 'Connect your tools, so data is typed once and reports are right.',
   },
   {
     href: '/services/secure-ai-implementation',
     title: 'Secure AI Implementation',
-    blurb: 'AI with POPIA, access control and audit trails designed in.',
+    blurb: 'Use AI productively without the POPIA risk.',
   },
   {
     href: '/services/sales-marketing',
     title: 'Sales & Marketing Automation',
-    blurb: 'Faster follow-up, cleaner CRM data and campaigns that go out on time.',
+    blurb: 'Faster follow-up, and more of your leads turned into revenue.',
   },
   {
     href: '/services/revenue-operations',
     title: 'Revenue Operations',
-    blurb: 'One view of revenue, from first enquiry to paid invoice.',
+    blurb: 'Revenue growth you can forecast, from first enquiry to paid invoice.',
   },
 ];
 
@@ -42,22 +42,22 @@ export const industries: NavItem[] = [
   {
     href: '/use-cases/cybersecurity-automation',
     title: 'Cyber Security & Technology',
-    blurb: 'Ticket triage, client onboarding and reporting for MSPs and tech firms.',
+    blurb: 'Grow your client base without growing your support desk.',
   },
   {
     href: '/use-cases/financial-services',
     title: 'Financial Services',
-    blurb: 'FICA onboarding, document collection and client reviews.',
+    blurb: 'Onboard clients faster, with FICA done right every time.',
   },
   {
     href: '/use-cases/legal-services',
     title: 'Legal Services',
-    blurb: 'Matter intake, conflict checks and document workflows.',
+    blurb: 'More billable hours, less time on intake and admin.',
   },
   {
     href: '/use-cases/recruitment',
     title: 'Recruitment',
-    blurb: 'Screening, interview scheduling and candidate updates.',
+    blurb: 'Place candidates faster, with less admin per placement.',
   },
 ];
 

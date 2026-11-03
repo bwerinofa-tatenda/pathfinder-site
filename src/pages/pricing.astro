@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
+import RoiCalculator from '../components/RoiCalculator.astro';
 import { bookingHref } from '../config';
 
 const plans = [
@@ -11,8 +12,8 @@ const plans = [
     name: 'AI Readiness Assessment',
     price: 'R5,000',
     unit: '',
-    for: 'For teams that know automation could help, but not where to start.',
-    items: ['Process reviews and workshops with your team', 'A return estimate for every opportunity', 'A prioritised roadmap and written report', 'Credited in full against your build'],
+    for: 'For owners who know automation could save money, but not where to start.',
+    items: ['Process reviews and workshops with your team', 'An ROI estimate in Rand for every opportunity', 'A roadmap ranked by return, delivered in about a week', 'Credited in full against your build'],
     link: { href: '/services/ai-readiness-assessment', label: 'See the assessment' },
     featured: true,
     guarantee: true,
@@ -22,8 +23,8 @@ const plans = [
     name: 'Design, build and deploy',
     price: 'R10,000',
     unit: '',
-    for: 'For teams that already know what they want automated.',
-    items: ['Deliverables and timeline agreed before we start', 'Paid in milestones', 'Success measure set before the build', 'Team training and a written playbook'],
+    for: 'For businesses that already know which process is costing them.',
+    items: ['Fixed price and timeline agreed before we start', 'Paid in milestones, as results are delivered', 'Hours saved or revenue gained, measured against a baseline', 'Team training and a written playbook'],
     link: { href: '/services', label: 'See services' },
   },
   {
@@ -31,8 +32,8 @@ const plans = [
     name: 'Revenue engine audit',
     price: 'R3,000',
     unit: '',
-    for: 'For B2B sales teams with a forecast they do not trust.',
-    items: ['One week, six areas of the revenue engine', 'A baseline score and a ranked list of gaps', 'Credited against the 90-day plan'],
+    for: 'For B2B sales teams with a forecast they don’t trust.',
+    items: ['One week, six areas of your revenue engine', 'Where deals and revenue are leaking, ranked', 'Credited against the 90-day plan'],
     link: { href: '/services/revenue-operations', label: 'See revenue operations' },
   },
   {
@@ -40,8 +41,8 @@ const plans = [
     name: 'Fractional AI lead',
     price: 'R2,000',
     unit: 'a month',
-    for: 'A senior AI lead on your team, part-time.',
-    items: ['AI roadmap and governance', 'Monthly review, with build time included', 'Monitoring, fixes and exception handling', 'Changes as your processes change'],
+    for: 'Senior AI leadership for a fraction of a full-time salary.',
+    items: ['AI roadmap and governance', 'Monthly ROI review, with build time included', 'Monitoring, fixes and exception handling', 'Changes as your business changes'],
     note: 'Support only: from R250 a month for monitoring and fixes on a live build.',
   },
 ];
@@ -102,10 +103,21 @@ const faq = {
   </section>
 
   <section class="section is-white">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">ROI calculator</p>
+        <h2>Set the price against what manual work costs you</h2>
+        <p>Put in your own numbers. Most first builds cost less than a few months of the time they give back.</p>
+      </div>
+      <RoiCalculator />
+    </div>
+  </section>
+
+  <section class="section is-paper">
     <div class="wrap split">
       <div class="section-head">
         <p class="label">FAQ</p>
-        <h2>Questions about price and process.</h2>
+        <h2>Frequently asked questions</h2>
         <p>Anything else, ask on the discovery call. It is free and there is no obligation.</p>
       </div>
       <div>
@@ -117,8 +129,8 @@ const faq = {
   </section>
 
   <CtaBand
-    title="Start with a discovery call."
-    body="Tell us which processes cost you the most time. On the call, we will tell you whether an assessment is worth it or whether to go straight to a build."
+    title="Start with a free discovery call"
+    body="Tell us which processes cost you the most. On the call, we’ll tell you where we’d expect the biggest return, and whether an assessment or a build is the right first step."
     secondary={null}
   />
 </Base>

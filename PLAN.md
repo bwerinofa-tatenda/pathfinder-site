@@ -2,16 +2,19 @@
 
 ## STATUS
 
-- **STATUS:** in progress (pages)
+- **STATUS:** complete, awaiting owner review
 - **LAST UPDATED:** 2026-11-03
 - **DONE:**
   - `7333a9a` scaffold: design system, nav, footer, logo, favicon, path-finding hero, homepage.
-  - (this commit) services index and 7 service pages, pricing, industries index and 4 industry
+  - `5dc4232` services index and 7 service pages, pricing, industries index and 4 industry
     pages, blog and guides routes, all 17 posts reviewed and published.
-- **NEXT:** about, careers and contact pages (outlines in `%SCRATCHPAD%\pages\company__*.txt`
-  and `contact.txt`), then the two SA landers, legal pages, 404 and `public/og.png`, then QA.
-- **RUNNING OUTSIDE THE TREE:** nothing. The DeepSeek batch finished; drafts were checked with
-  `%SCRATCHPAD%\drafts\check.py`, edited and copied into `src/content/blog/`.
+  - (this commit) outcome-led rewrite after owner feedback: new home page (ROI roadmap, tool
+    strip, ROI calculator), path-finding hero removed, services/industries/pricing/about copy
+    rewritten around revenue, cost and ROI; about, careers, contact, two SA landers, privacy,
+    terms, cookies, 404, og.png, DESIGN.md. QA: 43 pages build, 0 broken internal links, no
+    horizontal overflow at 375/768/1280/1920, menu and dropdowns checked on mobile and desktop.
+- **NEXT:** owner supplies the OPEN items below; then set `bookingUrl` and deploy.
+- **RUNNING OUTSIDE THE TREE:** nothing.
 - **DECIDED:**
   - Rebuild as a static Astro site with the old URLs, not a restyle of the scraped Next.js export.
     The scraped copy lives in three places per page (HTML, RSC payload, JS chunks) and belongs to
@@ -31,6 +34,13 @@
   - Case-study pages are dropped. UK landers are replaced by two SA landers.
   - Blog: 15 articles and 2 guides, drafted by DeepSeek v4.1 flash (max) from a strict brief,
     then reviewed and edited here.
+  - Copy follows the structure and approach of automaly.io (owner's reference), written fresh and
+    led by business outcomes: revenue, productivity, cost, ROI. No method or technical detail on
+    the home page.
 - **OPEN:**
-  - Email, company registration number, physical address, Information Officer name: owner to
-    supply. They are placeholders in `src/config.ts`.
+  - Email, domain, company registration number, VAT number, physical address, Information
+    Officer name, booking URL: owner to supply. They are placeholders in `src/config.ts`.
+  - Policy assumptions to confirm: clients own the builds, vendors bill subscriptions directly,
+    prices exclude VAT, remote anywhere in SA, assessment takes about a week, ongoing work is a
+    monthly bank of hours with no minimum term, 24-hour email reply, NDA available on request.
+  - Legal pages are drafts for a POPIA-aware reviewer, not legal advice.
