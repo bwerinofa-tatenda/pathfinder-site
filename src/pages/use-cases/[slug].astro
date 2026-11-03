@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Steps from '../../components/Steps.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { industryList } from '../../data/industries';
+
+export function getStaticPaths() {
+  return industryList.map((i) => ({ params: { slug: i.slug }, props: { i } }));
+}
+const { i } = Astro.props as { i: (typeof industryList)[number] };
+const others = industryList.filter((o) => o.slug !== i.slug);
+---
+<Base title={`AI & Automation for ${i.title}`} description={i.description}>
+  <PageHero label={i.title} title={i.h1} lede={i.lede} />
+
+  <section class="section is-paper">
+    <div class="wrap split">
+      <div class="section-head">
+        <p class="label">The problem</p>
+        <h2>The pressure grows with every client.</h2>
+        <p>{i.context}</p>
+      </div>
+      <div>
+        <ul class="pressures">{i.pressures.map((p) => <li>{p}</li>)}</ul>
+        <p class="consequence">{i.consequence}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-white">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">The solution</p>
+        <h2>{i.areasTitle}</h2>
+        <p>{i.areasIntro}</p>
+      </div>
+      <div class="areas">
+        {i.areas.map((a) => (
+          <article class="card area">
+            <h3>{a.title}</h3>
+            <p class="area-problem">{a.problem}</p>
+            <ul class="ticks">{a.items.map((t) => <li>{t}</li>)}</ul>
+            <p class="area-why"><strong>Why it matters.</strong> {a.why}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-ink">
+    <div class="wrap split">
+      <div class="section-head">
+        <p class="label">Example workflows</p>
+        <h2>Workflows we build.</h2>
+        <p>Each one is scoped, priced and measured before we start, and built in short cycles so you see it working early.</p>
+      </div>
+      <ul class="workflows">{i.workflows.map((w) => <li>{w}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section is-paper">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Our approach</p>
+        <h2>{i.approachTitle}</h2>
+        <p>{i.approachIntro}</p>
+      </div>
+      <Steps steps={i.steps} />
+    </div>
+  </section>
+
+  {i.focus && (
+    <section class="section is-white">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label">{i.focus.label}</p>
+          <h2>{i.focus.title}</h2>
+          <p>{i.focus.intro}</p>
+        </div>
+        <div class="grid" style="--min: 280px">
+          {i.focus.items.map((f) => (
+            <article class="card">
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+            </article>
+          ))}
+        </div>
+        <p class="focus-outro">{i.focus.outro}</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section is-white related">
+    <div class="wrap">
+      <div class="section-head"><p class="label">Other industries</p></div>
+      <ul class="related-list">
+        {others.map((o) => <li><a href={`/use-cases/${o.slug}`}>{o.title}</a></li>)}
+        <li><a href="/services">All services</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title={i.closing.title} body={i.closing.body} />
+</Base>
+
+<style>
+  .pressures { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .pressures li { padding: 18px 0 18px 34px; border-bottom: 1px solid var(--line-strong); font-size: var(--fs-md); line-height: 1.4; position: relative; }
+  .pressures li::before { content: ''; position: absolute; left: 4px; top: 28px; width: 14px; height: 2px; background: var(--orange); }
+  .consequence { margin-top: 28px; padding-left: 18px; border-left: 2px solid var(--ink); font-size: var(--fs-md); line-height: 1.5; max-width: 60ch; }
+  .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .area { display: flex; flex-direction: column; gap: 16px; }
+  .area-problem { color: var(--muted); }
+  .area .ticks { font-size: 0.9375rem; padding-top: 16px; border-top: 1px solid var(--line); }
+  .area-why { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+  .area-why strong { font-weight: 600; color: var(--purple); }
+  .workflows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+  .workflows li { position: relative; padding: 18px 0 18px 22px; border-bottom: 1px solid var(--line-dark); line-height: 1.4; }
+  .workflows li::before { content: ''; position: absolute; left: 0; top: 26px; width: 6px; height: 6px; background: var(--purple-on-dark); }
+  .focus-outro { margin-top: 24px; color: var(--muted); max-width: 64ch; }
+  .related .section-head { margin-bottom: 20px; }
+  .related-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .related-list a { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 0.9375rem; }
+  .related-list a:hover { border-color: var(--ink); }
+  @media (max-width: 860px) {
+    .areas, .workflows { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+interface Props { withoutTitle: string; without: string[]; withTitle: string; with: string[] }
+const { withoutTitle, without, withTitle, with: withItems } = Astro.props;
+---
+<div class="compare">
+  <div class="compare-col is-before">
+    <h3>{withoutTitle}</h3>
+    <ul class="ticks is-cross">{without.map((t) => <li>{t}</li>)}</ul>
+  </div>
+  <div class="compare-col is-after">
+    <h3>{withTitle}</h3>
+    <ul class="ticks">{withItems.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</div>
+
+<style>
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    overflow: hidden;
+  }
+  .compare-col { display: grid; align-content: start; gap: 22px; padding: clamp(24px, 3vw, 40px); }
+  .is-before { color: var(--muted); }
+  .is-before h3 { color: var(--ink); }
+  .is-after { border-left: 1px solid var(--line); background: linear-gradient(var(--purple-tint), var(--purple-tint)) top / 100% 3px no-repeat; }
+  @media (max-width: 760px) {
+    .compare { grid-template-columns: 1fr; }
+    .is-after { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>

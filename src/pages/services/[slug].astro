@@ -1,0 +1,152 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Compare from '../../components/Compare.astro';
+import Steps from '../../components/Steps.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { serviceList, type Service } from '../../data/services';
+import { bookingHref } from '../../config';
+
+export function getStaticPaths() {
+  return serviceList.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const others = serviceList.filter((o) => o.slug !== s.slug);
+---
+<Base title={s.title} description={s.description}>
+  <PageHero label={s.label} title={s.h1} lede={s.lede}>
+    <p class="price-line"><span class="label">From</span> <strong>{s.price.from}</strong> <span class="muted">{s.price.note}</span></p>
+  </PageHero>
+
+  <section class="section is-paper">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{s.problem.title}</h2>
+        <p>{s.problem.intro}</p>
+      </div>
+      <Compare withoutTitle={s.problem.withoutTitle} without={s.problem.without} withTitle={s.problem.withTitle} with={s.problem.with} />
+    </div>
+  </section>
+
+  <section class="section is-white">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{s.deliver.title}</h2>
+        <p>{s.deliver.intro}</p>
+      </div>
+      <div class="grid" style="--min: 320px">
+        {s.deliver.items.map((it) => (
+          <article class="card">
+            <h3>{it.title}</h3>
+            <p>{it.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-ink on-ink">
+    <div class="wrap split">
+      <div class="section-head">
+        <p class="label">Agreed before the build</p>
+        <h2>{s.measure.title}</h2>
+        <p>{s.measure.intro}</p>
+        <div class="actions"><a class="btn btn-primary" href={bookingHref}>Book a discovery call</a></div>
+      </div>
+      <dl class="measures">
+        {s.measure.items.map((m) => (
+          <div>
+            <dt>{m.title}</dt>
+            <dd>{m.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section is-paper">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{s.steps.title}</h2>
+        <p>{s.steps.intro}</p>
+      </div>
+      <Steps steps={s.steps.items} />
+    </div>
+  </section>
+
+  {s.extra && (
+    <section class="section is-white">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label">{s.extra.label}</p>
+          <h2>{s.extra.title}</h2>
+          <p>{s.extra.intro}</p>
+        </div>
+        <div class="grid" style={`--min: ${s.extra.items.length === 2 ? 420 : 260}px`}>
+          {s.extra.items.map((it) => (
+            <article class="card">
+              <h3>{it.title}</h3>
+              <p>{it.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class:list={['section', s.extra ? 'is-paper' : 'is-white']}>
+    <div class="wrap split">
+      <div class="section-head">
+        <h2>{s.audience.title}</h2>
+        <div class="actions"><a class="btn btn-secondary" href={bookingHref}>Sound familiar? Book a call</a></div>
+      </div>
+      <ul class="audience">
+        {s.audience.items.map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {s.faq && (
+    <section class="section is-white">
+      <div class="wrap split">
+        <div class="section-head">
+          <h2>Questions</h2>
+        </div>
+        <Faq items={s.faq} />
+      </div>
+    </section>
+  )}
+
+  <section class="section is-white related">
+    <div class="wrap">
+      <div class="section-head"><p class="label">Other services</p></div>
+      <ul class="related-list">
+        {others.map((o) => (
+          <li><a href={`/services/${o.slug}`}>{o.title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title={s.closing.title} body={s.closing.body} />
+</Base>
+
+<style>
+  .price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .price-line strong { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; }
+  .measures { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line-dark); }
+  .measures div { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line-dark); }
+  .measures dt { font-weight: 500; font-size: var(--fs-md); letter-spacing: -0.02em; line-height: 1.3; }
+  .measures dd { margin: 0; color: var(--muted-dark); }
+  .audience { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .audience li { padding: 20px 0 20px 34px; border-bottom: 1px solid var(--line-strong); font-size: var(--fs-md); line-height: 1.4; position: relative; }
+  .audience li::before { content: ''; position: absolute; left: 4px; top: 30px; width: 14px; height: 2px; background: var(--purple); }
+  .related .section-head { margin-bottom: 20px; }
+  .related-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .related-list a { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 0.9375rem; }
+  .related-list a:hover { border-color: var(--ink); }
+  @media (max-width: 640px) {
+    .measures div { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>

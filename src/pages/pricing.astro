@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { bookingHref } from '../config';
+
+const plans = [
+  {
+    tag: 'Start here',
+    name: 'AI Readiness Assessment',
+    price: 'R5,000',
+    unit: '',
+    for: 'For teams that know automation could help, but not where to start.',
+    items: ['Process reviews and workshops with your team', 'A return estimate for every opportunity', 'A prioritised roadmap and written report', 'Credited in full against your build'],
+    link: { href: '/services/ai-readiness-assessment', label: 'See the assessment' },
+    featured: true,
+    guarantee: true,
+  },
+  {
+    tag: 'Defined outcome',
+    name: 'Design, build and deploy',
+    price: 'R10,000',
+    unit: '',
+    for: 'For teams that already know what they want automated.',
+    items: ['Deliverables and timeline agreed before we start', 'Paid in milestones', 'Success measure set before the build', 'Team training and a written playbook'],
+    link: { href: '/services', label: 'See services' },
+  },
+  {
+    tag: 'Revenue operations',
+    name: 'Revenue engine audit',
+    price: 'R3,000',
+    unit: '',
+    for: 'For B2B sales teams with a forecast they do not trust.',
+    items: ['One week, six areas of the revenue engine', 'A baseline score and a ranked list of gaps', 'Credited against the 90-day plan'],
+    link: { href: '/services/revenue-operations', label: 'See revenue operations' },
+  },
+  {
+    tag: 'Ongoing',
+    name: 'Fractional AI lead',
+    price: 'R2,000',
+    unit: 'a month',
+    for: 'A senior AI lead on your team, part-time.',
+    items: ['AI roadmap and governance', 'Monthly review, with build time included', 'Monitoring, fixes and exception handling', 'Changes as your processes change'],
+    note: 'Support only: from R250 a month for monitoring and fixes on a live build.',
+  },
+];
+
+const faq = {
+  start: [
+    { q: 'Do we need an assessment before a build?', a: 'No. If you already know which process you want automated, we can scope and price the build straight away. The assessment is for teams that know automation could help but need to know where to start. Its fee is credited against any build we deliver for you.' },
+    { q: 'How does the guarantee work?', a: 'If the assessment does not identify at least five automation opportunities with a positive return, we refund the fee. An opportunity has a positive return when its measurable gain, such as time saved, less rework or faster cash collection, is greater than the cost of building and running it.' },
+    { q: 'What happens after the assessment?', a: 'You get a ranked list of opportunities and a recommended roadmap. If you go ahead, we agree the scope, price and success measure for the build before any work starts.' },
+    { q: 'Where do you work?', a: 'Anywhere in South Africa. Most of the work is done remotely, and workshops can be run on site by arrangement.' },
+  ],
+  builds: [
+    { q: 'How is a build priced and paid for?', a: 'Every build has a fixed scope and a fixed price, agreed in writing before we start, from R10,000. The price depends on the processes involved and the systems we connect. You pay in stages tied to delivery milestones.' },
+    { q: 'Do we need particular software?', a: 'Not usually. We work with what you already have and only recommend new tools where they clearly earn their place. Where a tool has a subscription, it is billed to you directly by the vendor, in your name.' },
+    { q: 'Who owns what you build?', a: 'You do. We build in accounts you own, document everything, and hand over the keys. You are never locked in to us.' },
+    { q: 'How do you measure success?', a: 'Against measures agreed before the build, such as hours saved, error rates, cycle times or response times. We take a baseline first so the change can be checked.' },
+    { q: 'Do your prices include VAT?', a: 'Prices on this page exclude VAT, which is added where it applies.' },
+  ],
+  ongoing: [
+    { q: 'What does the fractional AI lead include?', a: 'A senior lead who owns your AI roadmap and governance, a monthly review, build time each month, and support for everything we have built: monitoring, fixes, exception handling and changes. It starts from R2,000 a month. If you only need a live build kept running, support starts from R250 a month.' },
+    { q: 'Is there a minimum term?', a: 'No. Ongoing work is bought as a monthly bank of hours, paid in advance, and you can stop at the end of any month.' },
+  ],
+};
+---
+<Base
+  title="Pricing"
+  description="Fixed prices in Rand, agreed before we start. AI Readiness Assessment from R5,000, builds from R10,000, revenue engine audit from R3,000 and a fractional AI lead from R2,000 a month."
+>
+  <PageHero
+    label="Fixed prices, agreed upfront"
+    title="Pricing"
+    lede="Start with an assessment from R5,000, credited against your build, or go straight to a fixed-price build from R10,000. Whichever you choose, we agree how success will be measured before we start."
+    secondary={null}
+    note="Free 30-minute discovery call. No obligation."
+  />
+
+  <section class="section is-paper">
+    <div class="wrap">
+      <div class="plans">
+        {plans.map((p) => (
+          <article class:list={['plan', { 'is-featured': p.featured }]}>
+            <p class:list={['label', { 'is-orange': p.featured }]}>{p.tag}</p>
+            <h2 class="plan-name">{p.name}</h2>
+            <p class="plan-price"><span class="plan-from">from</span> {p.price}{p.unit && <span class="plan-unit"> {p.unit}</span>}</p>
+            <p class="plan-for">{p.for}</p>
+            <ul class="ticks">{p.items.map((i) => <li>{i}</li>)}</ul>
+            <div class="plan-foot">
+              {p.guarantee && <p class="plan-note"><strong>Guarantee:</strong> fee refunded if we find fewer than five opportunities with a positive return.</p>}
+              {p.note && <p class="plan-note">{p.note}</p>}
+              <a class:list={['btn', p.featured ? 'btn-primary' : 'btn-secondary']} href={bookingHref}>Book a discovery call</a>
+              {p.link && <a class="text-link" href={p.link.href}>{p.link.label}</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="plans-note">All prices exclude VAT where it applies. Third-party software subscriptions are billed to you by the vendor.</p>
+    </div>
+  </section>
+
+  <section class="section is-white">
+    <div class="wrap split">
+      <div class="section-head">
+        <p class="label">FAQ</p>
+        <h2>Questions about price and process.</h2>
+        <p>Anything else, ask on the discovery call. It is free and there is no obligation.</p>
+      </div>
+      <div>
+        <Faq title="Getting started" items={faq.start} />
+        <Faq title="Builds" items={faq.builds} />
+        <Faq title="Ongoing" items={faq.ongoing} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Start with a discovery call."
+    body="Tell us which processes cost you the most time. On the call, we will tell you whether an assessment is worth it or whether to go straight to a build."
+    secondary={null}
+  />
+</Base>
+
+<style>
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .plan.is-featured { border-color: var(--ink); box-shadow: inset 0 3px 0 var(--orange); }
+  .plan-name { font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.2; min-height: 2.4em; }
+  .plan-price { font-size: 2.5rem; font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
+  .plan-from, .plan-unit { font-size: 1rem; color: var(--muted); letter-spacing: 0; font-weight: 400; }
+  .plan-for { color: var(--muted); }
+  .plan .ticks { font-size: 0.9375rem; padding-top: 18px; border-top: 1px solid var(--line); }
+  .plan-foot { display: grid; gap: 14px; margin-top: auto; padding-top: 8px; justify-items: start; }
+  .plan-foot .btn { width: 100%; }
+  .plan-note { font-size: 0.875rem; color: var(--muted); }
+  .plan-note strong { color: var(--ink); font-weight: 600; }
+  .plans-note { margin-top: 24px; font-size: var(--fs-sm); color: var(--muted); }
+  @media (max-width: 1100px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .plans { grid-template-columns: 1fr; } }
+</style>

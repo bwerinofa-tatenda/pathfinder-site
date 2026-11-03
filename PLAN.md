@@ -2,16 +2,16 @@
 
 ## STATUS
 
-- **STATUS:** in progress (scaffold)
+- **STATUS:** in progress (pages)
 - **LAST UPDATED:** 2026-11-03
 - **DONE:**
-  - (none committed yet)
-- **NEXT:** build the design system (`src/styles/global.css`), the base layout, nav and footer,
-  then the homepage with the path-finding hero.
-- **RUNNING OUTSIDE THE TREE:** DeepSeek pilot draft. Report path:
-  `%SCRATCHPAD%\drafts\out\estimate-automation-payback.md`, log in `drafts\logs\`. Scope: one
-  article from `drafts\BRIEF.md` and `drafts\topics.tsv`. It reads no project files (cwd is the
-  drafts folder). Check: `ls drafts/out drafts/logs`.
+  - `7333a9a` scaffold: design system, nav, footer, logo, favicon, path-finding hero, homepage.
+  - (this commit) services index and 7 service pages, pricing, industries index and 4 industry
+    pages, blog and guides routes, all 17 posts reviewed and published.
+- **NEXT:** about, careers and contact pages (outlines in `%SCRATCHPAD%\pages\company__*.txt`
+  and `contact.txt`), then the two SA landers, legal pages, 404 and `public/og.png`, then QA.
+- **RUNNING OUTSIDE THE TREE:** nothing. The DeepSeek batch finished; drafts were checked with
+  `%SCRATCHPAD%\drafts\check.py`, edited and copied into `src/content/blog/`.
 - **DECIDED:**
   - Rebuild as a static Astro site with the old URLs, not a restyle of the scraped Next.js export.
     The scraped copy lives in three places per page (HTML, RSC payload, JS chunks) and belongs to

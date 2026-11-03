@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getPosts } from '../../lib/posts';
+
+const articles = await getPosts('article');
+const guides = await getPosts('guide');
+const categories = [...new Set(articles.map((p) => p.data.category))].sort();
+---
+<Base
+  title="Insights"
+  description="Practical articles on AI, automation, POPIA, CRM and finance operations for South African businesses."
+>
+  <PageHero
+    label="Insights"
+    title="Practical notes on AI and automation."
+    lede="How to decide what to automate, how to build it so it lasts, and how to stay on the right side of POPIA while you do it. Written for owners and managers of South African businesses."
+    cta={false}
+  />
+
+  <section class="section is-white">
+    <div class="wrap">
+      <a class="guides-band" href="/guides">
+        <p class="label">Guides</p>
+        <ul>{guides.map((g) => <li>{g.data.title}</li>)}</ul>
+        <span class="text-link">Read the guides</span>
+      </a>
+
+      <div class="filters" role="group" aria-label="Filter by topic" hidden>
+        <button type="button" class="chip" aria-pressed="true" data-cat="">All</button>
+        {categories.map((c) => <button type="button" class="chip" aria-pressed="false" data-cat={c}>{c}</button>)}
+      </div>
+
+      <div class="grid posts" style="--min: 300px">
+        {articles.map((p) => <div data-cat={p.data.category}><PostCard post={p} /></div>)}
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-count></p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Want this applied to your business?"
+    body="Book a free call. We will look at how your work moves today and tell you where automation would pay first."
+  />
+</Base>
+
+<style>
+  .guides-band {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 16px 32px;
+    align-items: center;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--white);
+    text-decoration: none;
+  }
+  .guides-band ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; font-weight: 500; }
+  .guides-band .text-link { color: var(--white); }
+  .guides-band:hover .text-link { color: var(--purple-on-dark); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .chip {
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .posts > div { display: grid; }
+  .posts > div[hidden] { display: none; }
+  @media (max-width: 760px) { .guides-band { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.filters');
+  const items = [...document.querySelectorAll<HTMLElement>('.posts > [data-cat]')];
+  const status = document.querySelector<HTMLElement>('[data-count]');
+  if (bar) {
+    bar.hidden = false;
+    const chips = [...bar.querySelectorAll<HTMLButtonElement>('.chip')];
+    const apply = (cat: string) => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
+      let shown = 0;
+      items.forEach((el) => { el.hidden = !!cat && el.dataset.cat !== cat; if (!el.hidden) shown++; });
+      if (status) status.textContent = `${shown} article${shown === 1 ? '' : 's'} shown`;
+    };
+    bar.addEventListener('click', (e) => {
+      const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip');
+      if (chip) apply(chip.dataset.cat ?? '');
+    });
+  }
+</script>
