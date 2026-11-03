@@ -1,0 +1,310 @@
+---
+import Base from '../layouts/Base.astro';
+import PathfinderMap from '../components/PathfinderMap.astro';
+import Steps from '../components/Steps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PostCard from '../components/PostCard.astro';
+import { bookingHref } from '../config';
+import { getPosts } from '../lib/posts';
+
+const latest = (await getPosts()).slice(0, 3);
+
+const problems = [
+  {
+    title: 'Workarounds become the process',
+    body: 'Spreadsheets and copy-paste fill the gaps between your systems. Automate on top of them and you get the same mess, only faster.',
+  },
+  {
+    title: 'Every new tool adds a seam',
+    body: 'Each app brings another login, another export and another place for data to go stale. Nobody owns the joins between them.',
+  },
+  {
+    title: 'Busy is not the same as productive',
+    body: 'Software gets bought, half used and renewed. With no baseline measured, nobody can say what any of it returned.',
+  },
+  {
+    title: 'AI is already in use, unmanaged',
+    body: 'Staff paste customer details into free AI tools to save time. Without a policy and safeguards, that is a POPIA problem in waiting.',
+  },
+];
+
+const builds = [
+  {
+    href: '/services/revenue-operations',
+    title: 'A CRM that fills itself in',
+    body: 'Deals created from enquiries, emails logged, follow-ups scheduled and stale deals flagged, so the pipeline you see is the pipeline you have.',
+  },
+  {
+    href: '/services/sales-marketing',
+    title: 'Follow-up that never slips',
+    body: 'Every enquiry answered in minutes, every quote chased on schedule, and campaigns that go out on time without anyone babysitting them.',
+  },
+  {
+    href: '/services/operational-automation',
+    title: 'Admin that runs itself',
+    body: 'Supplier invoices, approvals, onboarding packs and month-end reports handled by workflows, with people only where judgement is needed.',
+  },
+  {
+    href: '/services/system-data-integration',
+    title: 'Systems that talk to each other',
+    body: 'Your CRM, accounting package, spreadsheets and inboxes connected, so information is entered once and is correct everywhere.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Assess',
+    body: 'We review how work actually moves through your business: the processes, the systems and the data. Every opportunity gets a cost, a value and a risk.',
+    output: 'Opportunities mapped and sized',
+  },
+  {
+    title: 'Prioritise',
+    body: 'You get a roadmap ranked by return and effort, with the order of work, the scope of each build and what success will be measured against.',
+    output: 'Roadmap ranked by return',
+  },
+  {
+    title: 'Build and test',
+    body: 'We build into the tools you already use, connect what needs connecting, and test against real cases before anything goes live.',
+    output: 'Integrated and tested',
+  },
+  {
+    title: 'Improve',
+    body: 'Processes change and so should the automations. We monitor, fix and extend what we built, and look for the next opportunity.',
+    output: 'Measured month by month',
+  },
+];
+
+const tools = ['Make', 'n8n', 'Zapier', 'Airtable', 'Pipedrive', 'HubSpot', 'Xero', 'Sage', 'Microsoft 365', 'Google Workspace', 'WhatsApp Business', 'Python', 'C#', 'SQL'];
+---
+<Base
+  title="AI & Automation Consultants for South African Businesses"
+  description="Pathfinder Technologies finds the work in your business that a system should be doing, shows you what it is worth in Rand, and builds it. Fixed prices, POPIA-aware, South African."
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="label">AI and automation for South African businesses</p>
+        <h1>Scale the business, not the admin.</h1>
+        <p class="lede">
+          We find the work in your business that a system should be doing, put a Rand value on it, then build it.
+          Start with a fixed-fee assessment or go straight to a build.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
+          <a class="btn btn-secondary" href="/pricing">See pricing</a>
+        </div>
+        <p class="actions-note">Free 30-minute call, no obligation. We take on a limited number of new clients each month.</p>
+      </div>
+      <div class="hero-map">
+        <PathfinderMap />
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-paper">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Why it gets harder</p>
+        <h2>Growth adds work faster than it adds people.</h2>
+        <p>
+          The processes that worked at ten staff start to creak at forty. Effort goes up, visibility goes down,
+          and what used to be quick becomes the thing everyone waits on.
+        </p>
+      </div>
+      <div class="grid" style="--min: 260px">
+        {problems.map((p) => (
+          <article class="card">
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </article>
+        ))}
+      </div>
+      <div class="problem-foot">
+        <p>The AI Readiness Assessment finds these problems in your business and puts a Rand value on fixing each one.</p>
+        <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-white">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">What we build</p>
+        <h2>Four places automation pays first.</h2>
+        <p>These are the usual first wins for a growing business. Each one links to the service that covers it.</p>
+      </div>
+      <div class="grid builds" style="--min: 270px">
+        {builds.map((b) => (
+          <a class="card" href={b.href}>
+            <h3>{b.title}</h3>
+            <p>{b.body}</p>
+            <span class="card-foot text-link">How it works</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-paper">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">How a project runs</p>
+        <h2>Four steps, in this order.</h2>
+        <p>Nothing gets built before it has been measured, and nothing goes live before it has been tested on your real work.</p>
+      </div>
+      <Steps steps={steps} />
+    </div>
+  </section>
+
+  <section class="section is-white">
+    <div class="wrap split stack-tools">
+      <div class="section-head">
+        <p class="label">Tools and skills</p>
+        <h2>Certified where it counts, code where it doesn't fit.</h2>
+        <p>
+          We hold Make, Airtable and Pipedrive certifications, and we write Python, C# and SQL when a no-code tool
+          is the wrong answer. We build in your accounts, so you own everything we make.
+        </p>
+      </div>
+      <ul class="tools" aria-label="Tools we work with">
+        {tools.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section is-ink on-ink assessment">
+    <div class="wrap split">
+      <div class="section-head">
+        <p class="label">Start here</p>
+        <h2>The AI Readiness Assessment.</h2>
+        <p>
+          A fixed-fee review of your processes, systems and data. You get a ranked list of what to automate, what each
+          item is worth, and a plan for the build. If you go ahead, the fee is credited against it.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
+          <a class="btn btn-secondary" href="/services/ai-readiness-assessment">See the assessment</a>
+        </div>
+      </div>
+      <div class="assess-card">
+        <p class="assess-price"><span>from</span> R5,000</p>
+        <ul class="ticks">
+          <li>Workshops with the people who do the work</li>
+          <li>A return estimate for every opportunity</li>
+          <li>A prioritised roadmap and written report</li>
+          <li>Credited in full against your build</li>
+          <li>Your discovery call is with our CTO, not a salesperson</li>
+        </ul>
+        <p class="assess-guarantee">
+          <span class="label is-orange">Guarantee</span>
+          If we can't find at least five automation opportunities that pay for themselves, you get the fee back.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="section is-white">
+      <div class="wrap">
+        <div class="section-head head-row">
+          <div>
+            <p class="label">Insights</p>
+            <h2>Practical reading for operators.</h2>
+          </div>
+          <a class="text-link" href="/blog">All articles</a>
+        </div>
+        <div class="grid" style="--min: 300px">
+          {latest.map((p) => <PostCard post={p} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { padding: clamp(40px, 6vw, 88px) 0 clamp(56px, 7vw, 104px); }
+  .hero-grid {
+    display: grid;
+    gap: clamp(40px, 5vw, 72px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+  }
+  .hero-copy { display: grid; gap: 26px; justify-items: start; }
+  .hero h1 { font-size: var(--fs-3xl); max-width: 11ch; }
+  .hero .lede { max-width: 46ch; }
+  .hero .actions-note { margin-top: -10px; max-width: 46ch; }
+  .hero-map { height: clamp(420px, 44vw, 600px); }
+
+  .problem-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line-strong);
+  }
+  .problem-foot p { font-size: var(--fs-md); max-width: 52ch; line-height: 1.45; }
+
+  .stack-tools { align-items: center; }
+  .stack-tools .section-head { margin-bottom: 0; }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tools li {
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .assessment .section-head { margin-bottom: 0; gap: 24px; }
+  .assessment .actions { margin-top: 8px; }
+  .assess-card {
+    display: grid;
+    gap: 28px;
+    padding: clamp(28px, 3vw, 40px);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius);
+    background: var(--ink-raised);
+  }
+  .assess-price {
+    font-size: var(--fs-2xl);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .assess-price span { font-size: var(--fs-md); color: var(--muted-dark); letter-spacing: 0; margin-right: 6px; }
+  .assess-guarantee {
+    display: grid;
+    gap: 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-dark);
+    color: var(--muted-dark);
+    font-size: var(--fs-sm);
+  }
+
+  .head-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    max-width: none;
+  }
+  .head-row > div { display: grid; gap: 20px; }
+
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-map { height: 420px; }
+  }
+</style>

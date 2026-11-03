@@ -1,0 +1,29 @@
+---
+export interface QA { q: string; a: string }
+interface Props { items: QA[]; title?: string }
+const { items, title } = Astro.props;
+---
+<div class="faq-group">
+  {title && <h3 class="faq-title">{title}</h3>}
+  <div class="faq">
+    {items.map((it) => (
+      <details>
+        <summary>{it.q}</summary>
+        <div class="faq-body"><p set:html={it.a} /></div>
+      </details>
+    ))}
+  </div>
+</div>
+
+<style>
+  .faq-group + .faq-group { margin-top: 48px; }
+  .faq-title {
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>

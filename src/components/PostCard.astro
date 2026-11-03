@@ -1,0 +1,44 @@
+---
+import PostCover from './PostCover.astro';
+import { postUrl, readingMinutes, formatDate, type Post } from '../lib/posts';
+
+interface Props { post: Post; headingLevel?: 'h2' | 'h3' }
+const { post, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+<a class="post-card" href={postUrl(post)}>
+  <PostCover slug={post.id} dark={post.data.kind === 'guide'} class="post-cover" />
+  <div class="post-body">
+    <p class="label">{post.data.category}</p>
+    <Heading class="post-title">{post.data.title}</Heading>
+    <p class="post-desc">{post.data.description}</p>
+    <p class="post-meta">
+      <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{formatDate(post.data.pubDate)}</time>,
+      {readingMinutes(post)} min read
+    </p>
+  </div>
+</a>
+
+<style>
+  .post-card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    text-decoration: none;
+    transition: border-color 0.15s;
+  }
+  .post-card:hover { border-color: var(--ink); }
+  .post-card :global(.post-cover) {
+    width: 100%;
+    aspect-ratio: 600 / 300;
+    height: auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .post-body { display: grid; align-content: start; gap: 12px; padding: 24px; }
+  .post-title { font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.25; }
+  .post-desc { color: var(--muted); font-size: var(--fs-sm); }
+  .post-meta { color: var(--muted); font-size: 0.8125rem; margin-top: 4px; }
+</style>

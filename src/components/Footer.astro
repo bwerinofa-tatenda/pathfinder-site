@@ -1,0 +1,107 @@
+---
+import Logo from './Logo.astro';
+import { services, industries } from '../data/nav';
+import { site } from '../config';
+
+const year = new Date().getFullYear();
+const cols = [
+  { title: 'Services', links: services.map(({ href, title }) => ({ href, title })) },
+  { title: 'Industries', links: industries.map(({ href, title }) => ({ href, title })) },
+  {
+    title: 'Company',
+    links: [
+      { href: '/company/about', title: 'About' },
+      { href: '/pricing', title: 'Pricing' },
+      { href: '/company/careers', title: 'Careers' },
+      { href: '/contact', title: 'Contact' },
+    ],
+  },
+  {
+    title: 'Insights',
+    links: [
+      { href: '/blog', title: 'Blog' },
+      { href: '/guides', title: 'Guides' },
+      { href: '/ai-audit-south-africa', title: 'AI audit' },
+      { href: '/automation-agency-south-africa', title: 'Automation agency' },
+    ],
+  },
+];
+const facts = [
+  site.registrationNumber && `Reg. no. ${site.registrationNumber}`,
+  site.vatNumber && `VAT no. ${site.vatNumber}`,
+  site.address,
+].filter(Boolean);
+---
+<footer class="footer is-ink on-ink">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <Logo tone="white" />
+        <p>AI and automation for South African businesses. We find the work worth automating, then build it.</p>
+        <a class="footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <div class="footer-cols">
+        {cols.map((c) => (
+          <nav aria-label={c.title}>
+            <p class="label">{c.title}</p>
+            <ul>
+              {c.links.map((l) => <li><a href={l.href}>{l.title}</a></li>)}
+            </ul>
+          </nav>
+        ))}
+      </div>
+    </div>
+    <div class="footer-base">
+      <p>© {year} {site.legalName}{facts.length > 0 && <>. {facts.join('. ')}</>}</p>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/cookies">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding: clamp(64px, 8vw, 104px) 0 32px; }
+  .footer-top {
+    display: grid;
+    gap: 56px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  }
+  .footer-brand { display: grid; gap: 20px; align-content: start; max-width: 340px; }
+  .footer-brand p { color: var(--muted-dark); }
+  .footer-mail { color: var(--white); text-underline-offset: 4px; }
+  .footer-cols {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .footer-cols ul,
+  .footer-base ul { list-style: none; margin: 0; padding: 0; }
+  .footer-cols ul { display: grid; gap: 10px; margin-top: 18px; }
+  .footer-cols a,
+  .footer-base a {
+    color: var(--muted-dark);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .footer-cols a:hover,
+  .footer-base a:hover { color: var(--white); }
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-dark);
+    color: var(--muted-dark);
+    font-size: 0.875rem;
+  }
+  .footer-base ul { display: flex; gap: 20px; }
+  @media (max-width: 960px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

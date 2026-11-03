@@ -1,0 +1,68 @@
+---
+// A process drawn as a route: numbered stops on one line. Use only for real sequences.
+export interface Step { title: string; body: string; output?: string }
+interface Props { steps: Step[] }
+const { steps } = Astro.props;
+---
+<ol class="steps" style={`--count: ${steps.length}`}>
+  {steps.map((s, i) => (
+    <li class="step">
+      <span class="step-stop" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <h3>{s.title}</h3>
+      <p>{s.body}</p>
+      {s.output && <p class="step-out label">{s.output}</p>}
+    </li>
+  ))}
+</ol>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    gap: 0;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--purple) 70%, var(--line));
+  }
+  .step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding-right: clamp(16px, 2.5vw, 40px);
+  }
+  .step-stop {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 12px;
+    border: 2px solid var(--purple);
+    border-radius: 50%;
+    background: var(--white);
+    font: 500 0.8125rem/1 var(--font-mono);
+    color: var(--purple);
+  }
+  .step:last-child .step-stop { border-color: var(--orange); background: var(--orange); color: var(--ink); }
+  :global(.is-paper) .step-stop { background: var(--paper); }
+  :global(.is-paper) .step:last-child .step-stop { background: var(--orange); }
+  .step p { color: var(--muted); }
+  .step .step-out { color: var(--ink); margin-top: 4px; }
+
+  @media (max-width: 860px) {
+    .steps { grid-template-columns: 1fr; gap: 32px; }
+    .steps::before { top: 20px; bottom: 20px; left: 20px; right: auto; width: 2px; height: auto; background: var(--purple); }
+    .step { padding: 0 0 0 64px; }
+    .step-stop { position: absolute; left: 0; top: -8px; margin: 0; }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import { bookingHref } from '../config';
+
+interface Props {
+  title?: string;
+  body?: string;
+  guarantee?: boolean;
+  secondary?: { href: string; label: string } | null;
+}
+const {
+  title = 'Tell us which work eats your week.',
+  body = "Book a free 30-minute call. We'll tell you, on the call, whether an assessment is worth it or whether you can go straight to a build.",
+  guarantee = true,
+  secondary = { href: '/pricing', label: 'See pricing' },
+} = Astro.props;
+---
+<section class="cta is-ink on-ink">
+  <div class="wrap cta-inner">
+    <div class="cta-copy">
+      <h2>{title}</h2>
+      <p class="lede">{body}</p>
+    </div>
+    <div class="cta-side">
+      <div class="actions">
+        <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
+        {secondary && <a class="btn btn-secondary" href={secondary.href}>{secondary.label}</a>}
+      </div>
+      {guarantee && (
+        <p class="cta-guarantee">
+          <span class="label is-orange">Our guarantee</span>
+          If the AI Readiness Assessment finds fewer than five automation opportunities that pay for themselves, you get the fee back.
+        </p>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding-block: clamp(72px, 8vw, 120px); border-bottom: 1px solid var(--line-dark); }
+  .cta-inner {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+  }
+  .cta-copy { display: grid; gap: 20px; }
+  .cta-copy h2 { font-size: var(--fs-2xl); max-width: 14ch; }
+  .cta-side { display: grid; gap: 28px; }
+  .cta-guarantee {
+    display: grid;
+    gap: 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-dark);
+    color: var(--muted-dark);
+    font-size: var(--fs-sm);
+  }
+  @media (max-width: 860px) {
+    .cta-inner { grid-template-columns: 1fr; }
+  }
+</style>
