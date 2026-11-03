@@ -1,12 +1,33 @@
 ---
-// The mark is the existing logo-icon.svg, reproduced exactly; only the wordmark is set in type.
+// The robot mark, redrawn as a vector from LogoMakr-5ta5tw.png. public/logo-icon.svg holds the
+// same shapes. On dark backgrounds the outer stop lifts from #000699 so the edges stay visible.
 interface Props { tone?: 'ink' | 'white' }
 const { tone = 'ink' } = Astro.props;
+const id = `robot-${tone}`;
+const edge = tone === 'white' ? '#4d54ff' : '#000699';
 ---
 <a href="/" class:list={['logo', `tone-${tone}`]} aria-label="Pathfinder Technologies, home">
-  <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true">
-    <rect width="48" height="48" rx="12" fill="#6D28D9" />
-    <path d="M27 8 L14 27 h8 l-3 13 13-19h-8z" fill="#F6871E" stroke="#F6871E" stroke-width="1.5" stroke-linejoin="round" />
+  <svg width="35" height="34" viewBox="0 0 90 88" aria-hidden="true">
+    <defs>
+      <radialGradient id={id} cx="47" cy="46" r="50" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#F91D8A" />
+        <stop offset="0.45" stop-color="#A200D4" />
+        <stop offset="1" stop-color={edge} />
+      </radialGradient>
+    </defs>
+    <g fill={`url(#${id})`}>
+      <rect x="22" y="0" width="46" height="25" rx="3" />
+      <rect x="0" y="31" width="13" height="32" rx="2" />
+      <rect x="77" y="31" width="13" height="32" rx="2" />
+      <rect x="13" y="34" width="64" height="9" />
+      <rect x="20" y="33" width="50" height="31" rx="2" />
+      <rect x="29" y="63" width="9" height="11" />
+      <rect x="17" y="73" width="21" height="13" rx="2" />
+      <rect x="52" y="63" width="9" height="11" />
+      <rect x="52" y="73" width="21" height="13" rx="2" />
+    </g>
+    <circle cx="35" cy="12.5" r="5.5" fill="#fff" />
+    <circle cx="55" cy="12.5" r="5.5" fill="#fff" />
   </svg>
   <span class="logo-word">Pathfinder<span class="logo-sub"> Technologies</span></span>
 </a>
@@ -15,16 +36,16 @@ const { tone = 'ink' } = Astro.props;
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
     text-decoration: none;
     color: var(--ink);
   }
   .logo.tone-white { color: var(--white); }
   .logo-word {
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
     line-height: 1;
   }
-  .logo-sub { font-weight: 400; }
+  .logo-sub { font-weight: 700; }
 </style>

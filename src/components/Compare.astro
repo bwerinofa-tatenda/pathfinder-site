@@ -25,7 +25,7 @@ const { withoutTitle, without, withTitle, with: withItems } = Astro.props;
   .compare-col { display: grid; align-content: start; gap: 22px; padding: clamp(24px, 3vw, 40px); }
   .is-before { color: var(--muted); }
   .is-before h3 { color: var(--ink); }
-  .is-after { border-left: 1px solid var(--line); background: linear-gradient(var(--purple-tint), var(--purple-tint)) top / 100% 3px no-repeat; }
+  .is-after { border-left: 1px solid var(--line); background: linear-gradient(var(--accent-tint), var(--accent-tint)) top / 100% 3px no-repeat; }
   @media (max-width: 760px) {
     .compare { grid-template-columns: 1fr; }
     .is-after { border-left: 0; border-top: 1px solid var(--line); }

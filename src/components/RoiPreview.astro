@@ -63,7 +63,11 @@ const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
     border-radius: var(--radius);
     overflow: hidden;
     text-align: left;
+    color: var(--ink);
   }
+  /* The panel is a light surface even inside a dark hero. */
+  .roi .label { color: var(--muted); }
+  .roi .label::before { background: var(--accent); }
   .roi-head {
     display: flex;
     justify-content: space-between;
@@ -96,7 +100,7 @@ const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
   .roi-bar {
     height: 6px;
     border-radius: 3px;
-    background: var(--purple-tint);
+    background: var(--accent-tint);
     position: relative;
     overflow: hidden;
   }
@@ -105,7 +109,7 @@ const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
     position: absolute;
     inset: 0;
     width: calc(var(--w) * 100%);
-    background: var(--purple);
+    background: var(--brand-gradient);
     border-radius: inherit;
     transform-origin: left;
   }

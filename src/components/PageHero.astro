@@ -18,7 +18,7 @@ const {
   note,
 } = Astro.props;
 ---
-<section class="page-hero">
+<section class="page-hero is-ink on-ink">
   <div class="wrap page-hero-inner">
     {label && <p class="label">{label}</p>}
     <h1>{title}</h1>
@@ -37,18 +37,18 @@ const {
 </section>
 
 <style>
-  /* The dot grid echoes the home hero, fading out behind the text. */
+  /* Navy with the logo's glow; the dot grid echoes the home hero, fading out behind the text. */
   .page-hero {
     position: relative;
     padding: clamp(56px, 8vw, 112px) 0 clamp(56px, 7vw, 96px);
-    border-bottom: 1px solid var(--line);
+    background: var(--brand-glow), var(--navy);
     overflow: hidden;
   }
   .page-hero::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle, var(--line-strong) 1px, transparent 1.4px) 12px 12px / 24px 24px;
+    background: radial-gradient(circle, rgba(217, 155, 255, 0.28) 1px, transparent 1.4px) 12px 12px / 24px 24px;
     -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 90%);
     mask-image: linear-gradient(90deg, transparent 40%, #000 90%);
     pointer-events: none;

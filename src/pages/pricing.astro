@@ -84,7 +84,7 @@ const faq = {
       <div class="plans">
         {plans.map((p) => (
           <article class:list={['plan', { 'is-featured': p.featured }]}>
-            <p class:list={['label', { 'is-orange': p.featured }]}>{p.tag}</p>
+            <p class:list={['label', { 'is-cta': p.featured }]}>{p.tag}</p>
             <h2 class="plan-name">{p.name}</h2>
             <p class="plan-price"><span class="plan-from">from</span> {p.price}{p.unit && <span class="plan-unit"> {p.unit}</span>}</p>
             <p class="plan-for">{p.for}</p>
@@ -150,7 +150,7 @@ const faq = {
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
-  .plan.is-featured { border-color: var(--ink); box-shadow: inset 0 3px 0 var(--orange); }
+  .plan.is-featured { border-color: var(--ink); box-shadow: inset 0 3px 0 var(--cta); }
   .plan-name { font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.2; min-height: 2.4em; }
   .plan-price { font-size: 2.5rem; font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
   .plan-from, .plan-unit { font-size: 1rem; color: var(--muted); letter-spacing: 0; font-weight: 400; }

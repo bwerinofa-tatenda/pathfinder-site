@@ -43,12 +43,12 @@ for (let tries = 0; tries < 120 && blocks.length < 5; tries++) {
   if (!clash && !onRoute(x, y, w, h)) blocks.push({ x, y, w, h });
 }
 
-const bg = dark ? '#1f1f1f' : '#f5f5f5';
-const dot = dark ? '#3a3a3a' : '#d6d6d6';
-const blockFill = dark ? '#282828' : '#ffffff';
-const blockLine = dark ? '#3a3a3a' : '#e1e1e1';
-const route = dark ? '#b69cf5' : '#6d28d9';
-const startFill = dark ? '#ffffff' : '#1f1f1f';
+const bg = dark ? '#0e0b2b' : '#f6f4fb';
+const dot = dark ? '#2e2a5a' : '#d3cde3';
+const blockFill = dark ? '#1a1640' : '#ffffff';
+const blockLine = dark ? '#2e2a5a' : '#e6e2f0';
+const route = dark ? '#d99bff' : '#a200d4';
+const startFill = dark ? '#ffffff' : '#16132f';
 const [sx, sy] = pts[0];
 const [ex, ey] = pts[pts.length - 1];
 const patternId = `dots-${slug}`;
@@ -67,6 +67,6 @@ const patternId = `dots-${slug}`;
   <path d={d} fill="none" stroke={route} stroke-opacity="0.14" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
   <path d={d} fill="none" stroke={route} stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
   <rect x={snap(sx) - 6} y={snap(sy) - 6} width="12" height="12" fill={startFill} />
-  <circle cx={snap(ex)} cy={snap(ey)} r="11" fill="#fa7e11" fill-opacity="0.2" />
-  <circle cx={snap(ex)} cy={snap(ey)} r="6" fill="#fa7e11" />
+  <circle cx={snap(ex)} cy={snap(ey)} r="11" fill="#f91d8a" fill-opacity="0.2" />
+  <circle cx={snap(ex)} cy={snap(ey)} r="6" fill="#f91d8a" />
 </svg>

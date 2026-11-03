@@ -33,7 +33,7 @@ const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
       <p class="calc-sub">a year, in paid staff time</p>
     </div>
     <div class="calc-result is-gain" aria-live="polite">
-      <p class="label is-orange">Automating it gives back</p>
+      <p class="label is-cta">Automating it gives back</p>
       <p class="calc-big" data-out="saved">{rand(saved)}</p>
       <p class="calc-sub">a year, and <strong data-out="hours">{hours.toLocaleString('en-US')}</strong> hours your team can spend on clients and growth</p>
     </div>
@@ -55,7 +55,7 @@ const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
     font-variant-numeric: tabular-nums;
     font-size: var(--fs-md);
     letter-spacing: -0.02em;
-    color: var(--purple);
+    color: var(--accent);
     white-space: nowrap;
   }
   input[type='range'] {
@@ -70,10 +70,10 @@ const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
   input[type='range']::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 2px;
-    background: linear-gradient(90deg, var(--purple) var(--fill), var(--line-strong) var(--fill));
+    background: linear-gradient(90deg, var(--accent) var(--fill), var(--line-strong) var(--fill));
   }
   input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line-strong); }
-  input[type='range']::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--purple); }
+  input[type='range']::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
   input[type='range']::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 22px;
@@ -81,16 +81,16 @@ const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
     margin-top: -9px;
     border-radius: 50%;
     background: var(--white);
-    border: 2px solid var(--purple);
+    border: 2px solid var(--accent);
   }
   input[type='range']::-moz-range-thumb {
     width: 18px;
     height: 18px;
     border-radius: 50%;
     background: var(--white);
-    border: 2px solid var(--purple);
+    border: 2px solid var(--accent);
   }
-  input[type='range']:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+  input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
   .calc-results { display: grid; gap: 16px; align-content: start; }
   .calc-result {

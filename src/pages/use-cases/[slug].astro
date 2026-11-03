@@ -107,17 +107,17 @@ const others = industryList.filter((o) => o.slug !== i.slug);
 <style>
   .pressures { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
   .pressures li { padding: 18px 0 18px 34px; border-bottom: 1px solid var(--line-strong); font-size: var(--fs-md); line-height: 1.4; position: relative; }
-  .pressures li::before { content: ''; position: absolute; left: 4px; top: 28px; width: 14px; height: 2px; background: var(--orange); }
+  .pressures li::before { content: ''; position: absolute; left: 4px; top: 28px; width: 14px; height: 2px; background: var(--cta); }
   .consequence { margin-top: 28px; padding-left: 18px; border-left: 2px solid var(--ink); font-size: var(--fs-md); line-height: 1.5; max-width: 60ch; }
   .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .area { display: flex; flex-direction: column; gap: 16px; }
   .area-problem { color: var(--muted); }
   .area .ticks { font-size: 0.9375rem; padding-top: 16px; border-top: 1px solid var(--line); }
   .area-why { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
-  .area-why strong { font-weight: 600; color: var(--purple); }
+  .area-why strong { font-weight: 600; color: var(--accent); }
   .workflows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
   .workflows li { position: relative; padding: 18px 0 18px 22px; border-bottom: 1px solid var(--line-dark); line-height: 1.4; }
-  .workflows li::before { content: ''; position: absolute; left: 0; top: 26px; width: 6px; height: 6px; background: var(--purple-on-dark); }
+  .workflows li::before { content: ''; position: absolute; left: 0; top: 26px; width: 6px; height: 6px; background: var(--accent-on-dark); }
   .focus-outro { margin-top: 24px; color: var(--muted); max-width: 64ch; }
   .related .section-head { margin-bottom: 20px; }
   .related-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }

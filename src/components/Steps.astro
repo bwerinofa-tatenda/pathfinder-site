@@ -32,7 +32,7 @@ const { steps } = Astro.props;
     left: 20px;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, var(--purple), var(--purple) 70%, var(--line));
+    background: linear-gradient(90deg, var(--accent), var(--accent) 70%, var(--line));
   }
   .step {
     position: relative;
@@ -47,21 +47,21 @@ const { steps } = Astro.props;
     width: 42px;
     height: 42px;
     margin-bottom: 12px;
-    border: 2px solid var(--purple);
+    border: 2px solid var(--accent);
     border-radius: 50%;
     background: var(--white);
     font: 500 0.8125rem/1 var(--font-mono);
-    color: var(--purple);
+    color: var(--accent);
   }
-  .step:last-child .step-stop { border-color: var(--orange); background: var(--orange); color: var(--ink); }
+  .step:last-child .step-stop { border-color: var(--cta); background: var(--cta); color: var(--white); }
   :global(.is-paper) .step-stop { background: var(--paper); }
-  :global(.is-paper) .step:last-child .step-stop { background: var(--orange); }
+  :global(.is-paper) .step:last-child .step-stop { background: var(--cta); }
   .step p { color: var(--muted); }
   .step .step-out { color: var(--ink); margin-top: 4px; }
 
   @media (max-width: 860px) {
     .steps { grid-template-columns: 1fr; gap: 32px; }
-    .steps::before { top: 20px; bottom: 20px; left: 20px; right: auto; width: 2px; height: auto; background: var(--purple); }
+    .steps::before { top: 20px; bottom: 20px; left: 20px; right: auto; width: 2px; height: auto; background: var(--accent); }
     .step { padding: 0 0 0 64px; }
     .step-stop { position: absolute; left: 0; top: -8px; margin: 0; }
   }

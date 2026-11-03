@@ -19,10 +19,12 @@ const tools = ['Make', 'n8n', 'Zapier', 'Airtable', 'HubSpot', 'Pipedrive', 'Xer
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
     padding: 28px 0 32px;
-    border-block: 1px solid var(--line);
+    background: var(--navy);
+    border-top: 1px solid var(--line-dark);
     overflow: hidden;
   }
-  .strip-title { justify-self: center; }
+  .strip-title { justify-self: center; color: var(--muted-dark); }
+  .strip-title::before { background: var(--accent-on-dark); }
   .strip-track {
     justify-self: start;
     display: flex;
@@ -35,7 +37,7 @@ const tools = ['Make', 'n8n', 'Zapier', 'Airtable', 'HubSpot', 'Pipedrive', 'Xer
     font-size: var(--fs-md);
     font-weight: 600;
     letter-spacing: -0.02em;
-    color: #8a8a8a;
+    color: #8d88b8;
     white-space: nowrap;
   }
   @media (prefers-reduced-motion: no-preference) {

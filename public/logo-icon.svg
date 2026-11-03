@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#6D28D9"/><path d="M27 8 L14 27 h8 l-3 13 13-19h-8z" fill="#F6871E" stroke="#F6871E" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="88" viewBox="0 0 90 88">
+  <defs>
+    <radialGradient id="r" cx="47" cy="46" r="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F91D8A"/>
+      <stop offset="0.45" stop-color="#A200D4"/>
+      <stop offset="1" stop-color="#000699"/>
+    </radialGradient>
+  </defs>
+  <g fill="url(#r)">
+    <rect x="22" y="0" width="46" height="25" rx="3"/>
+    <rect x="0" y="31" width="13" height="32" rx="2"/>
+    <rect x="77" y="31" width="13" height="32" rx="2"/>
+    <rect x="13" y="34" width="64" height="9"/>
+    <rect x="20" y="33" width="50" height="31" rx="2"/>
+    <rect x="29" y="63" width="9" height="11"/>
+    <rect x="17" y="73" width="21" height="13" rx="2"/>
+    <rect x="52" y="63" width="9" height="11"/>
+    <rect x="52" y="73" width="21" height="13" rx="2"/>
+  </g>
+  <circle cx="35" cy="12.5" r="5.5" fill="#fff"/>
+  <circle cx="55" cy="12.5" r="5.5" fill="#fff"/>
+</svg>

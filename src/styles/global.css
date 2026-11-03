@@ -4,20 +4,31 @@
 @import '@fontsource/ibm-plex-mono/500.css';
 
 :root {
+  /* Brand: sampled from the robot mark (LogoMakr-5ta5tw.png). */
+  --brand-blue: #000699;
+  --brand-violet: #a200d4;
+  --brand-pink: #f91d8a;
+  --brand-gradient: linear-gradient(100deg, #000699 0%, #a200d4 55%, #f91d8a 100%);
+  --brand-glow:
+    radial-gradient(60% 70% at 85% 0%, rgba(249, 29, 138, 0.28), transparent 70%),
+    radial-gradient(55% 65% at 10% 100%, rgba(162, 0, 212, 0.30), transparent 70%),
+    radial-gradient(80% 90% at 50% 50%, rgba(0, 6, 153, 0.45), transparent 80%);
+
   --white: #ffffff;
-  --paper: #f5f5f5;
-  --ink: #1f1f1f;
-  --ink-raised: #282828;
-  --line: #e7e7e7;
-  --line-strong: #d4d4d4;
-  --line-dark: #3a3a3a;
-  --muted: #5c5c5c;
-  --muted-dark: #a8a8a8;
-  --purple: #6d28d9;
-  --purple-tint: #f1ebfc;
-  --purple-on-dark: #b69cf5;
-  --orange: #fa7e11;
-  --orange-hover: #e46e06;
+  --paper: #f6f4fb;
+  --ink: #16132f;
+  --navy: #0e0b2b;
+  --ink-raised: #1a1640;
+  --line: #e6e2f0;
+  --line-strong: #d3cde3;
+  --line-dark: #2e2a5a;
+  --muted: #5c5a6e;
+  --muted-dark: #b3afcf;
+  --accent: #a200d4;
+  --accent-tint: #f6edfc;
+  --accent-on-dark: #d99bff;
+  --cta: #e0127a;
+  --cta-hover: #c80e6c;
 
   --font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
@@ -89,14 +100,14 @@ p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
 
 :focus-visible {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-.on-ink :focus-visible { outline-color: var(--purple-on-dark); }
+.on-ink :focus-visible { outline-color: var(--accent-on-dark); }
 
-::selection { background: var(--purple); color: var(--white); }
+::selection { background: var(--accent); color: var(--white); }
 
 .skip-link {
   position: absolute;
@@ -134,7 +145,7 @@ a { color: inherit; }
 .section.is-paper + .section.is-paper { padding-top: 0; }
 .is-white { background: var(--white); }
 .is-paper { background: var(--paper); }
-.is-ink { background: var(--ink); color: var(--white); }
+.is-ink { background: var(--navy); color: var(--white); }
 
 .section-head {
   display: grid;
@@ -189,11 +200,11 @@ a { color: inherit; }
   flex: none;
   width: 4px;
   height: 4px;
-  background: var(--purple);
+  background: var(--accent);
 }
-.label.is-orange::before { background: var(--orange); }
+.label.is-cta::before { background: var(--cta); }
 .is-ink .label { color: var(--muted-dark); }
-.is-ink .label::before { background: var(--purple-on-dark); }
+.is-ink .label::before { background: var(--accent-on-dark); }
 
 /* ---------- Buttons ---------- */
 
@@ -212,8 +223,8 @@ a { color: inherit; }
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
-.btn-primary { background: var(--orange); color: var(--ink); }
-.btn-primary:hover { background: var(--orange-hover); }
+.btn-primary { background: var(--cta); color: var(--white); }
+.btn-primary:hover { background: var(--cta-hover); }
 .btn-secondary { border-color: var(--line-strong); color: var(--ink); background: var(--white); }
 .btn-secondary:hover { border-color: var(--ink); }
 .is-ink .btn-secondary { background: transparent; color: var(--white); border-color: var(--line-dark); }
@@ -234,14 +245,14 @@ a { color: inherit; }
 .is-ink .actions-note { color: var(--muted-dark); }
 
 .text-link {
-  color: var(--purple);
+  color: var(--accent);
   font-weight: 500;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 .text-link:hover { text-decoration-thickness: 2px; }
-.is-ink .text-link { color: var(--purple-on-dark); }
+.is-ink .text-link { color: var(--accent-on-dark); }
 
 /* ---------- Cards ---------- */
 
@@ -285,13 +296,13 @@ a.card:hover { border-color: var(--ink); }
   top: 0.62em;
   width: 6px;
   height: 6px;
-  background: var(--purple);
+  background: var(--accent);
 }
 .ticks.is-cross li::before {
   background: transparent;
   border: 1px solid var(--muted);
 }
-.is-ink .ticks li::before { background: var(--purple-on-dark); }
+.is-ink .ticks li::before { background: var(--accent-on-dark); }
 
 /* ---------- Prose (articles, legal) ---------- */
 
@@ -311,13 +322,13 @@ a.card:hover { border-color: var(--ink); }
 .prose ul,
 .prose ol { padding-left: 1.3em; }
 .prose li + li { margin-top: 0.45em; }
-.prose li::marker { color: var(--purple); }
-.prose a { color: var(--purple); text-underline-offset: 3px; }
+.prose li::marker { color: var(--accent); }
+.prose a { color: var(--accent); text-underline-offset: 3px; }
 .prose strong { font-weight: 600; }
 .prose blockquote {
   margin-inline: 0;
   padding-left: 20px;
-  border-left: 2px solid var(--purple);
+  border-left: 2px solid var(--accent);
   color: var(--muted);
 }
 .prose table {
@@ -352,8 +363,8 @@ a.card:hover { border-color: var(--ink); }
 }
 .prose .placeholder,
 .placeholder {
-  background: #fff4e5;
-  outline: 1px dashed var(--orange);
+  background: #fde8f3;
+  outline: 1px dashed var(--cta);
   padding: 0 0.25em;
   border-radius: 3px;
 }

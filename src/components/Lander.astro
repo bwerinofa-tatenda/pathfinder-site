@@ -49,7 +49,7 @@ const faq: QA[] = [
 ];
 ---
 <Base title={title} description={description}>
-  <section class="lander-hero">
+  <section class="lander-hero is-ink on-ink">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="label">{label}</p>
@@ -130,7 +130,7 @@ const faq: QA[] = [
       <div class="section-head">
         <h2>Before you book, let’s clear this up</h2>
         <div class="guarantee">
-          <p class="label is-orange">Our guarantee</p>
+          <p class="label is-cta">Our guarantee</p>
           <p>If the audit doesn’t identify at least five prioritised automation opportunities with documented ROI estimates, you don’t pay.</p>
         </div>
       </div>
@@ -147,24 +147,24 @@ const faq: QA[] = [
 </Base>
 
 <style>
-  .lander-hero { padding: clamp(48px, 7vw, 104px) 0; border-bottom: 1px solid var(--line); }
+  .lander-hero { padding: clamp(48px, 7vw, 104px) 0; background: var(--brand-glow), var(--navy); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
   .hero-copy { display: grid; gap: 24px; justify-items: start; }
   .hero-copy h1 { max-width: 16ch; }
   .hero-copy .lede { max-width: 52ch; }
-  .speak { display: grid; gap: 14px; padding: clamp(24px, 3vw, 32px); background: var(--paper); }
+  .speak { display: grid; gap: 14px; padding: clamp(24px, 3vw, 32px); box-shadow: inset 0 3px 0 var(--brand-pink); }
   .speak-title { font-size: var(--fs-lg); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
-  .speak p:not(.label):not(.speak-title) { color: var(--muted); }
-  .facts { margin: 10px 0 0; display: grid; border-top: 1px solid var(--line-strong); }
-  .facts div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line-strong); }
+  .speak p:not(.label):not(.speak-title) { color: var(--muted-dark); }
+  .facts { margin: 10px 0 0; display: grid; border-top: 1px solid var(--line-dark); }
+  .facts div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line-dark); }
   .facts dt { font-weight: 500; white-space: nowrap; }
-  .facts dd { margin: 0; color: var(--muted); font-size: var(--fs-sm); text-align: right; }
+  .facts dd { margin: 0; color: var(--muted-dark); font-size: var(--fs-sm); text-align: right; }
   .deliver { margin: 0; border-top: 1px solid var(--line); }
   .deliver div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .deliver dt { font-weight: 500; font-size: var(--fs-md); letter-spacing: -0.015em; }
   .deliver dd { margin: 0; color: var(--muted); }
   .roadmap { max-width: 980px; }
-  .guarantee { margin-top: 12px; display: grid; gap: 10px; padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: inset 3px 0 0 var(--orange); }
+  .guarantee { margin-top: 12px; display: grid; gap: 10px; padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: inset 3px 0 0 var(--cta); }
   .guarantee p:not(.label) { color: var(--ink); }
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .deliver div { grid-template-columns: 1fr; gap: 4px; } }

@@ -75,10 +75,10 @@ const next = [
   .contact { align-items: start; }
   .call { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: call; display: grid; gap: 0; border-top: 1px solid var(--line); }
   .call li { counter-increment: call; display: grid; grid-template-columns: 2rem 1fr; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .call li::before { content: counter(call); font-family: var(--font-mono); font-size: var(--fs-label); color: var(--purple); padding-top: 4px; }
+  .call li::before { content: counter(call); font-family: var(--font-mono); font-size: var(--fs-label); color: var(--accent); padding-top: 4px; }
   .direct { display: grid; gap: 8px; margin-top: 16px; }
   .direct-mail { font-size: var(--fs-lg); font-weight: 500; letter-spacing: -0.02em; text-decoration-thickness: 1px; text-underline-offset: 5px; overflow-wrap: anywhere; }
-  .direct-mail:hover { color: var(--purple); }
+  .direct-mail:hover { color: var(--accent); }
   .request { display: grid; gap: 18px; padding: clamp(24px, 3vw, 36px); }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .request label { display: grid; gap: 8px; font-size: 0.9375rem; font-weight: 500; }
@@ -95,7 +95,7 @@ const next = [
     width: 100%;
   }
   .request textarea { resize: vertical; min-height: 120px; }
-  .request input:focus-visible, .request textarea:focus-visible { outline: 2px solid var(--purple); outline-offset: 1px; border-color: var(--purple); }
+  .request input:focus-visible, .request textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
   .request .btn { justify-self: start; }
   .form-note { font-size: 0.8125rem; color: var(--muted); }
   .next { display: grid; gap: 12px; }

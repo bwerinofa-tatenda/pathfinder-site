@@ -95,7 +95,7 @@ const steps = [
   title="AI & Automation Consultants for South African Businesses"
   description="Pathfinder Technologies finds where AI and automation will save your business the most time and money, shows you the return in Rand, then builds it for a fixed price."
 >
-  <section class="hero">
+  <section class="hero is-ink on-ink">
     <div class="wrap hero-inner">
       <p class="label">AI and automation consultants for growing South African businesses</p>
       <h1>Grow revenue without growing overheads.</h1>
@@ -233,7 +233,7 @@ const steps = [
           <li>Credited in full against your first build</li>
         </ul>
         <p class="assess-guarantee">
-          <span class="label is-orange">No-risk guarantee</span>
+          <span class="label is-cta">No-risk guarantee</span>
           If we can’t find at least five AI and automation opportunities with a positive return, your fee is refunded.
         </p>
       </div>
@@ -242,12 +242,21 @@ const steps = [
 </Base>
 
 <style>
-  .hero { padding: clamp(56px, 8vw, 112px) 0 clamp(56px, 7vw, 96px); position: relative; overflow: hidden; }
+  .hero {
+    padding: clamp(56px, 8vw, 112px) 0 clamp(56px, 7vw, 96px);
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(50% 45% at 50% 78%, rgba(249, 29, 138, 0.32), transparent 70%),
+      radial-gradient(45% 55% at 12% 30%, rgba(162, 0, 212, 0.34), transparent 70%),
+      radial-gradient(45% 55% at 90% 20%, rgba(0, 6, 153, 0.7), transparent 70%),
+      var(--navy);
+  }
   .hero::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle, var(--line-strong) 1px, transparent 1.4px) 12px 12px / 24px 24px;
+    background: radial-gradient(circle, rgba(217, 155, 255, 0.3) 1px, transparent 1.4px) 12px 12px / 24px 24px;
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 100%, #000, transparent 75%);
     mask-image: radial-gradient(ellipse 70% 60% at 50% 100%, #000, transparent 75%);
     pointer-events: none;
@@ -262,27 +271,28 @@ const steps = [
   .hero h1 { font-size: var(--fs-3xl); max-width: 16ch; }
   .hero .lede { max-width: 48ch; }
   .hero .actions { justify-content: center; }
-  .hero-note { font-size: var(--fs-sm); color: var(--muted); margin-top: -10px; max-width: 52ch; }
+  .hero-note { font-size: var(--fs-sm); color: var(--muted-dark); margin-top: -10px; max-width: 52ch; }
   .certs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
   .certs li {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 8px 14px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-dark);
     border-radius: 999px;
-    background: var(--white);
+    background: rgba(255, 255, 255, 0.06);
     font-size: 0.875rem;
-    color: var(--muted);
+    color: var(--muted-dark);
   }
-  .certs li::before { content: ''; width: 6px; height: 6px; background: var(--purple); border-radius: 50%; }
-  .certs strong { color: var(--ink); font-weight: 600; }
+  .certs li::before { content: ''; width: 6px; height: 6px; background: var(--brand-pink); border-radius: 50%; }
+  .certs strong { color: var(--white); font-weight: 600; }
   .hero-proof { position: relative; max-width: calc(980px + 2 * var(--gutter)); margin-top: clamp(48px, 6vw, 72px); }
+  .hero-proof :global(.roi) { border-color: transparent; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(217, 155, 255, 0.18); }
 
   .section-head.is-center { margin-inline: auto; text-align: center; justify-items: center; }
   .actions.is-center { justify-content: center; margin-top: 40px; }
 
-  .problem .label { color: var(--purple); }
+  .problem .label { color: var(--accent); }
   .band-foot {
     display: flex;
     flex-wrap: wrap;
@@ -303,10 +313,10 @@ const steps = [
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    background: var(--purple-tint);
-    color: var(--purple);
+    background: var(--accent-tint);
+    color: var(--accent);
   }
-  .outcome .label { color: var(--purple); }
+  .outcome .label { color: var(--accent); }
   .outcome h3 { font-size: var(--fs-lg); max-width: 22ch; }
   .outcome .ticks { padding-top: 4px; }
   .outcome .ticks li { color: var(--ink); }
@@ -320,7 +330,7 @@ const steps = [
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: var(--purple);
+    background: var(--accent);
     font: 500 0.75rem/1 var(--font-mono);
     letter-spacing: 0.06em;
   }
