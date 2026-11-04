@@ -1,5 +1,5 @@
 ---
-// A process drawn as a route: numbered stops on one line. Use only for real sequences.
+// A process drawn as a route: numbered blocks on one line. Use only for real sequences.
 export interface Step { title: string; body: string; output?: string }
 interface Props { steps: Step[] }
 const { steps } = Astro.props;
@@ -7,10 +7,10 @@ const { steps } = Astro.props;
 <ol class="steps" style={`--count: ${steps.length}`}>
   {steps.map((s, i) => (
     <li class="step">
-      <span class="step-stop" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <span class="step-stop" aria-hidden="true">{i + 1}</span>
       <h3>{s.title}</h3>
       <p>{s.body}</p>
-      {s.output && <p class="step-out label">{s.output}</p>}
+      {s.output && <p class="step-out">{s.output}</p>}
     </li>
   ))}
 </ol>
@@ -47,17 +47,23 @@ const { steps } = Astro.props;
     width: 42px;
     height: 42px;
     margin-bottom: 12px;
-    border: 2px solid var(--accent);
-    border-radius: 50%;
-    background: var(--white);
-    font: 500 0.8125rem/1 var(--font-mono);
-    color: var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent);
+    font: 600 1.0625rem/1 var(--font-display);
+    color: var(--white);
   }
-  .step:last-child .step-stop { border-color: var(--cta); background: var(--cta); color: var(--white); }
-  :global(.is-paper) .step-stop { background: var(--paper); }
-  :global(.is-paper) .step:last-child .step-stop { background: var(--cta); }
+  .step:last-child .step-stop { background: var(--brand-gradient); }
   .step p { color: var(--muted); }
-  .step .step-out { color: var(--ink); margin-top: 4px; }
+  .step .step-out {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .step .step-out::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--brand-pink); }
 
   @media (max-width: 860px) {
     .steps { grid-template-columns: 1fr; gap: 32px; }

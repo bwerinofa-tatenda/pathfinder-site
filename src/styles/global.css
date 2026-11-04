@@ -1,8 +1,6 @@
 /* Pathfinder Technologies design system. The token sheet is DESIGN.md. */
 @import '@fontsource-variable/jost/wght.css';
 @import '@fontsource-variable/schibsted-grotesk/wght.css';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
 
 :root {
   /* Brand: sampled from the robot mark (LogoMakr-5ta5tw.png). */
@@ -14,10 +12,6 @@
   --brand-glow:
     radial-gradient(42% 60% at 88% 18%, rgba(249, 29, 138, 0.2), transparent 70%),
     radial-gradient(70% 80% at 70% 40%, rgba(0, 6, 153, 0.42), transparent 80%);
-  /* Pixel dither: 6px cells thinning from 6/8 to 1/8 over four rows. Used as a mask. */
-  --dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 0h18v6H0zM24 0h18v6H24zM6 6h6v6H6zM18 6h6v6h-6zM30 6h6v6h-6zM42 6h6v6h-6zM12 12h6v6h-6zM36 12h6v6h-6zM30 18h6v6h-6z'/%3E%3C/svg%3E");
-  /* Square pixel grid for dark fields. */
-  --pixel-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='11' y='11' width='2' height='2' fill='%23d99bff' fill-opacity='.28'/%3E%3C/svg%3E");
 
   --white: #ffffff;
   --paper: #f6f4fb;
@@ -37,9 +31,10 @@
 
   --font-display: 'Jost Variable', 'Jost', 'Futura', system-ui, sans-serif;
   --font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+  /* Code in articles only. The interface itself never uses a monospace face. */
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-  --fs-label: 0.75rem;
+  --fs-label: 0.875rem;
   --fs-sm: 0.9375rem;
   --fs-base: 1.0625rem;
   --fs-md: 1.25rem;
@@ -50,7 +45,7 @@
 
   --radius: 4px;
   --radius-sm: 2px;
-  --px: 4px; /* one "pixel" of the brand grid: notches, hover offsets */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --wrap: 1240px;
   --gutter: clamp(20px, 4vw, 40px);
   --section: clamp(72px, 9vw, 136px);
@@ -66,6 +61,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--nav-h) + 16px);
+  scrollbar-color: var(--line-strong) transparent;
+  accent-color: var(--accent);
+  caret-color: var(--accent);
 }
 
 body {
@@ -155,37 +153,6 @@ a { color: inherit; }
 .is-paper { background: var(--paper); }
 .is-ink { background: var(--navy); color: var(--white); }
 
-/* Where a dark band meets a light one, the edge breaks up into pixels. The band at the top of the
-   lower section is painted in the upper section's colour, densest at the seam. */
-.is-ink + :is(.is-white, .is-paper)::before,
-:is(.is-white, .is-paper) + .is-ink::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 24px;
-  -webkit-mask: var(--dither) 0 0 / 48px 24px repeat-x;
-  mask: var(--dither) 0 0 / 48px 24px repeat-x;
-  pointer-events: none;
-}
-.is-ink + :is(.is-white, .is-paper)::before { background: var(--navy); }
-.is-white + .is-ink::before { background: var(--white); }
-.is-paper + .is-ink::before { background: var(--paper); }
-:is(.is-white, .is-paper) + .is-ink,
-.is-ink + :is(.is-white, .is-paper) { position: relative; }
-
-/* A dark field: the brand light over a square pixel grid. */
-.field { position: relative; isolation: isolate; background: var(--brand-glow), var(--navy); }
-.field::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--pixel-grid);
-  -webkit-mask-image: radial-gradient(80% 90% at 80% 30%, #000, transparent 75%);
-  mask-image: radial-gradient(80% 90% at 80% 30%, #000, transparent 75%);
-  pointer-events: none;
-}
-
 .section-head {
   display: grid;
   gap: 20px;
@@ -226,31 +193,17 @@ a { color: inherit; }
 .muted { color: var(--muted); }
 .is-ink .muted { color: var(--muted-dark); }
 
-/* ---------- Micro-label: mono, uppercase, 4px square ---------- */
+/* ---------- Label ----------
+   Names a group that has no heading of its own: a footer column, a result, a category. Never an
+   eyebrow above a heading. */
 
 .label {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-family: var(--font-mono);
   font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
-  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--muted);
 }
-.label::before {
-  content: '';
-  flex: none;
-  width: 4px;
-  height: 4px;
-  margin-top: calc(0.6em - 2px);
-  background: var(--accent);
-}
-.label.is-cta::before { background: var(--cta); }
 .is-ink .label { color: var(--muted-dark); }
-.is-ink .label::before { background: var(--accent-on-dark); }
 
 /* ---------- Buttons ---------- */
 
@@ -267,37 +220,11 @@ a { color: inherit; }
   letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.12s steps(2);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.2s var(--ease-out);
 }
-/* The primary button has notched pixel corners. The notch is cut from a background layer rather
-   than the button, so the focus ring is never clipped. */
-.btn-primary { position: relative; isolation: isolate; color: var(--white); border: 0; border-radius: 0; }
-.btn-primary::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--cta);
-  clip-path: polygon(
-    var(--px) 0, calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px),
-    100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)),
-    calc(100% - var(--px)) 100%, var(--px) 100%, var(--px) calc(100% - var(--px)),
-    0 calc(100% - var(--px)), 0 var(--px), var(--px) var(--px)
-  );
-  transition: background-color 0.15s;
-}
-.btn-primary::after {
-  /* A one-pixel highlight along the top edge, like a lit pixel row. */
-  content: '';
-  position: absolute;
-  inset: var(--px) var(--px) auto;
-  height: 2px;
-  z-index: -1;
-  background: rgba(255, 255, 255, 0.22);
-}
-.btn-primary:hover::before { background: var(--cta-hover); }
-.btn-primary:hover { transform: translateY(calc(var(--px) * -0.5)); }
-.btn-primary:active { transform: none; }
+.btn-primary { color: var(--white); background: var(--cta); }
+.btn-primary:hover { background: var(--cta-hover); }
+.btn:active { transform: translateY(1px); }
 .btn-secondary { border-color: var(--line-strong); color: var(--ink); background: var(--white); }
 .btn-secondary:hover { border-color: var(--ink); }
 .is-ink .btn-secondary { background: transparent; color: var(--white); border-color: var(--line-dark); }
@@ -334,25 +261,28 @@ a { color: inherit; }
   flex-direction: column;
   gap: 14px;
   padding: clamp(24px, 2.4vw, 32px);
-  background: var(--white);
+  background-color: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 .card p { color: var(--muted); }
-.is-ink .card { background: var(--ink-raised); border-color: var(--line-dark); }
+.is-ink .card { background-color: var(--ink-raised); border-color: var(--line-dark); }
 .is-ink .card p { color: var(--muted-dark); }
 
-/* Linked cards lift one pixel step and cast a hard two-colour pixel shadow from the logo. */
+/* A linked card answers the pointer with a strip of the logo gradient that fills along its bottom
+   edge, so a row of cards reads as a row of choices. */
 a.card {
   text-decoration: none;
-  transition: transform 0.14s steps(2), box-shadow 0.14s steps(2), border-color 0.15s;
+  background-image: var(--brand-gradient);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 3px;
+  transition: background-size 0.45s var(--ease-out), border-color 0.15s;
 }
-a.card:hover {
-  border-color: var(--ink);
-  transform: translate(calc(var(--px) * -1), calc(var(--px) * -1));
-  box-shadow: var(--px) var(--px) 0 var(--brand-violet), calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--brand-pink);
-}
-.is-ink a.card:hover { border-color: var(--accent-on-dark); }
+a.card:hover,
+a.card:focus-visible { border-color: var(--ink); background-size: 100% 3px; }
+.is-ink a.card:hover,
+.is-ink a.card:focus-visible { border-color: var(--accent-on-dark); }
 .card .card-foot { margin-top: auto; padding-top: 8px; }
 
 /* Lists with a small square marker. */
@@ -425,11 +355,8 @@ a.card:hover {
   border-bottom: 1px solid var(--line);
 }
 .prose th {
-  font-family: var(--font-mono);
   font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--muted);
 }
 .prose code {

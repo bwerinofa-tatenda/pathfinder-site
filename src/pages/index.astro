@@ -1,94 +1,81 @@
 ---
 import Base from '../layouts/Base.astro';
-import RoiPreview from '../components/RoiPreview.astro';
+import Robot from '../components/Robot.astro';
+import RunFeed from '../components/RunFeed.astro';
+import RoiChart from '../components/RoiChart.astro';
 import ToolStrip from '../components/ToolStrip.astro';
 import RoiCalculator from '../components/RoiCalculator.astro';
 import Steps from '../components/Steps.astro';
+import Carousel from '../components/Carousel.astro';
+import BlockIcon from '../components/BlockIcon.astro';
+import PostCard from '../components/PostCard.astro';
+import { enquiryRun } from '../data/runfeed';
+import { roadmap, roadmapNote, UNIT } from '../data/roadmap';
+import { industryList } from '../data/industries';
+import { getPosts } from '../lib/posts';
 import { bookingHref, site } from '../config';
+
+const posts = (await getPosts('article')).slice(0, 8);
 
 const problems = [
   {
-    tag: 'Productivity',
-    title: 'Your best people are stuck doing admin',
-    body: 'Skilled staff lose hours every week to data entry, chasing and copy-paste. You pay senior salaries for work a system should do, and the bill grows with every new client.',
+    icon: 'clock',
+    title: 'Skilled people doing data entry',
+    body: 'Someone you hired for their judgement spends a day a week copying figures between systems. The cost grows with every new client.',
   },
   {
-    tag: 'Revenue',
-    title: 'Revenue slips through the cracks',
-    body: 'Enquiries wait hours for a reply, quotes go unchased and invoices go out late. Every lead that goes cold is marketing spend you never get back.',
+    icon: 'rand',
+    title: 'Leads that wait overnight',
+    body: 'An enquiry that arrives at 9pm gets a reply the next afternoon, and by then they’ve spoken to two competitors.',
   },
   {
-    tag: 'Cost',
-    title: 'Software spend with no return',
-    body: 'Subscriptions pile up and half of them are barely used. Nobody can say whether each tool earns its keep, so costs climb while margins stay flat.',
+    icon: 'cost',
+    title: 'Subscriptions nobody can justify',
+    body: 'Each tool was bought to fix one problem. Half are barely used, and none of them share data.',
   },
   {
-    tag: 'Risk',
-    title: 'AI use you can’t see',
-    body: 'Staff paste client details into free AI tools to save time. Under POPIA a serious breach can mean a fine of up to R10 million, and lost client trust costs more.',
+    icon: 'risk',
+    title: 'Client data in free AI tools',
+    body: 'Staff paste client details into ChatGPT to save time. A serious POPIA breach can mean a fine of up to R10 million.',
   },
 ];
 
 const outcomes = [
   {
-    tag: 'More revenue',
-    icon: 'M3 17l6-6 4 4 8-8M15 7h6v6',
-    title: 'Win more of the leads you already pay for',
-    body: 'Every enquiry answered in minutes, every quote followed up and a CRM that updates itself, so your sales team spends its day selling.',
-    items: ['Instant reply and routing for new enquiries', 'Quote and proposal follow-up that never forgets', 'A pipeline and forecast you can trust'],
+    icon: 'sales-marketing',
+    title: 'Answer every lead in minutes',
+    body: 'A new enquiry gets a reply, an owner and a follow-up schedule the moment it arrives, day or night. Quotes are chased until the prospect answers.',
     href: '/services/sales-marketing',
-    link: 'Sales and marketing automation',
+    service: 'Sales and marketing automation',
   },
   {
-    tag: 'Lower costs',
-    icon: 'M12 3v18M17 7H9.5a3 3 0 000 6h5a3 3 0 010 6H6',
-    title: 'Take the admin out of running the business',
-    body: 'Invoices, approvals, onboarding and month-end reporting run on their own, and your people step in only where judgement is needed.',
-    items: ['Supplier invoices captured into Xero or Sage', 'Approvals and reminders without the chasing', 'Staff and client onboarding in a fraction of the time'],
+    icon: 'operational-automation',
+    title: 'Take the admin out of month-end',
+    body: 'Supplier invoices captured into Xero or Sage, approvals routed by amount, debtors reminded on schedule. Your finance person only checks the exceptions.',
     href: '/services/operational-automation',
-    link: 'Operational automation',
+    service: 'Operational automation',
   },
   {
-    tag: 'Faster service',
-    icon: 'M4 5h16v11H8l-4 4V5zM8 10h8M8 13h5',
-    title: 'Serve customers around the clock without adding staff',
-    body: 'AI agents answer routine questions on email, web chat and WhatsApp, process documents and hand over to your team with the full context.',
-    items: ['Customer service on WhatsApp and web chat', 'Documents and inboxes processed automatically', 'A person approves anything that matters'],
+    icon: 'ai-agents',
+    title: 'Handle routine questions after hours',
+    body: 'An AI agent answers on WhatsApp, email or web chat from your own documents, and hands anything it isn’t sure of to a person.',
     href: '/services/ai-agents',
-    link: 'AI agents',
+    service: 'AI agents',
   },
   {
-    tag: 'Better decisions',
-    icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
-    title: 'One set of numbers the whole business trusts',
-    body: 'Your CRM, accounting package and spreadsheets connected, so data is typed in once and the management report is ready every Monday morning.',
-    items: ['Systems connected end to end', 'Live dashboards for sales, cash and operations', 'No more re-keying between tools'],
+    icon: 'system-data-integration',
+    title: 'One set of numbers everyone trusts',
+    body: 'Your CRM, accounting package and spreadsheets connected, so figures are typed once and the Monday report builds itself.',
     href: '/services/system-data-integration',
-    link: 'System and data integration',
+    service: 'System and data integration',
   },
 ];
 
 const steps = [
-  {
-    title: 'Assess',
-    body: 'We review how work really gets done in your business and find where time and money are being lost.',
-    output: 'Opportunities found and costed',
-  },
-  {
-    title: 'Prioritise',
-    body: 'You get a roadmap ranked by return, so the first thing we build is the one that pays back fastest.',
-    output: 'Roadmap ranked by ROI',
-  },
-  {
-    title: 'Build',
-    body: 'We build into the tools you already use, for a fixed price, and test on your real work before go-live.',
-    output: 'Live, tested, fixed price',
-  },
-  {
-    title: 'Improve',
-    body: 'We track the hours and Rand saved each month, keep everything running and find the next win.',
-    output: 'ROI tracked every month',
-  },
+  { title: 'Assess', body: 'We sit with the people who do the work and find where the hours and the money go.', output: 'Opportunities costed' },
+  { title: 'Prioritise', body: 'You get a roadmap like the one above, ranked by return, with a fixed price for each build.', output: 'Roadmap and prices' },
+  { title: 'Build', body: 'We build inside the tools you already use and run it on your real work before anyone relies on it.', output: 'Live and tested' },
+  { title: 'Improve', body: 'We report the hours and Rand saved each month, keep everything running and look for the next one.', output: 'Results reported monthly' },
 ];
 ---
 <Base
@@ -96,26 +83,28 @@ const steps = [
   description="Pathfinder Technologies finds where AI and automation will save your business the most time and money, shows you the return in Rand, then builds it for a fixed price."
 >
   <section class="hero is-ink on-ink">
-    <div class="wrap hero-inner">
-      <p class="label">AI and automation consultants for growing South African businesses</p>
-      <h1>Grow revenue without growing overheads.</h1>
-      <p class="lede">
-        We find the work that’s costing your business time and money, show you what automating it is worth in Rand,
-        then build it for a fixed price.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
-        <a class="btn btn-secondary" href="/pricing">See pricing</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Know what automation will earn you before you pay for it.</h1>
+        <p class="lede">
+          We find where your team loses hours to admin, chasing and re-keying, put a Rand figure on each fix, and
+          build the ones worth building for a fixed price.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
+          <a class="btn btn-secondary" href="/pricing">See pricing</a>
+        </div>
+        <p class="hero-note">The first call is free, takes 30 minutes and is with our CTO. We take on a limited number of new clients each month.</p>
+        <ul class="certs" aria-label="Certifications">
+          <li><strong>Make</strong> certified</li>
+          <li><strong>Airtable</strong> certified</li>
+          <li><strong>Pipedrive</strong> certified</li>
+        </ul>
       </div>
-      <p class="hero-note">Free 30-minute call with our CTO. No obligation. We take on a limited number of new clients each month.</p>
-      <ul class="certs" aria-label="Certifications">
-        <li><strong>Make</strong> certified</li>
-        <li><strong>Airtable</strong> certified</li>
-        <li><strong>Pipedrive</strong> certified</li>
-      </ul>
-    </div>
-    <div class="wrap hero-proof">
-      <RoiPreview />
+      <div class="hero-stage">
+        <Robot />
+        <RunFeed run={enquiryRun} />
+      </div>
     </div>
   </section>
 
@@ -123,119 +112,141 @@ const steps = [
 
   <section class="section is-paper">
     <div class="wrap">
-      <div class="section-head is-center">
-        <h2>Why growth starts costing more than it should</h2>
-        <p>
-          The processes that got you here start to strain as you grow. More clients bring more admin, more tools and
-          more people, and margins get squeezed even while revenue goes up.
-        </p>
+      <div class="section-head">
+        <h2>Where a growing business leaks time and money</h2>
+        <p>Processes that worked at ten people start to strain at thirty. These are the four we look for first.</p>
       </div>
-      <div class="grid" style="--min: 260px">
+      <div class="grid problems" style="--min: 260px">
         {problems.map((p) => (
-          <article class="card problem">
-            <p class="label">{p.tag}</p>
+          <article class="card problem" data-reveal>
+            <BlockIcon name={p.icon} size={32} />
             <h3>{p.title}</h3>
             <p>{p.body}</p>
           </article>
         ))}
-      </div>
-      <div class="band-foot">
-        <p>Our AI Readiness Assessment finds exactly these problems in your business and puts a Rand value on fixing each one.</p>
-        <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
       </div>
     </div>
   </section>
 
   <section class="section is-white">
     <div class="wrap">
-      <div class="section-head is-center">
-        <h2>Four ways we grow revenue and cut costs</h2>
-        <p>Automation built around the results you care about, inside the tools your team already uses.</p>
+      <div class="section-head">
+        <h2>What your assessment roadmap looks like</h2>
+        <p>Each opportunity gets a value a year and a payback time. The list is ranked, so we build the one that pays back fastest first. Hover over or tap a row to see the working.</p>
       </div>
-      <div class="outcomes">
-        {outcomes.map((o) => (
-          <a class="card outcome" href={o.href}>
-            <div class="outcome-top">
-              <span class="outcome-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={o.icon} /></svg>
-              </span>
-              <p class="label">{o.tag}</p>
-            </div>
-            <h3>{o.title}</h3>
-            <p>{o.body}</p>
-            <ul class="ticks">{o.items.map((i) => <li>{i}</li>)}</ul>
-            <span class="card-foot text-link">{o.link}</span>
-          </a>
-        ))}
-      </div>
-      <div class="actions is-center">
-        <a class="btn btn-secondary" href="/services">See all services</a>
-        <a class="btn btn-secondary" href="/pricing">See pricing</a>
-      </div>
+      <RoiChart rows={roadmap} unit={UNIT} title="Example roadmap" subtitle="Ranked by value a year" note={roadmapNote} />
+      <p class="after-chart"><a class="text-link" href="/services/ai-readiness-assessment">What the assessment covers</a></p>
     </div>
   </section>
 
   <section class="section is-paper">
     <div class="wrap">
-      <div class="section-head is-center">
-        <h2>Four steps from first call to measurable ROI</h2>
-        <p>You know what each piece of work will return before you spend on it, and you see the result after it goes live.</p>
+      <div class="section-head">
+        <h2>Most of what we build falls into four kinds of work</h2>
+        <p>All four run inside the tools you already use. We’d rather extend your Pipedrive or Xero than sell you another subscription.</p>
       </div>
-      <Steps steps={steps} />
-      <div class="band-foot">
-        <p>Ready to start with step one?</p>
-        <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
-      </div>
+      <ul class="outcomes">
+        {outcomes.map((o) => (
+          <li data-reveal>
+            <a class="outcome" href={o.href}>
+              <BlockIcon name={o.icon} size={40} />
+              <h3>{o.title}</h3>
+              <p>{o.body}</p>
+              <span class="outcome-service">{o.service}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="after-list"><a class="text-link" href="/services">All seven services, with prices</a></p>
     </div>
   </section>
 
-  <section class="section is-white" id="roi">
+  <section class="section is-white">
     <div class="wrap">
-      <div class="section-head is-center">
-        <p class="label">ROI calculator</p>
-        <h2>What is manual work costing you?</h2>
-        <p>Move the sliders to match your team. You’ll see what repetitive work costs you each year, and what you’d get back by automating part of it.</p>
+      <div class="section-head">
+        <h2>How a project runs</h2>
+        <p>Each stage ends with something you can check before you pay for the next one.</p>
+      </div>
+      <Steps steps={steps} />
+    </div>
+  </section>
+
+  <section class="section is-paper" id="roi">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What does manual work cost you now?</h2>
+        <p>Move the sliders to match your team. The sums run in your browser and nothing is sent anywhere.</p>
       </div>
       <RoiCalculator />
-      <div class="band-foot">
-        <p>Want the real numbers for your business? The assessment measures them.</p>
-        <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
-      </div>
     </div>
+  </section>
+
+  <section class="section is-white rail">
+    <div class="wrap">
+      <div class="section-head"><h2>What automation looks like in your industry</h2></div>
+    </div>
+    <Carousel label="Industries" item="min(400px, 84vw)">
+      {industryList.map((i) => (
+        <a class="card industry" href={`/use-cases/${i.slug}`}>
+          <BlockIcon name={i.slug} size={36} />
+          <h3>{i.title}</h3>
+          <p>{i.lede}</p>
+          <span class="card-foot text-link">See how it works</span>
+        </a>
+      ))}
+      <a class="card industry is-other" href="/use-cases">
+        <h3>Another industry</h3>
+        <p>Most of what we automate turns up in every sector. Start with the first call and we’ll tell you whether your processes fit.</p>
+        <span class="card-foot text-link">All industries</span>
+      </a>
+    </Carousel>
+  </section>
+
+  <section class="section is-white rail">
+    <div class="wrap">
+      <div class="section-head"><h2>Reading for before the first call</h2></div>
+    </div>
+    <Carousel label="Articles">
+      {posts.map((p) => <PostCard post={p} />)}
+    </Carousel>
+    <div class="wrap"><p class="after-list"><a class="text-link" href="/blog">All articles</a></p></div>
   </section>
 
   <section class="section is-ink on-ink start">
     <div class="wrap split">
       <div class="section-head">
-        <p class="label">Start here</p>
-        <h2>Know where AI will pay before you spend a Rand on it</h2>
+        <h2>Start with the assessment</h2>
         <p>
-          The AI Readiness Assessment reviews your processes, systems and data, then gives you a ranked list of
-          opportunities with the hours and Rand each one returns, and a roadmap to deliver them.
+          We review your processes, systems and data, then give you the ranked roadmap: every opportunity with the hours
+          and Rand it returns, and what it costs to build.
+        </p>
+        <p>
+          If your business is a handful of people and a process happens twice a month, automating it rarely pays.
+          We’ll tell you that on the first call.
         </p>
         <div class="cto">
-          <span class="cto-mark" aria-hidden="true">CTO</span>
-          <p><strong>Speak directly with our CTO.</strong> No sales team and no hand-offs, from the first call to go-live.</p>
+          <BlockIcon name="ai-agents" size={40} tone="dark" />
+          <p>You talk to our CTO from the first call to go-live. There’s no sales team in between.</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
           <a class="btn btn-secondary" href="/services/ai-readiness-assessment">See the assessment</a>
         </div>
-        <p class="actions-note">POPIA compliant. NDA available on request. Can’t find a time? Email <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="actions-note">NDA available on request. Can’t find a time? Email <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
       <div class="assess-card">
         <p class="assess-price"><span>from</span> R5,000</p>
         <ul class="ticks">
           <li>Workshops with the people who do the work</li>
-          <li>An ROI estimate for every opportunity</li>
-          <li>A prioritised roadmap and written report</li>
-          <li>Delivered in about a week</li>
+          <li>A Rand value and payback time for every opportunity</li>
+          <li>A ranked roadmap and written report</li>
+          <li>About a week from kick-off</li>
           <li>Credited in full against your first build</li>
         </ul>
-        <p class="assess-guarantee">
-          <span class="label is-cta">No-risk guarantee</span>
-          If we can’t find at least five AI and automation opportunities with a positive return, your fee is refunded.
-        </p>
+        <div class="assess-guarantee">
+          <p class="label">Guarantee</p>
+          <p>If we can’t find at least five opportunities with a positive return, we refund the fee.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -243,99 +254,70 @@ const steps = [
 
 <style>
   .hero {
-    padding: clamp(56px, 8vw, 112px) 0 clamp(56px, 7vw, 96px);
-    position: relative;
-    overflow: hidden;
+    padding: clamp(48px, 7vw, 104px) 0 clamp(56px, 7vw, 96px);
     background:
-      radial-gradient(50% 45% at 50% 78%, rgba(249, 29, 138, 0.32), transparent 70%),
-      radial-gradient(45% 55% at 12% 30%, rgba(162, 0, 212, 0.34), transparent 70%),
-      radial-gradient(45% 55% at 90% 20%, rgba(0, 6, 153, 0.7), transparent 70%),
+      radial-gradient(40% 50% at 78% 70%, rgba(249, 29, 138, 0.22), transparent 70%),
+      radial-gradient(50% 60% at 85% 20%, rgba(0, 6, 153, 0.75), transparent 70%),
+      radial-gradient(40% 50% at 5% 10%, rgba(162, 0, 212, 0.2), transparent 70%),
       var(--navy);
   }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle, rgba(217, 155, 255, 0.3) 1px, transparent 1.4px) 12px 12px / 24px 24px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 100%, #000, transparent 75%);
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 100%, #000, transparent 75%);
-    pointer-events: none;
-  }
-  .hero-inner {
-    position: relative;
+  .hero-grid {
     display: grid;
-    justify-items: center;
-    gap: 26px;
-    text-align: center;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
   }
-  .hero h1 { font-size: var(--fs-3xl); max-width: 16ch; }
-  .hero .lede { max-width: 48ch; }
-  .hero .actions { justify-content: center; }
-  .hero-note { font-size: var(--fs-sm); color: var(--muted-dark); margin-top: -10px; max-width: 52ch; }
-  .certs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .hero-copy { display: grid; gap: 26px; justify-items: start; }
+  .hero h1 { font-size: var(--fs-3xl); max-width: 14ch; }
+  .hero .lede { max-width: 46ch; }
+  .hero-note { font-size: var(--fs-sm); color: var(--muted-dark); margin-top: -8px; max-width: 50ch; }
+  .certs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .certs li {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
+    padding: 7px 12px;
     border: 1px solid var(--line-dark);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-sm);
     font-size: 0.875rem;
     color: var(--muted-dark);
   }
-  .certs li::before { content: ''; width: 6px; height: 6px; background: var(--brand-pink); border-radius: 50%; }
+  .certs li::before { content: ''; width: 6px; height: 6px; background: var(--brand-pink); border-radius: 1px; }
   .certs strong { color: var(--white); font-weight: 600; }
-  .hero-proof { position: relative; max-width: calc(980px + 2 * var(--gutter)); margin-top: clamp(48px, 6vw, 72px); }
-  .hero-proof :global(.roi) { border-color: transparent; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(217, 155, 255, 0.18); }
 
-  .section-head.is-center { margin-inline: auto; text-align: center; justify-items: center; }
-  .actions.is-center { justify-content: center; margin-top: 40px; }
+  /* The robot stands on the top edge of the run it is watching. */
+  .hero-stage { display: grid; justify-items: center; }
+  .hero-stage :global(.robot) { width: clamp(130px, 15vw, 210px); margin-bottom: -10px; position: relative; z-index: 1; }
+  .hero-stage :global(.runfeed) { width: 100%; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.75); }
 
-  .problem .label { color: var(--accent); }
-  .band-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 16px 28px;
-    margin-top: clamp(40px, 5vw, 56px);
-    text-align: center;
-  }
-  .band-foot p { font-size: var(--fs-md); line-height: 1.45; max-width: 60ch; }
+  .problem { gap: 16px; }
+  .problem h3 { margin-top: 4px; }
 
-  .outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .outcome { gap: 16px; }
-  .outcome-top { display: flex; align-items: center; gap: 14px; }
-  .outcome-icon {
+  .after-chart, .after-list { margin-top: 24px; }
+
+  .outcomes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .outcome {
     display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: var(--accent-tint);
-    color: var(--accent);
+    grid-template-columns: 40px minmax(0, 0.9fr) minmax(0, 1.3fr) minmax(0, 0.55fr);
+    gap: 16px 32px;
+    align-items: start;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line-strong);
+    text-decoration: none;
   }
-  .outcome .label { color: var(--accent); }
-  .outcome h3 { font-size: var(--fs-lg); max-width: 22ch; }
-  .outcome .ticks { padding-top: 4px; }
-  .outcome .ticks li { color: var(--ink); }
+  .outcome h3 { font-size: var(--fs-lg); transition: color 0.15s; }
+  .outcome p { color: var(--muted); }
+  .outcome-service { padding-top: 4px; font-size: var(--fs-sm); font-weight: 500; color: var(--accent); }
+  .outcome:hover h3 { color: var(--accent); }
 
-  .start .section-head { margin-bottom: 0; gap: 24px; }
-  .cto { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-block: 1px solid var(--line-dark); }
-  .cto-mark {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--accent);
-    font: 500 0.75rem/1 var(--font-mono);
-    letter-spacing: 0.06em;
-  }
-  .cto p { color: var(--muted-dark); font-size: var(--fs-base); }
-  .cto strong { color: var(--white); font-weight: 500; }
+  .rail .section-head { margin-bottom: clamp(28px, 3vw, 40px); }
+  .industry { gap: 16px; min-height: 100%; }
+  .industry.is-other { background-color: var(--paper); }
+  .rail :global(.post-card) { height: 100%; }
+
+  .start .section-head { margin-bottom: 0; gap: 22px; }
+  .cto { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-block: 1px solid var(--line-dark); }
+  .cto p { color: var(--white); font-size: var(--fs-base); }
   .assess-card {
     display: grid;
     gap: 28px;
@@ -344,17 +326,15 @@ const steps = [
     border-radius: var(--radius);
     background: var(--ink-raised);
   }
-  .assess-price { font-size: var(--fs-2xl); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
-  .assess-price span { font-size: var(--fs-md); color: var(--muted-dark); letter-spacing: 0; margin-right: 6px; }
-  .assess-guarantee {
-    display: grid;
-    gap: 10px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line-dark);
-    color: var(--muted-dark);
-  }
+  .assess-price { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .assess-price span { font-family: var(--font-sans); font-size: var(--fs-md); font-weight: 400; color: var(--muted-dark); letter-spacing: 0; margin-right: 6px; }
+  .assess-guarantee { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line-dark); }
 
-  @media (max-width: 860px) {
-    .outcomes { grid-template-columns: 1fr; }
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-stage { max-width: 560px; }
+    .outcome { grid-template-columns: 40px minmax(0, 1fr); }
+    .outcome p, .outcome-service { grid-column: 2; }
+    .outcome-service { justify-self: start; text-align: left; }
   }
 </style>

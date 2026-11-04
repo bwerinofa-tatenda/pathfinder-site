@@ -39,17 +39,24 @@
     rewritten around revenue, cost and ROI; about, careers, contact, two SA landers, privacy,
     terms, cookies, 404, og.png, DESIGN.md. QA: 43 pages build, 0 broken internal links, no
     horizontal overflow at 375/768/1280/1920, menu and dropdowns checked on mobile and desktop.
-  - (this commit) brand from the robot logo: new palette and tokens, robot mark in nav and
+  - `76c2abc` brand from the robot logo: new palette and tokens, robot mark in nav and
     footer, favicon.svg/ico, apple-touch-icon and og.png regenerated, navy heroes and CTA band.
     QA: 43 pages build, 0 broken links, no overflow at 375/768/1280 on every page.
-  - (this commit) D1 components landed: Robot, RunFeed, Carousel, RoiChart, reveal.ts. DeepSeek's
+  - `eef604f` D1 components landed: Robot, RunFeed, Carousel, RoiChart, reveal.ts. DeepSeek's
     run and my re-run of `node tools/check-d1.cjs` both ALL PASS; five files read and accepted
     unchanged. services.ts copy rewritten (tells removed, eyebrow `label` fields dropped, uneven
     section shapes); services index and [slug] eyebrows removed.
-- **NEXT:** copy rewrite continues with `src/data/industries.ts`, then home, use-cases pages,
-  pricing, about, careers, contact, landers, Lander/CtaBand/Steps/Footer/404/LegalPage, then
-  `BlockIcon.astro`, global.css cleanup, integration. Owner still owes the OPEN items below
-  before `bookingUrl` is set and the site deploys.
+  - (this commit) home page rebuilt (robot on run feed, unit-bar RoiChart, outcomes rows, two
+    carousels, assessment card), `BlockIcon.astro`, industries.ts and use-cases copy rewritten,
+    global.css cleanup (Plex, dither, seams and notched button gone; card hover is a gradient strip),
+    Steps and ToolStrip restyled, reveal.ts wired in Base, RunFeed mobile layout fixed. QA: 44 pages
+    build, no overflow at 375/1280 on home, use-cases, legal-services, ai-agents.
+- **NEXT:** remove `PageHero` `label` prop and dot grid, and its callers' labels; then pricing,
+  about, careers, contact, landers and `Lander.astro` (RoiPreview to RoiChart), CtaBand guarantee
+  label, Faq and PostPage mono, "Other services/industries" and post keep-reading to Carousel,
+  404, blog tell sweep. Then delete `lab.astro`, `RoiPreview.astro` and retarget or delete
+  `tools/check-d1.cjs`; `npm uninstall @fontsource/ibm-plex-mono`; full QA; DESIGN.md. Owner
+  still owes the OPEN items below before `bookingUrl` is set and the site deploys.
 - **RUNNING OUTSIDE THE TREE:** nothing. (The `opencode.exe serve --service` process started
   2026-10-22 is the owner's own and is not a leftover.)
 - **DECIDED:**

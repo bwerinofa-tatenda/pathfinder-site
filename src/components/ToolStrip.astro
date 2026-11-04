@@ -2,11 +2,11 @@
 // The tools we build in, as a slow strip. The list is duplicated once so the loop is seamless;
 // the copy is hidden from assistive tech. With reduced motion it is a static, wrapped row.
 interface Props { title?: string }
-const { title = 'Built into the tools you already pay for' } = Astro.props;
+const { title = 'We build in the software you already pay for' } = Astro.props;
 const tools = ['Make', 'n8n', 'Zapier', 'Airtable', 'HubSpot', 'Pipedrive', 'Xero', 'Sage', 'Microsoft 365', 'Google Workspace', 'WhatsApp Business', 'Slack'];
 ---
 <section class="strip" aria-label={title}>
-  <p class="label strip-title">{title}</p>
+  <div class="wrap"><p class="strip-title">{title}</p></div>
   <div class="strip-track">
     <ul>{tools.map((t) => <li>{t}</li>)}</ul>
     <ul aria-hidden="true">{tools.map((t) => <li>{t}</li>)}</ul>
@@ -23,8 +23,7 @@ const tools = ['Make', 'n8n', 'Zapier', 'Airtable', 'HubSpot', 'Pipedrive', 'Xer
     border-top: 1px solid var(--line-dark);
     overflow: hidden;
   }
-  .strip-title { justify-self: center; color: var(--muted-dark); }
-  .strip-title::before { background: var(--accent-on-dark); }
+  .strip-title { font-size: var(--fs-sm); color: var(--muted-dark); }
   .strip-track {
     justify-self: start;
     display: flex;

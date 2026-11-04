@@ -12,13 +12,12 @@ const { i } = Astro.props as { i: (typeof industryList)[number] };
 const others = industryList.filter((o) => o.slug !== i.slug);
 ---
 <Base title={`AI & Automation for ${i.title}`} description={i.description}>
-  <PageHero label={i.title} title={i.h1} lede={i.lede} />
+  <PageHero title={i.h1} lede={i.lede} />
 
   <section class="section is-paper">
     <div class="wrap split">
       <div class="section-head">
-        <p class="label">The problem</p>
-        <h2>Growth adds work faster than it adds margin</h2>
+        <h2>{i.problemTitle}</h2>
         <p>{i.context}</p>
       </div>
       <div>
@@ -31,17 +30,15 @@ const others = industryList.filter((o) => o.slug !== i.slug);
   <section class="section is-white">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">The solution</p>
         <h2>{i.areasTitle}</h2>
         <p>{i.areasIntro}</p>
       </div>
-      <div class="areas">
+      <div class="areas" style={`--cols: ${i.areas.length === 3 ? 3 : 2}`}>
         {i.areas.map((a) => (
           <article class="card area">
             <h3>{a.title}</h3>
             <p class="area-problem">{a.problem}</p>
             <ul class="ticks">{a.items.map((t) => <li>{t}</li>)}</ul>
-            <p class="area-why"><strong>Why it matters.</strong> {a.why}</p>
           </article>
         ))}
       </div>
@@ -51,9 +48,8 @@ const others = industryList.filter((o) => o.slug !== i.slug);
   <section class="section is-ink">
     <div class="wrap split">
       <div class="section-head">
-        <p class="label">Example workflows</p>
         <h2>Workflows we build</h2>
-        <p>Each one is scoped, priced and measured before we start, and built in short cycles so you see it working early.</p>
+        <p>Each one is scoped and priced before we start, and you see it working within the first couple of weeks.</p>
       </div>
       <ul class="workflows">{i.workflows.map((w) => <li>{w}</li>)}</ul>
     </div>
@@ -62,7 +58,6 @@ const others = industryList.filter((o) => o.slug !== i.slug);
   <section class="section is-paper">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">Our approach</p>
         <h2>{i.approachTitle}</h2>
         <p>{i.approachIntro}</p>
       </div>
@@ -74,7 +69,6 @@ const others = industryList.filter((o) => o.slug !== i.slug);
     <section class="section is-white">
       <div class="wrap">
         <div class="section-head">
-          <p class="label">{i.focus.label}</p>
           <h2>{i.focus.title}</h2>
           <p>{i.focus.intro}</p>
         </div>
@@ -93,7 +87,7 @@ const others = industryList.filter((o) => o.slug !== i.slug);
 
   <section class="section is-white related">
     <div class="wrap">
-      <div class="section-head"><p class="label">Other industries</p></div>
+      <div class="section-head"><h2>Other industries</h2></div>
       <ul class="related-list">
         {others.map((o) => <li><a href={`/use-cases/${o.slug}`}>{o.title}</a></li>)}
         <li><a href="/services">All services</a></li>
@@ -109,12 +103,10 @@ const others = industryList.filter((o) => o.slug !== i.slug);
   .pressures li { padding: 18px 0 18px 34px; border-bottom: 1px solid var(--line-strong); font-size: var(--fs-md); line-height: 1.4; position: relative; }
   .pressures li::before { content: ''; position: absolute; left: 4px; top: 28px; width: 14px; height: 2px; background: var(--cta); }
   .consequence { margin-top: 28px; padding-left: 18px; border-left: 2px solid var(--ink); font-size: var(--fs-md); line-height: 1.5; max-width: 60ch; }
-  .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .areas { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px; }
   .area { display: flex; flex-direction: column; gap: 16px; }
   .area-problem { color: var(--muted); }
   .area .ticks { font-size: 0.9375rem; padding-top: 16px; border-top: 1px solid var(--line); }
-  .area-why { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
-  .area-why strong { font-weight: 600; color: var(--accent); }
   .workflows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
   .workflows li { position: relative; padding: 18px 0 18px 22px; border-bottom: 1px solid var(--line-dark); line-height: 1.4; }
   .workflows li::before { content: ''; position: absolute; left: 0; top: 26px; width: 6px; height: 6px; background: var(--accent-on-dark); }

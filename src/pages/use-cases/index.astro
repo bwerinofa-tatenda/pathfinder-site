@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import BlockIcon from '../../components/BlockIcon.astro';
 import { industryList } from '../../data/industries';
 ---
 <Base
@@ -9,9 +10,8 @@ import { industryList } from '../../data/industries';
   description="AI and automation for South African cyber security and technology firms, financial services, law firms and recruitment agencies."
 >
   <PageHero
-    label="Industries"
-    title="AI and automation, by industry."
-    lede="Every sector has its own regulators, systems and bottlenecks. We start from how your industry makes money, then automate the work that slows it down and eats into margin."
+    title="What automation looks like in your industry."
+    lede="A law firm bills by the hour and a recruiter by the placement, so the work worth automating is different in each. These pages start from how each industry makes its money."
   />
 
   <section class="section is-white">
@@ -21,7 +21,8 @@ import { industryList } from '../../data/industries';
       </div>
       <div class="grid" style="--min: 260px">
         {industryList.map((i) => (
-          <a class="card industry" href={`/use-cases/${i.slug}`}>
+          <a class="card industry" href={`/use-cases/${i.slug}`} data-reveal>
+            <BlockIcon name={i.slug} />
             <h3>{i.title}</h3>
             <p>{i.lede}</p>
             <ul>{i.areas.map((a) => <li>{a.title}</li>)}</ul>
@@ -35,20 +36,19 @@ import { industryList } from '../../data/industries';
   <section class="section is-paper">
     <div class="wrap split">
       <div class="section-head">
-        <p class="label">Any sector</p>
-        <h2>Built around the process, not the sector</h2>
+        <h2>Your industry isn’t listed?</h2>
       </div>
       <div class="body">
-        <p>Most of the work we automate is shared across industries: enquiries that need routing, documents that need collecting, approvals that need chasing and data that needs to move between systems.</p>
-        <p>If your industry is not listed, the same approach applies. We map how the work moves through your business, find where it stalls, and automate the steps that follow rules, with people kept in charge of the decisions.</p>
+        <p>Most of what we automate turns up in every sector. Enquiries need routing, documents need collecting, approvals need chasing, and data has to get from one system to the next.</p>
+        <p>We’ve picked four industries to write about in detail, and we work outside them too. The first call is where we find out whether your processes are a good fit.</p>
         <p><a class="text-link" href="/services">See all services</a></p>
       </div>
     </div>
   </section>
 
   <CtaBand
-    title="Not sure where to start?"
-    body="Book a free call with our CTO. We'll look at how work moves through your business and tell you where automation would pay back first."
+    title="Talk it through with our CTO"
+    body="Thirty minutes, free. We'll look at how work moves through your business and tell you where automation would pay back first."
   />
 </Base>
 
