@@ -36,7 +36,7 @@ n8n is the most technical of the three, and that is the point. It is open source
 
 The editor is node-based, like Make, but n8n gives you more room to write code. A Code node accepts JavaScript or Python, an HTTP Request node can call almost any API, and expressions let you work with data directly. Custom logic does not force you to another tool.
 
-n8n's app library is smaller than Zapier's, though the HTTP node covers most gaps and community nodes fill some of them. Test community nodes before relying on them. The bigger trade-off is maintenance: a self-hosted instance is only as reliable as the person who looks after it. If nobody owns that work, self-hosting is not the saving it appears to be.
+n8n's app library is smaller than Zapier's, though the HTTP node covers most gaps and community nodes fill some of them. Test community nodes before relying on them. The bigger trade-off is maintenance: a self-hosted instance is only as reliable as the person who looks after it. If nobody owns that work, self-hosting costs more than the price list suggests.
 
 ## What the pricing models reward
 

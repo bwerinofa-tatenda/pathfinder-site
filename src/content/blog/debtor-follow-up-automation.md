@@ -29,7 +29,7 @@ Decide the schedule once, in calm conditions, then follow it without a debate ev
 | Human escalation | 14 working days late | Stops the automated sequence and hands the account to a named person. |
 | Decision point | 30 days late | The owner or finance lead decides the next step, in line with the credit terms. |
 
-A sequence is not a punishment. It is a predictable routine that removes the question "should I chase this yet?" from someone's day. Keep the gaps wide enough that a customer does not feel hounded, and short enough that a late invoice does not drift out of sight.
+A sequence is a predictable routine that removes the question "should I chase this yet?" from someone's day. Keep the gaps wide enough that a customer does not feel hounded, and short enough that a late invoice does not drift out of sight.
 
 ## Personalise from the accounting system
 
@@ -51,13 +51,13 @@ Make the pause easy to set. If it requires a ticket to the IT team, people will 
 
 A reminder that asks for money without making payment easy is only half a reminder. Include a payment link from your provider, whether that is PayFast, Yoco, Ozow or another service, or your bank details for customers who prefer EFT. The link should open on a phone, show the amount and carry the invoice reference through to reconciliation.
 
-For EFT, put the reference format in the message and repeat it on the statement. "Use invoice INV-1042 as your reference" saves the Monday morning exercise of matching unnamed deposits. If you use a payment provider, test the link from a phone on mobile data before a customer sees it. A broken link is worse than no link.
+For EFT, put the reference format in the message and repeat it on the statement. "Use invoice INV-1042 as your reference" saves the Monday morning exercise of matching unnamed deposits. If you use a payment provider, test the link from a phone on mobile data before a customer sees it. A link that fails on a phone costs you the payment.
 
 Keep the wording plain: what is owed, what it is for, how to pay, and who to contact if something is wrong.
 
 ## Send statements on a fixed day
 
-A statement is not a reminder for one invoice. It summarises everything open on the account and gives the customer a way to check their own records before paying. Send it on the same day each month, even when the balance is zero, so the customer learns to expect it.
+A statement summarises everything open on the account and gives the customer a way to check their own records before paying. Send it on the same day each month, even when the balance is zero, so the customer learns to expect it.
 
 A useful statement shows every unpaid invoice, the invoice date, the due date, the amount and the running total. Ask for a remittance advice with every EFT payment. That turns a vague "we paid" into a reference that can be matched the same day.
 
@@ -73,7 +73,7 @@ Two supporting measures help: the share of invoices paid by the due date, and th
 
 Firm means clear about the amount, the due date and the next step. Polite means no sarcasm, no capital letters, no threats and no pretending the reminder is a favour. One sentence can do both: "Invoice INV-1042 was due on 12 October. Please confirm the payment date, or tell us if there is a query we should resolve."
 
-Sign reminders with a real name and a direct phone number. "The finance team" is not a person, and a customer with a problem will not reply to a generic address. If an account manager owns the relationship, the escalation should come from them rather than a shared inbox.
+Sign reminders with a real name and a direct phone number. A customer with a problem is far more likely to reply to a person than to a generic address. If an account manager owns the relationship, the escalation should come from them rather than a shared inbox.
 
 Debtor records contain personal information, so the basics of POPIA apply. The Act is the Protection of Personal Information Act 4 of 2013, enforced by the Information Regulator, and it sets eight conditions for lawful processing. Every responsible party has an Information Officer, by default the head of the organisation, who must be registered with the Regulator. Section 19 requires appropriate, reasonable technical and organisational measures to secure personal information. This is general information, not legal advice.
 

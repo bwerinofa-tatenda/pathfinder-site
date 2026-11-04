@@ -1,72 +1,49 @@
 ---
-// Generated cover art: a small route map seeded from the post slug, so every post gets
-// its own drawing in the same visual language as the home hero.
-interface Props { slug: string; dark?: boolean; class?: string }
-const { slug, dark = false, class: cls } = Astro.props;
+// Generated cover art in the blocks language of the robot mark: a skyline of rounded blocks
+// seeded from the post slug, with the top block of each column in the logo gradient. The card
+// cover is 2:1 and the article header cover (`wide`) is 4:1; each viewBox matches its frame, so no
+// column is ever cropped.
+interface Props { slug: string; dark?: boolean; wide?: boolean; class?: string }
+const { slug, dark = false, wide = false, class: cls } = Astro.props;
 
 let seed = [...slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
 
-const W = 600, H = 340, S = 20;
-const cols = W / S, rows = H / S;
-const snap = (n: number) => Math.round(n) * S + S / 2;
+const U = 30, GAP = 4;
+const W = wide ? 1200 : 600, H = 300;
+const cols = W / U, rows = H / U;
 
-// Route: start on the left edge, step right in runs with vertical jogs, end on the right.
-const pts: [number, number][] = [];
-let cx = 1, cy = 3 + Math.floor(rand() * (rows - 6));
-pts.push([cx, cy]);
-while (cx < cols - 4) {
-  cx = Math.min(cols - 2, cx + 4 + Math.floor(rand() * 7));
-  pts.push([cx, cy]);
-  if (cx >= cols - 2) break;
-  const ny = Math.max(2, Math.min(rows - 3, cy + (rand() < 0.5 ? -1 : 1) * (2 + Math.floor(rand() * 5))));
-  cy = ny;
-  pts.push([cx, cy]);
+// Column heights follow a seeded walk of one block up, down or level, so the skyline climbs in
+// stairs. Two empty rows stay free above the tallest column.
+const heights: number[] = [];
+let h = 2 + Math.floor(rand() * 3);
+for (let c = 0; c < cols; c++) {
+  h = Math.max(1, Math.min(rows - 2, h + Math.floor(rand() * 3) - 1));
+  heights.push(h);
 }
-if (pts[pts.length - 1][0] < cols - 2) pts.push([cols - 2, cy]);
-const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${snap(x)} ${snap(y)}`).join(' ');
 
-// Blockers placed off the route.
-const onRoute = (x: number, y: number, w: number, h: number) =>
-  pts.some(([px, py], i) => {
-    if (!i) return false;
-    const [qx, qy] = pts[i - 1];
-    const minx = Math.min(px, qx) - 1, maxx = Math.max(px, qx) + 1;
-    const miny = Math.min(py, qy) - 1, maxy = Math.max(py, qy) + 1;
-    return x <= maxx && x + w >= minx && y <= maxy && y + h >= miny;
-  });
-const blocks: { x: number; y: number; w: number; h: number }[] = [];
-for (let tries = 0; tries < 120 && blocks.length < 5; tries++) {
-  const w = 3 + Math.floor(rand() * 5), h = 2;
-  const x = 1 + Math.floor(rand() * (cols - w - 2)), y = 1 + Math.floor(rand() * (rows - h - 2));
-  const clash = blocks.some((b) => x < b.x + b.w + 1 && x + w + 1 > b.x && y < b.y + b.h + 1 && y + h + 1 > b.y);
-  if (!clash && !onRoute(x, y, w, h)) blocks.push({ x, y, w, h });
-}
+const cells: { x: number; y: number; top: boolean }[] = [];
+heights.forEach((n, c) => {
+  for (let r = 0; r < n; r++) cells.push({ x: c * U + GAP / 2, y: H - (r + 1) * U + GAP / 2, top: r === n - 1 });
+});
 
 const bg = dark ? '#0e0b2b' : '#f6f4fb';
-const dot = dark ? '#2e2a5a' : '#d3cde3';
-const blockFill = dark ? '#1a1640' : '#ffffff';
-const blockLine = dark ? '#2e2a5a' : '#e6e2f0';
-const route = dark ? '#d99bff' : '#a200d4';
-const startFill = dark ? '#ffffff' : '#16132f';
-const [sx, sy] = pts[0];
-const [ex, ey] = pts[pts.length - 1];
-const patternId = `dots-${slug}`;
+const fill = dark ? '#1f1a4d' : '#e6e2f0';
+const line = dark ? '#2e2a5a' : '#d9d3e8';
+const gradId = `cover-${slug}`;
 ---
-<svg class={cls} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<svg class={cls} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax meet" style={`background: ${bg}`} aria-hidden="true">
   <defs>
-    <pattern id={patternId} width={S} height={S} patternUnits="userSpaceOnUse">
-      <rect x={S / 2 - 1} y={S / 2 - 1} width="2" height="2" fill={dot} />
-    </pattern>
+    <linearGradient id={gradId} x1="0" y1="0" x2={W} y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color={dark ? '#4d54ff' : '#000699'} />
+      <stop offset="0.55" stop-color="#a200d4" />
+      <stop offset="1" stop-color="#f91d8a" />
+    </linearGradient>
   </defs>
   <rect width={W} height={H} fill={bg} />
-  <rect width={W} height={H} fill={`url(#${patternId})`} />
-  {blocks.map((b) => (
-    <rect x={b.x * S + 2} y={b.y * S + 2} width={b.w * S - 4} height={b.h * S - 4} rx="5" fill={blockFill} stroke={blockLine} />
+  {cells.map((b) => (
+    b.top
+      ? <rect x={b.x} y={b.y} width={U - GAP} height={U - GAP} rx="6" fill={`url(#${gradId})`} />
+      : <rect x={b.x + 0.5} y={b.y + 0.5} width={U - GAP - 1} height={U - GAP - 1} rx="5.5" fill={fill} stroke={line} />
   ))}
-  <path d={d} fill="none" stroke={route} stroke-opacity="0.14" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
-  <path d={d} fill="none" stroke={route} stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-  <rect x={snap(sx) - 6} y={snap(sy) - 6} width="12" height="12" fill={startFill} />
-  <circle cx={snap(ex)} cy={snap(ey)} r="11" fill="#f91d8a" fill-opacity="0.2" />
-  <circle cx={snap(ex)} cy={snap(ey)} r="6" fill="#f91d8a" />
 </svg>

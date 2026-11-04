@@ -91,7 +91,7 @@ Put examples in the policy. "Good: summarise this public article and suggest a s
 
 Open a channel for questions and staff it. A chat channel works, and so does a weekly half hour with the policy owner. Answer publicly where you can, because one person's question is usually shared by three others.
 
-Make the right path the easy path. Put approved tools in the bookmark bar, set up work accounts, and remove the need for a personal sign-up. If the approved tool is slower than the free one, people will drift back. That is a design problem, not a discipline problem.
+Make the right path the easy path. Put approved tools in the bookmark bar, set up work accounts, and remove the need for a personal sign-up. If the approved tool is slower than the free one, people will drift back, so fix the tool before you blame the staff.
 
 Add the policy to onboarding, in week one and again in the annual refresher.
 

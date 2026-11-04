@@ -47,7 +47,7 @@ The approval must be about the substance. "Approve this payment to a new supplie
 
 Use this for high-volume, low-stakes work where a mistake is easy to correct. Routine replies, data capture and first-line triage fit. The automation acts, and a team leader checks a random sample each day or week.
 
-The sample must be genuinely random, and the reviewer must have the authority to change the process, not just the output. If the sample fails, widen the review until it holds.
+The sample must be genuinely random, and the reviewer must have the authority to change the process as well as correct the output. If the sample fails, widen the review until it holds.
 
 ### Handle exceptions
 
@@ -83,7 +83,7 @@ Ask for a reason on rejections, but not on every click; a mandatory note trains 
 
 ## Logging who approved what
 
-Log the decision, not just the result. For each approval, record who approved, the date and time, what they were shown, the version of the draft, what they decided and what the system did next. If the approval came through WhatsApp or email, keep the message reference.
+For each approval, record who approved, the date and time, what they were shown, the version of the draft, what they decided and what the system did next. If the approval came through WhatsApp or email, keep the message reference.
 
 The log answers the questions that arrive later: who knew what, when, and on what evidence. It also shows which steps are consistently edited, the best signal for improving the automation. Log the automation's inputs and tool calls too. An approval record alone will not tell you that the agent read the wrong email.
 

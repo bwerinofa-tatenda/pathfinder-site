@@ -6,7 +6,7 @@ category: "Automation"
 kind: article
 ---
 
-No one sets out to build a system in a spreadsheet. Someone opens a file to track one thing, a colleague adds a tab, someone else adds a column, and two years later the business runs on a workbook that nobody fully understands and everybody is afraid to change. Airtable is not a better spreadsheet. It is a small database with a readable front end, and that difference is the whole reason to move.
+No one sets out to build a system in a spreadsheet. Someone opens a file to track one thing, a colleague adds a tab, someone else adds a column, and two years later the business runs on a workbook that nobody fully understands and everybody is afraid to change. Airtable is a small database with a readable front end, and that structure is the reason to move.
 
 ## The signs your spreadsheet has become a system
 
@@ -32,7 +32,7 @@ A client record can hold many projects, and a project can hold many tasks. You e
 
 ### Views
 
-The same table can appear as a grid for the administrator, a calendar for scheduling, a Kanban board for delivery, and a gallery for a product catalogue. Views are not copies. They are different lenses on the same records, each with its own filters, sorts and groupings, so two people can look at the same data and see what their job needs.
+The same table can appear as a grid for the administrator, a calendar for scheduling, a Kanban board for delivery, and a gallery for a product catalogue. Every view shows the same records, each with its own filters, sorts and groupings, so two people can look at the same data and see what their job needs.
 
 ### Permissions
 
@@ -52,7 +52,7 @@ An interface is a purpose-built page on top of the base, with only the fields a 
 
 ## A migration plan that holds up
 
-Moving a live process is not an import. It is a small change programme, and the order matters.
+Moving a live process takes more than an import, and the order of the steps matters.
 
 **1. Map the entities.** Before you open Airtable, list the nouns in the process: clients, projects, quotes, invoices, suppliers, stock items, staff. Each noun becomes a table, and each attribute becomes a field. If two nouns have a one-to-many relationship, that is a link, not a repeated column. This step is usually an afternoon with a whiteboard and the person who actually runs the process.
 
@@ -66,7 +66,7 @@ Moving a live process is not an import. It is a small change programme, and the 
 
 ## When not to move
 
-Airtable is not the answer to every spreadsheet, and pretending otherwise wastes money.
+Some spreadsheets should stay spreadsheets.
 
 If one person owns the data, nobody else needs to see it, and the calculations are simple, a spreadsheet is cheaper and faster. Moving it adds a login, a subscription and another place where something can break, for no gain in control.
 

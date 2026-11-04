@@ -54,11 +54,11 @@ It should not decide whether the client is acceptable. That is a judgement with 
 
 POPIA section 71 gives people protection against decisions based solely on automated processing that have legal or similarly significant effects on them, with listed exceptions. Keeping a person in the loop is good practice and the safer reading of that section.
 
-Build the review step into the workflow. The AI flags, a person confirms or rejects, and the system records who decided and when. The flag is a prompt, not a verdict. If the model is unsure, it should say so and hand the document to a person rather than guess.
+Build the review step into the workflow. The AI flags, a person confirms or rejects, and the system records who decided and when. If the model is unsure, it should say so and hand the document to a person rather than guess.
 
 ## Records, retention and access
 
-FICA requires accountable institutions to identify and verify clients and to keep records. The practical question is whether you can produce a complete, ordered file when asked. A folder of email attachments is not a record system.
+FICA requires accountable institutions to identify and verify clients and to keep records. The practical question is whether you can produce a complete, ordered file when asked. A folder of email attachments rarely passes that test.
 
 Decide three things before you automate: what you keep, where it lives, and who can see it. A client record should hold the documents, the date each was received, the checks performed and the name of the person who signed off. Store that metadata with the file, not in a separate spreadsheet that drifts out of date.
 

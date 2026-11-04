@@ -12,7 +12,7 @@ WhatsApp is where your customers already are, which is exactly why it is easy to
 
 The WhatsApp Business app is the one you install on a phone. It supports a catalogue, quick replies and labels, and suits a business where one or two people answer messages by hand. It is cheap and needs no developer. But it lives on a phone, not in your systems, so nothing joins up with orders, bookings or the CRM unless someone copies it across.
 
-The WhatsApp Business Platform, usually called the Cloud API, is the version you connect to software. Messages arrive through Meta's API, directly or through a provider, and can be routed into a helpdesk, CRM or custom application. You can send automated updates, run a chatbot and keep a record of every conversation. It takes more work, but it is the right base once messaging is part of a process, not a favour.
+The WhatsApp Business Platform, usually called the Cloud API, is the version you connect to software. Messages arrive through Meta's API, directly or through a provider, and can be routed into a helpdesk, CRM or custom application. You can send automated updates, run a chatbot and keep a record of every conversation. It takes more work, but it is the right base once messaging is part of how the business runs.
 
 | | WhatsApp Business app | WhatsApp Business Platform |
 |---|---|---|
@@ -27,7 +27,7 @@ If the person answering WhatsApp also packs orders or writes quotes, the app is 
 
 The platform draws a line at 24 hours. When a customer messages you, you have 24 hours to reply with ordinary free-form messages. That is your service window. Once it closes, anything you start must use a message template that the platform approved in advance.
 
-Templates are not a formality: you write the wording, submit it for review and wait. Build the ones you need before launch: order dispatched, delivery today, appointment reminder, quote follow-up, request received. Keep each short, specific and honest about why you are messaging. A promotion dressed up as an update fools nobody.
+Each template has to be written, submitted for review and approved, which takes time. Build the ones you need before launch: order dispatched, delivery today, appointment reminder, quote follow-up, request received. Keep each short, specific and honest about why you are messaging. A promotion dressed up as an update fools nobody.
 
 The window restarts each time the customer messages you. Sending a template does not reopen it; only the customer's reply does. If a customer has gone quiet for a week, a template lets you make one relevant follow-up, not send a weekly newsletter.
 
@@ -37,7 +37,7 @@ The window restarts each time the customer messages you. Sending a template does
 
 These are the safest messages you can send: the customer is already waiting for them. Trigger them from the order record.
 
-Send three or four updates that matter: order confirmed, ready, out for delivery, delivered. Each message should carry the order number, new status, next step and a way to reply. "Your parcel is at our depot" without a date for the next move is admin, not service.
+Send three or four updates that matter: order confirmed, ready, out for delivery, delivered. Each message should carry the order number, new status, next step and a way to reply. "Your parcel is at our depot" needs a date for the next move to be any use.
 
 Picture a 40-person logistics firm in Durban whose dispatcher copies tracking numbers into WhatsApp by hand. The transport system can send the same update when a trip is loaded, with the driver's name and an expected window. The dispatcher gets the afternoon back, and the customer gets one clear answer instead of two.
 
@@ -45,13 +45,13 @@ Picture a 40-person logistics firm in Durban whose dispatcher copies tracking nu
 
 A reminder is welcome when it helps someone keep a commitment. Send it the day before, with the date, time, place and anything they need to bring. Add a simple way to confirm or reschedule, and make sure a reschedule actually changes the booking.
 
-One reminder is service; three is nagging. If there is no reply, let the booking stand or call them. Do not send the same message every few hours. If they reply that they cannot make it, route that into the booking system, not into an inbox that will be read tomorrow.
+Send one reminder. If there is no reply, let the booking stand or call them. Do not send the same message every few hours. If they reply that they cannot make it, route that into the booking system, not into an inbox that will be read tomorrow.
 
 ### Quote follow-ups
 
-Quotes go cold because nobody chased them, not because the customer said no. One short follow-up is useful. Six is harassment.
+Many quotes go cold because nobody chased them.
 
-Send one follow-up a few days later, inside the window if you can, with a template if you cannot. Include the quote reference, amount, expiry date and one clear question: proceed, or adjust something? If there is no reply, one nudge near the expiry date is enough. Then stop and mark the record.
+Send one short follow-up a few days later, inside the window if you can, with a template if you cannot. Include the quote reference, amount, expiry date and one clear question: proceed, or adjust something? If there is no reply, one nudge near the expiry date is enough. Then stop and mark the record.
 
 Picture a small steel fabricator in Gauteng that sends twenty quotes a week. The owner remembers maybe half. A rule that logs each quote and sends one follow-up turns memory into a decision: chase, revise or close.
 
@@ -61,7 +61,7 @@ A chatbot is good at a narrow set of questions: opening hours, address, lead tim
 
 Build the bot around an approved list of answers, not a general model that improvises. When a question falls outside the list, or the customer asks for a person, hand over immediately. The bot should say what it can help with, answer in the customer's language where you can support it, and never pretend to be human.
 
-The measure of a good FAQ bot is not how many conversations it closes. It is how quickly it gets the difficult ones to someone who can help.
+Judge the bot by how quickly it gets the difficult conversations to someone who can help.
 
 ## The messages that get you blocked
 
@@ -85,7 +85,7 @@ When you hand over, pass the context: name, number, what the customer asked, wha
 
 Pause the bot on that thread once a person takes over. An automated "how can I help?" while an agent is typing is worse than no bot at all. Set expectations for when a person will reply, especially after hours. If nobody is available, say so, log the request and give a real time.
 
-Route by topic and, where you can staff it, by language. A handover to an agent who cannot read the message is not a handover.
+Route by topic and, where you can staff it, by language, so the person who picks up the thread can read it.
 
 ## Logging the conversation into your CRM
 

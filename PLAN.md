@@ -23,13 +23,11 @@
   scratch clone, scripts not run), `frontend-design`.
 - **LEGS:**
   - D1 (DeepSeek v4.1 flash max via opencode): `Robot`, `RunFeed`, `Carousel`, `RoiChart`,
-    `src/scripts/reveal.ts`. Brief `briefs/d1-components.md`, check `node tools/check-d1.cjs`,
-    fixture `src/pages/lab.astro` (delete after integration).
-  - Me, in parallel: `BlockIcon.astro`, global.css changes, all copy (home, data files, pages,
-    landers, components, 404), eyebrow removal, blog tell sweep.
-  - Then: integrate components into pages, delete `lab.astro` and `RoiPreview.astro`, QA (build,
-    links, overflow 375/768/1280, motion and reduced-motion screenshots of every page type),
-    DESIGN.md, commit.
+    `src/scripts/reveal.ts`. Brief `briefs/d1-components.md` (historical; it names the old
+    `check-d1.cjs` and the lab fixture). The check is now `node tools/check-motion.cjs` against
+    the home page.
+  - Me: `BlockIcon.astro`, global.css changes, all copy (home, data files, pages, landers,
+    components, 404, blog), eyebrow removal, integration, QA, DESIGN.md.
 - **DONE:**
   - `7333a9a` scaffold: design system, nav, footer, logo, favicon, path-finding hero, homepage.
   - `5dc4232` services index and 7 service pages, pricing, industries index and 4 industry
@@ -46,17 +44,22 @@
     run and my re-run of `node tools/check-d1.cjs` both ALL PASS; five files read and accepted
     unchanged. services.ts copy rewritten (tells removed, eyebrow `label` fields dropped, uneven
     section shapes); services index and [slug] eyebrows removed.
-  - (this commit) home page rebuilt (robot on run feed, unit-bar RoiChart, outcomes rows, two
+  - `178165c` home page rebuilt (robot on run feed, unit-bar RoiChart, outcomes rows, two
     carousels, assessment card), `BlockIcon.astro`, industries.ts and use-cases copy rewritten,
     global.css cleanup (Plex, dither, seams and notched button gone; card hover is a gradient strip),
     Steps and ToolStrip restyled, reveal.ts wired in Base, RunFeed mobile layout fixed. QA: 44 pages
     build, no overflow at 375/1280 on home, use-cases, legal-services, ai-agents.
-- **NEXT:** remove `PageHero` `label` prop and dot grid, and its callers' labels; then pricing,
-  about, careers, contact, landers and `Lander.astro` (RoiPreview to RoiChart), CtaBand guarantee
-  label, Faq and PostPage mono, "Other services/industries" and post keep-reading to Carousel,
-  404, blog tell sweep. Then delete `lab.astro`, `RoiPreview.astro` and retarget or delete
-  `tools/check-d1.cjs`; `npm uninstall @fontsource/ibm-plex-mono`; full QA; DESIGN.md. Owner
-  still owes the OPEN items below before `bookingUrl` is set and the site deploys.
+  - `7d95949` remaining pages: PageHero label and dot grid removed, pricing, about, careers,
+    contact, landers (`Lander.astro` now uses RoiChart), CtaBand, Faq, PostPage, 404 and legal
+    copy rewritten; related services, industries and articles moved to carousels; `lab.astro`,
+    `RoiPreview.astro` and IBM Plex Mono removed; `check-d1.cjs` renamed `check-motion.cjs`.
+  - (this commit) blog tell sweep (about 50 contrast-reveal lines rewritten across 16 posts),
+    `PostCover` redrawn as a seeded block skyline (2:1 card and 4:1 `wide` header, never
+    cropped), DESIGN.md documents the blocks system. QA: 43 pages build, 0 broken links, 0
+    overflow and 0 JS errors on all 43 pages at 375/768/1280, `node tools/check-motion.cjs` ALL
+    PASS, reduced-motion shots of six page types show all content.
+- **NEXT:** the redesign is complete. Owner still owes the OPEN items below before `bookingUrl` is
+  set and the site deploys.
 - **RUNNING OUTSIDE THE TREE:** nothing. (The `opencode.exe serve --service` process started
   2026-10-22 is the owner's own and is not a leftover.)
 - **DECIDED:**

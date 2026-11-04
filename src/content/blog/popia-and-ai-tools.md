@@ -34,7 +34,7 @@ Accountability sits behind both. Your Information Officer, by default the head o
 
 ## Be open about it
 
-Openness is easy to skip because it feels like paperwork. It is not just paperwork. Your privacy notice should say that you use AI tools to process personal information, what you use them for, and where the data is processed. If a customer would be surprised to learn that their email was sent to a model provider, the notice is not doing its job.
+Openness is easy to skip because it feels like paperwork, but section 18 of POPIA requires it. Your privacy notice should say that you use AI tools to process personal information, what you use them for, and where the data is processed. If a customer would be surprised to learn that their email was sent to a model provider, the notice is not doing its job.
 
 Staff need a shorter version: one page that says which tools are approved, what may never be pasted, and who to ask when unsure. A rule that lives only in a policy folder will not stop the paste that matters.
 

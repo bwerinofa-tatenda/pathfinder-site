@@ -46,31 +46,56 @@ it for decoration.
 
 ## Type
 
-- **Sans:** Schibsted Grotesk Variable, self-hosted. Headings are weight 500 with -0.03em tracking.
-- **Mono:** IBM Plex Mono, for the uppercase micro-labels (`.label`) with a 4px square, and table
-  heads.
-- **Scale:** `--fs-label` 12px, `--fs-sm` 15px, `--fs-base` 17px, `--fs-md` 20px, then fluid
+- **Display:** Jost Variable (`--font-display`), headings at 600 with -0.025em tracking; H3 at 560.
+  Its geometric shapes match the rounded blocks of the mark.
+- **Text:** Schibsted Grotesk Variable (`--font-sans`), self-hosted.
+- **No mono face** in the interface. `--font-mono` is the system mono, used only for `code` in
+  prose.
+- **Scale:** `--fs-label` 14px, `--fs-sm` 15px, `--fs-base` 17px, `--fs-md` 20px, then fluid
   `--fs-lg`, `--fs-xl`, `--fs-2xl`, `--fs-3xl` (H1).
 - **Headline punctuation:** H1s end with a full stop. H2s and CTA band titles don't.
+- **No eyebrows.** `.label` (sentence case, 600, muted) names a group that has no heading of its
+  own, such as a footer column or a post category. It never sits above a heading.
 
 ## Shape and layout
 
-- Cards: flat, 1px `--line` border, `--radius` 12px, no shadow. Only the nav dropdown and the
-  example roadmap in the home hero have a shadow.
+- **Built from blocks.** The robot mark is nine rounded blocks, so the site's graphics are too:
+  icons, the ROI chart and the robot all use the same rounded-block unit.
+- Cards: flat, 1px `--line` border, `--radius` 4px, no drop shadow. A linked card (`a.card`)
+  answers hover and focus with a 3px strip of `--brand-gradient` that fills along its bottom edge.
+- Drop shadows only on the nav dropdown, the home hero run feed and the chart tooltip.
+- Everything is left-aligned: headings, section heads and card content start on the page column.
 - Heroes (home, `PageHero`, `Lander`) are navy with `--brand-glow`; the nav stays white.
 - `--wrap` 1240px, `--gutter` 20 to 40px fluid, `--section` 72 to 136px fluid, `--nav-h` 68px.
 - `.grid` uses `auto-fit` with `--min` per call, so a short row stretches to fill the width.
+- `.split` puts the section head in a narrower sticky left column from 900px up.
 
 ## Motion
 
-One orchestrated moment per page: on the home page the example roadmap rows arrive in rank order
-and the total counts up. The tool strip scrolls slowly and pauses on hover. Everything respects
-`prefers-reduced-motion`.
+- **The one authored moment:** on the home page the robot assembles block by block on load, then
+  blinks and follows the pointer, and nods as each run-feed step completes.
+- **Reveal:** `[data-reveal]` content below the fold builds up from its bottom edge as it scrolls
+  in (`src/scripts/reveal.ts`, wired in `Base`). Used on grouped content only, never on every
+  heading.
+- **Answers to the user:** the card hover strip, carousel controls, FAQ toggle, chart tooltips.
+- The tool strip scrolls slowly and pauses on hover.
+- With `prefers-reduced-motion` or without JavaScript nothing is hidden and nothing animates.
+- `node tools/check-motion.cjs` (needs a built `dist`) checks the robot, reveal and carousel.
 
-## Components that carry the sales story
+## Components
 
-- `RoiPreview`: the example roadmap (opportunity, gain, Rand value a year, payback). Figures are
-  labelled illustrative.
+- `BlockIcon`: icons drawn from rounded blocks in the logo gradient, keyed by service or industry
+  slug. Money is a Rand "R", never `$`.
+- `Robot`: the hero mark, assembled from its nine blocks.
+- `RunFeed`: an example run (an after-hours enquiry from form to booked call) that the robot stands
+  on. Labelled as an example.
+- `RoiChart`: the example roadmap as a unit bar chart, one block = R10,000 a year, one series in
+  `--accent`, values in ink, a tooltip with the working and a table view. Follows the `dataviz`
+  rules. Figures are labelled illustrative.
+- `Carousel`: native scroll-snap with buttons; it bleeds to the right edge with the first slide on
+  the page column. Used for articles, other services and other industries.
+- `PostCover`: article art, a skyline of blocks seeded from the slug with each column's top block
+  in the logo gradient. Card covers are 2:1; `wide` is the 4:1 article header.
 - `RoiCalculator`: the visitor's own numbers, giving annual cost of repetitive work and what
   automating a share of it gives back.
 - `ToolStrip`: the tools we build into.
@@ -94,3 +119,8 @@ and the total counts up. The tool strip scrolls slowly and pauses on hover. Ever
   `--cta`, class `is-cta`) so the next palette change is values only. Heroes, the tool strip, the
   CTA band and dark sections moved to navy to cut the white. Post grid on mobile uses
   `minmax(0, 1fr)`, which stops wide article content from overflowing at 375px.
+- **2026-11-04, built from blocks.** Owner feedback: generic and static, generic icons, layouts
+  leaning right. Added `BlockIcon`, `Robot`, `RunFeed`, `RoiChart` (replaces `RoiPreview`),
+  `Carousel` and the reveal; `PostCover` redrawn as blocks. Jost for display. Removed IBM Plex Mono, eyebrow labels, the notched
+  button, dot grids and dither seams. Copy rewritten site-wide, blog included, to remove
+  contrast-reveal phrasing.

@@ -12,7 +12,7 @@ A supplier invoice usually arrives by email, as a PDF or a photo of a piece of p
 
 The steps are familiar. An invoice lands in a shared mailbox or someone's personal inbox. A clerk downloads it, renames the file, and keys the supplier, invoice date, invoice number, line items, VAT and cost code into the accounting system. Then they email a manager for approval, wait, follow up, and file the document somewhere that makes sense at the time.
 
-The time goes into the handoffs, not the typing. Switching between inbox, PDF, accounting system and a spreadsheet takes a few minutes each time, and those minutes repeat for every invoice. Chasing an approval can take days. Fixing a mis-keyed supplier or a VAT line at month end takes longer than keying it correctly the first time.
+Most of the time goes into the handoffs. Switching between inbox, PDF, accounting system and a spreadsheet takes a few minutes each time, and those minutes repeat for every invoice. Chasing an approval can take days. Fixing a mis-keyed supplier or a VAT line at month end takes longer than keying it correctly the first time.
 
 Duplicate invoices get paid because nobody checks, early settlement discounts get missed because the bill sits in an inbox, and suppliers call to ask where their payment is.
 
@@ -32,7 +32,7 @@ Not every invoice will arrive there. Add a forwarding rule for the staff who sti
 
 AI document extraction reads the PDF or image and returns structured fields: supplier name, invoice number, invoice date, due date, currency, line items, net amount, VAT and total. It handles layouts a fixed template would miss, including scans.
 
-Treat extraction as a proposal, not a posting. Each field should carry a confidence score, and any field below your threshold should go to a human. Keep the original document linked to the record so whoever checks it can see the source.
+Treat what the extraction returns as a draft for checking. Each field should carry a confidence score, and any field below your threshold should go to a human. Keep the original document linked to the record so whoever checks it can see the source.
 
 ### Validation against supplier and VAT rules
 
@@ -49,7 +49,7 @@ Each failed rule should give a clear reason. "VAT is R1,240 but 15% of the net i
 
 ### Duplicate checks
 
-Match on supplier and invoice number first, then on amount, date and a hash of the file. Check against open bills in Xero or Sage and against the archive of everything already processed. Suppliers resend invoices, and staff forward the same email twice. A duplicate check is cheap. A duplicate payment is not.
+Match on supplier and invoice number first, then on amount, date and a hash of the file. Check against open bills in Xero or Sage and against the archive of everything already processed. Suppliers resend invoices, and staff forward the same email twice. A duplicate check costs far less than a duplicate payment.
 
 ### Approval routing by amount
 
@@ -61,7 +61,7 @@ Route each bill according to your policy, not according to who is online. A simp
 
 The approval request should carry the invoice image, the extracted fields and two buttons, approve or query. Record who approved and when. If nobody responds within a set time, escalate to the next person.
 
-Write the thresholds down and review them once a year. Approval by amount is a policy choice, not a software setting.
+Management sets the thresholds as finance policy. Write them down and review them once a year.
 
 ### Posting a draft bill to Xero or Sage Accounting
 
@@ -69,7 +69,7 @@ Once approved, the flow creates a draft bill in the accounting system. The suppl
 
 Draft, not authorised. A person still reviews and posts, or the system posts on a schedule after a final check. Xero's API can create a bill as a draft. Sage's APIs differ by product and region, so confirm what your edition supports before you design this step. If the accounting system rejects the bill, it goes back to the exception queue with the reason attached.
 
-Post the bill, not the payment. Payment remains a separate step with its own approval, because paying the wrong supplier is much harder to undo than correcting a draft bill.
+The flow posts the bill and stops there. Payment remains a separate step with its own approval, because paying the wrong supplier is much harder to undo than correcting a draft bill.
 
 ## Where a human must stay
 

@@ -6,7 +6,7 @@ category: "Guides"
 kind: guide
 ---
 
-Automation projects tend to go wrong in the buying, not the building. A business picks a partner on a confident demo and a low hourly rate, then discovers months later that nobody measured the problem, nobody documented the build, and the accounts belong to someone else. The questions in this guide are the ones that show the difference before you sign.
+Many automation projects go wrong before anything is built, when the partner is chosen. A business picks a partner on a confident demo and a low hourly rate, then discovers months later that nobody measured the problem, nobody documented the build, and the accounts belong to someone else. The questions in this guide are the ones that show the difference before you sign.
 
 ## Start from the problem, not the tool
 
@@ -38,7 +38,7 @@ Ask about the fallback too. If the automation stops on a Friday afternoon, who n
 
 ### How do you measure success?
 
-The partner should state what will be measured before the build starts: hours saved, errors avoided, cycle time, items processed without touch. Ask to see the baseline in your own numbers. If nobody has measured the current process, no one can prove the automation improved it. A deployment is not a result.
+The partner should state what will be measured before the build starts: hours saved, errors avoided, cycle time, items processed without touch. Ask to see the baseline in your own numbers. If nobody has measured the current process, no one can prove the automation improved it.
 
 Ask how the number will be measured after go-live and who collects it. A monthly one-page review is enough, as long as it compares the same figures you agreed at the start.
 
@@ -58,7 +58,7 @@ This is general information, not legal advice.
 
 ## Red flags
 
-A red flag is not a reason to walk away on its own. It is a question to press on.
+One red flag on its own is a reason to ask harder questions. Several together are a reason to walk away.
 
 ### No baseline measurement
 
@@ -74,7 +74,7 @@ When the only tool in the proposal is an agent, the partner is fitting the probl
 
 ### No documentation
 
-If the proposal does not mention documentation, training or handover, assume there will be none. The build will work until the person who made it stops answering. Documentation is not paperwork. It is the thing that lets you change supplier, survive staff turnover and pass an audit.
+If the proposal does not mention documentation, training or handover, assume there will be none. The build will work until the person who made it stops answering. Documentation is what lets you change supplier, survive staff turnover and pass an audit.
 
 ### Vendor lock-in
 
@@ -106,7 +106,7 @@ Payment terms matter too. A large upfront payment makes you a funder. Milestones
 
 A good first engagement is small, fixed in scope and measurable. One process, one owner, one clear result. It should be possible to describe the finish line in a sentence and check it against a number you both agreed before the work started.
 
-Say the scope is supplier invoice capture for one entity, up to 500 invoices a month, with a four-week build and a two-week shadow run where the old and new methods run side by side. The fee is fixed, training and documentation are included, and the success measure is the number of invoices processed without manual capture plus the error count. That is a test you can judge. A twelve-month programme touching five departments is not a first engagement but a bet.
+Say the scope is supplier invoice capture for one entity, up to 500 invoices a month, with a four-week build and a two-week shadow run where the old and new methods run side by side. The fee is fixed, training and documentation are included, and the success measure is the number of invoices processed without manual capture plus the error count. That is a test you can judge. A twelve-month programme touching five departments is too big for a first engagement.
 
 Fixed scope does not mean no changes. It means changes have a written price and a decision. Ask how the partner handles a discovery that something is harder than expected: do they stop, explain and re-quote, or do they absorb it and rush? The first is professional; the second tends to end in a broken build or a surprise invoice.
 

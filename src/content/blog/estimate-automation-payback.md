@@ -33,7 +33,7 @@ Running costs are R2,000 a month for the subscription, R1,000 a month for suppor
 
 Net benefit is R10,530 minus R3,120 for 20 hours, minus R468 for 3 hours, minus R3,468 in running costs. That is R3,474 a month. Payback is R48,000 divided by R3,474, or 13.8 months. Round it to 14.
 
-That is not a triumphant number. At 14 months the project is worth doing if the process will run for years and the error cost is real. It is not worth doing if the accounting system is being replaced next year.
+That is a modest result. At 14 months the project is worth doing if the process will run for years and the error cost is real. It is not worth doing if the accounting system is being replaced next year.
 
 | Line | Amount |
 |---|---|
@@ -54,7 +54,7 @@ Fewer errors is the easiest benefit to count and the one most often left out. Go
 
 Faster cash needs care. If you invoice R2 million a month and automation lets you send invoices three days earlier, about R200,000 arrives three days earlier. That is a timing gain, not profit. It is worth something only if it reduces overdraft interest or helps you avoid a loan. Ask your accountant for a monthly Rand figure, or leave it out.
 
-Better work is a real reason to automate and a poor number to bank. If the saved hours clear a backlog, serve more customers or free someone for better work, say so. Do not add a Rand value unless you can point to a hire you will not make, overtime you will not pay, or work you can now take on. Otherwise it is a hope, not a benefit.
+Better work is a real reason to automate and a poor number to bank. If the saved hours clear a backlog, serve more customers or free someone for better work, say so. Do not add a Rand value unless you can point to a hire you will not make, overtime you will not pay, or work you can now take on. Otherwise leave it out of the sum.
 
 ## Costs people forget
 
@@ -73,7 +73,7 @@ Monthly net benefit = time saved + error costs avoided + cash benefit, minus sub
 
 Payback in months = one-off cost divided by monthly net benefit.
 
-Three rules keep it honest. Use the full cost of a person's time, not basic salary. Subtract running costs before you divide. Then run a pessimistic case: half the time saved and twice the build cost. If it still works, you have a strong case; if it only works in the optimistic case, you have a hobby.
+Three rules keep it honest. Use the full cost of a person's time, not basic salary. Subtract running costs before you divide. Then run a pessimistic case: half the time saved and twice the build cost. If it still works, you have a strong case. If it only works in the optimistic case, don't build it yet.
 
 Decide what payback you will accept before you see the number. A simple policy is 12 months for a core process, 18 at the outside for a small internal tool, and anything longer needs a reason that is not "it would be nice".
 
@@ -87,7 +87,7 @@ Some automations should not be built. Before you build, sort last month's items 
 - **The benefit depends on behaviour you cannot enforce.** If staff still email PDFs and print them, the automation sits beside the old process, not in place of it.
 - **The real problem is upstream.** A bad purchase order form or a supplier who sends statements instead of invoices will still be a problem after the build.
 - **Nobody will own it.** An automation without an owner becomes an orphan with a subscription.
-- **The only benefit is better work.** If no hire is avoided, no overtime falls and no revenue follows, the case is a preference, not an investment.
+- **The only benefit is better work.** If no hire is avoided, no overtime falls and no revenue follows, the numbers don't support the spend.
 
 ## Where to start
 

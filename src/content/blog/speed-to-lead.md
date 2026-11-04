@@ -6,7 +6,7 @@ category: "Sales & CRM"
 kind: article
 ---
 
-An enquiry arrives when the buyer is already interested. What happens next decides whether you join the conversation or become the supplier who replied too late. Fast response is not about working harder; it is about building a process that does not depend on someone noticing an email.
+An enquiry arrives when the buyer is already interested. What happens next decides whether you join the conversation or become the supplier who replied too late. Replying fast takes a process that works even when nobody happens to be watching the inbox.
 
 ## Why a slow first reply loses the deal
 
@@ -37,7 +37,7 @@ If an enquiry is not in the CRM, it did not happen. It is the only rule that mak
 
 ## Make the first reply useful
 
-An automatic acknowledgement is not a response. A line that thanks the buyer and promises to be in touch tells them nothing and gives them no reason to wait. A useful first reply does four things:
+A line that thanks the buyer and promises to be in touch tells them nothing and gives them no reason to wait. A useful first reply does four things:
 
 - confirms that the message arrived
 - names the person or team who will handle it
@@ -68,7 +68,7 @@ Ask as few questions as possible at first contact. Three or four fields are usua
 
 Use structured fields, not free text. A region picklist, a product picklist and a budget band can drive routing and reporting. A paragraph in a notes field cannot.
 
-Qualification is not a gate. It is a way to send each enquiry to the right next step, including the honest answer that you are not the right supplier.
+The answers decide where each enquiry goes next, and sometimes the right next step is telling the buyer you're the wrong supplier.
 
 ## Escalate when nobody responds
 
@@ -81,11 +81,11 @@ Use an escalation ladder:
 3. After that, notify the team lead or manager.
 4. If the lead is high value or the buyer is waiting, escalate immediately.
 
-An escalation that emails the person who ignored the first alert is not an escalation. The second step must move the lead to someone else, or the process only documents the delay.
+The second step must move the lead to someone else. Emailing the person who ignored the first alert only records the delay.
 
 After-hours leads need their own rule. Send the acknowledgement, queue the lead for the next working morning, and assign the queue before the day starts.
 
-## Measure the clock, not the feeling
+## Measure response time properly
 
 Response time is easy to measure badly. Define it first: the time from lead creation to the first reply from a person, not the automated acknowledgement. Then measure it by channel, by owner and by hour of day.
 
@@ -93,13 +93,13 @@ A single average hides the problem: a few slow leads disappear inside many fast 
 
 Count leads with no reply and leads with no owner. A response-time average can miss both.
 
-A weekly review is enough. Pick the slowest leads, read the messages, and ask what caused the delay: no owner, wrong owner, after-hours arrival, or a reply that needed information nobody had. Fix the cause, not the number.
+A weekly review is enough. Pick the slowest leads, read the messages, and ask what caused the delay: no owner, wrong owner, after-hours arrival, or a reply that needed information nobody had. Then fix that cause.
 
 The dashboard can be simple. A saved CRM view with arrival time, first reply time, owner and status will do more than a reporting project that never ships.
 
 ## Follow up, then stop
 
-A first reply starts a conversation. It does not end one. If the buyer goes quiet, one polite follow-up on the next working day is reasonable. If the buyer asks to be left alone, stop.
+If the buyer goes quiet, one polite follow-up on the next working day is reasonable. If the buyer asks to be left alone, stop.
 
 If you add the lead to a marketing sequence, section 69 of POPIA restricts direct marketing by email, SMS and WhatsApp: it needs consent, unless the person is an existing customer who bought a similar product or service and was given a chance to opt out, and every message must offer an opt-out. On WhatsApp, business-initiated messages outside the 24-hour customer service window also need pre-approved templates. This is general information, not legal advice.
 

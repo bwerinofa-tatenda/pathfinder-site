@@ -50,7 +50,7 @@ The pattern is the same in every case: the agent prepares, a person decides. The
 
 ## Bad jobs for an agent
 
-Some jobs should stay with people. The reason is not that today's models are weak. It is that a wrong answer lands on someone who never agreed to the risk, and the damage is hard to undo.
+Some jobs should stay with people, however good the models get, because a wrong answer lands on someone who never agreed to the risk and the damage is hard to undo.
 
 ### Final credit and hiring decisions
 
@@ -74,7 +74,7 @@ An agent without limits is a risk with a login. These controls are not exotic. T
 
 **Tool permissions.** Decide what the agent can read and what it can change. Most jobs need read access only. Where it must write, limit it to the records it needs, use a dedicated account, and keep administrative credentials out of reach. If the agent only needs leave balances, it does not need payroll.
 
-**Human approval.** Put an approval step in front of anything that leaves the company, changes a record or spends money. Make the approval a real decision: show the draft, the source and the reason, not a button that says "approve all". A person who rubber-stamps every output is not a control.
+**Human approval.** Put an approval step in front of anything that leaves the company, changes a record or spends money. Make the approval a real decision: show the draft, the source and the reason, and never a button that says "approve all". If the reviewer approves everything unread, the step protects nothing.
 
 **Logging.** Record what the agent was asked, which tools it called, what came back and who approved the result. Logs let you answer a customer complaint and spot a pattern before it becomes a problem. POPIA section 19 requires appropriate, reasonable technical and organisational measures to secure personal information, and logging is part of that picture. Keep the logs for a set period and treat them as personal information in their own right.
 

@@ -33,7 +33,7 @@ The distinction matters because each kind fails differently. A broken rule usual
 | Dashboard and reporting | Build a daily operations summary from several systems | Looker Studio, Power BI, Airtable, SQL |
 | Custom tool | Build a small internal app for a process no product covers | Python, C#, SQL |
 
-The table is not a menu. A single job often uses three rows at once: a model reads the document, a workflow applies the approval rules, and an integration writes the result into the accounting system. The right question is not which tool to use, but which part of the process needs judgement, which part needs a rule, and which part needs a connection.
+A single job often uses three rows at once: a model reads the document, a workflow applies the approval rules, and an integration writes the result into the accounting system. So the useful question is which part of the process needs judgement, which part needs a rule, and which part needs a connection.
 
 ## What you should receive
 
@@ -54,17 +54,17 @@ If any of these is missing, ask why before you sign off.
 
 ### Discovery
 
-Discovery is one or two working sessions, not a sales call. The agency maps the process as it actually runs: who starts it, what triggers it, which systems are involved, where the exceptions go, what goes wrong, how long it takes and how often it happens. The output is a process map and a list of candidates.
+Discovery takes one or two working sessions. The agency maps the process as it actually runs: who starts it, what triggers it, which systems are involved, where the exceptions go, what goes wrong, how long it takes and how often it happens. The output is a process map and a list of candidates.
 
 ### Assessment
 
 Assessment ranks the candidates. Frequency, stability of the rules, quality of the input data, cost of failure and ease of testing all matter. A process that happens twice a month and needs a person's full attention is a worse first project than one that happens daily and follows a clear path.
 
-Each candidate gets a return estimate with its assumptions stated: volume, minutes per run, hourly cost, error and rework cost. If a number is a guess, it should be labelled a guess. The output is a prioritised roadmap, not a pitch for the biggest possible build.
+Each candidate gets a return estimate with its assumptions stated: volume, minutes per run, hourly cost, error and rework cost. If a number is a guess, it should be labelled a guess. The output is a prioritised roadmap. If it reads like a case for the biggest possible build, ask why.
 
 ### Build
 
-Build in short increments. Start with one path end to end, in your accounts, using your data. Demonstrate it every week. A six-month build with nothing visible until the end is a warning sign, not a sign of thoroughness.
+Build in short increments. Start with one path end to end, in your accounts, using your data. Demonstrate it every week. A six-month build with nothing visible until the end is a warning sign.
 
 ### Test
 
@@ -85,7 +85,7 @@ An agency cannot deliver alone. A project needs five things from the client.
 - **A process owner.** One person who knows the process, can answer questions and can sign off. A committee slows every decision.
 - **Access.** Accounts, admin rights, API keys and a test environment where one exists. Give the minimum access needed, log it, and remove it at the end.
 - **Test data.** Realistic data that is safe to use. Personal information in test data is still personal information, so anonymise it or use synthetic records.
-- **Decisions.** What counts as an exception, who approves, what the system should do when it is unsure, and how much error is tolerable. These are business decisions, not technical ones.
+- **Decisions.** What counts as an exception, who approves, what the system should do when it is unsure, and how much error is tolerable. The business has to make these calls; the agency can't.
 - **Time.** A few hours a week from the process owner and access to the people who will test. Projects stall when the client disappears.
 
 ## Who owns what at the end
@@ -102,9 +102,9 @@ Before the final payment, ask for a full export and a run-through from a fresh l
 
 Two things should end the conversation.
 
-**Do not lock you into its own accounts.** An agency that builds in its own workspace, bills tools through its own account and holds the only copy of the documentation has made itself hard to leave. That may be good for the agency. It is bad for you.
+**Do not lock you into its own accounts.** An agency that builds in its own workspace, bills tools through its own account and holds the only copy of the documentation has made itself hard to leave.
 
-**Do not build without a measured baseline.** If nobody records the current time, volume, error rate and cost, nobody can say whether the project worked. The feeling that it is faster is not a result. A baseline takes a few hours and protects both sides.
+**Do not build without a measured baseline.** If nobody records the current time, volume, error rate and cost, nobody can say whether the project worked. A baseline takes a few hours and protects both sides.
 
 Other warning signs: automating a process nobody has defined, skipping the exception path, promising full autonomy from day one, hiding how often the model is wrong, shipping without monitoring, and writing custom code where a native connector would do the job.
 

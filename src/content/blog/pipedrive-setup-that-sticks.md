@@ -21,7 +21,7 @@ A stage should mark something the buyer has done. If it marks something your tea
 | Proposal sent | Proposal walked through, questions answered | The buyer engaged with the price and scope. |
 | Verbal yes | Signed order or written approval received | The buyer committed in a form you can file. |
 
-Four to six stages is usually enough for an SME. Each stage needs an exit rule, an owner and a next step. A deal with no dated activity is not really in a stage; it is parked. Treat it that way: move it back, put it in a nurture list, or close it.
+Four to six stages is usually enough for an SME. Each stage needs an exit rule, an owner and a next step. A deal with no dated activity has stopped moving, whatever stage it shows. Move it back, put it in a nurture list, or close it.
 
 ## Keep required fields to the minimum
 
@@ -31,7 +31,7 @@ Every extra required field is a tax on the person closest to the buyer, and busy
 
 ## Automations that remove admin
 
-The point of automation is not to look clever. It is to remove the five minutes after every call and the ten minutes before every review. Pipedrive has native automations and webhooks. Make, n8n or Zapier handle the logic that crosses systems.
+Automate the five minutes of admin after every call and the ten minutes before every review. Pipedrive has native automations and webhooks. Make, n8n or Zapier handle the logic that crosses systems.
 
 ### Create deals from web forms
 
@@ -57,7 +57,7 @@ One meeting, same time, 30 to 45 minutes, every week. Go deal by deal, oldest fi
 
 If there has been no buyer action since the last review, the deal moves back a stage, goes to a nurture list, or closes as lost with a reason. That sounds harsh. It is also the fastest way to stop a forecast from turning into fiction.
 
-The review is not a forecast call and not a performance review. It is a hygiene routine. Keep it boring. Boring reviews surface problems early, while there is still time to act.
+Keep the review to pipeline hygiene, and leave forecasts and performance for other meetings. A short, routine review surfaces problems early, while there is still time to act.
 
 ## Report on three things
 
@@ -65,15 +65,15 @@ Build one dashboard, not twelve. If a report does not lead to a decision, delete
 
 ### Stage conversion
 
-Count deals that entered each stage and deals that moved on. The gap tells you where the pipeline leaks. Look at the stage first, then the owner. A stage that leaks for everyone is a design problem, not a people problem.
+Count deals that entered each stage and deals that moved on. The gap tells you where the pipeline leaks. Look at the stage first, then the owner. If a stage leaks for every owner, fix the stage.
 
 ### Deal age
 
-Time in stage matters more than total age. A deal that has been in "Proposal" for six weeks is not progressing; it is waiting. Set a threshold per stage and use it to trigger a review, not an automatic loss.
+Time in stage matters more than total age. A deal that has sat in "Proposal" for six weeks has stalled. Set a threshold per stage and use it to trigger a review, not an automatic loss.
 
 ### Activity
 
-Completed calls, meetings and emails per owner, plus overdue activities. Use it to spot a full diary that produces no movement, or an empty diary that needs help. Do not use it as a league table. Activity is a leading indicator, not a score.
+Completed calls, meetings and emails per owner, plus overdue activities. Use it to spot a full diary that produces no movement, or an empty diary that needs help. Don't turn it into a league table.
 
 ## Common mistakes
 
@@ -81,7 +81,7 @@ The same mistakes show up again and again. They are cheaper to fix before the fi
 
 - Copying a twelve-stage enterprise pipeline into a ten-person sales team. Every extra stage is another place for a deal to hide.
 - Making every field required. The team will fill the gaps with guesses.
-- Automating outbound email or WhatsApp without checking consent and including an opt-out. That is a legal problem, not just a deliverability problem.
+- Automating outbound email or WhatsApp without checking consent and including an opt-out. It hurts deliverability, and under POPIA it can be unlawful.
 - Using the CRM to watch people rather than to help them sell. The team notices, and they stop updating.
 - Letting duplicates pile up until nobody trusts the record.
 - Launching without a weekly review. The tool cannot enforce a habit.

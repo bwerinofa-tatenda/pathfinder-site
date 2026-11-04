@@ -53,7 +53,7 @@ const ld = {
       </p>
     </div>
     <div class="wrap cover-wrap">
-      <PostCover slug={post.id} dark={isGuide} class="cover" />
+      <PostCover slug={post.id} dark={isGuide} wide class="cover" />
     </div>
   </header>
 
@@ -102,7 +102,8 @@ const ld = {
   .cover-wrap :global(.cover) {
     display: block;
     width: 100%;
-    height: clamp(160px, 22vw, 300px);
+    height: auto;
+    aspect-ratio: 4 / 1;
     border: 1px solid var(--line);
     border-bottom: 0;
     border-radius: var(--radius) var(--radius) 0 0;

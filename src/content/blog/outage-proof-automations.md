@@ -6,7 +6,7 @@ category: "Automation"
 kind: article
 ---
 
-An automation that only runs while one office PC is switched on is not really an automation. It is a habit that depends on a machine, a plug and a fibre line all behaving at once. The fix is not more monitoring: it is designing the workflow so that a failure pauses the work instead of destroying it.
+An automation that only runs while one office PC is switched on depends on a machine, a plug and a fibre line all behaving at once. More monitoring won't fix that. The workflow has to be designed so that a failure pauses the work instead of destroying it.
 
 ## The office PC is a single point of failure
 
@@ -20,7 +20,7 @@ The deeper problem is that the machine holds three things at once: the schedule,
 
 Cloud hosting means the workflow runs on a machine you do not own, in a data centre with its own power and connectivity. Your office can go dark and the process keeps running, or at least keeps its place in line. The scheduler, the connection details and the run history live somewhere other than a reception desk.
 
-Hosting is not magic. The platform can have an outage too, and the systems you connect to can fail. The point is not to avoid failure. The point is to make failure recoverable without someone driving to the office.
+The platform can have an outage too, and the systems you connect to can fail. What hosting buys you is recovery that doesn't need someone to drive to the office.
 
 It also helps when staff change. If the person who built the script leaves, a hosted workflow with a named owner and a visible run history can be picked up by someone else. A scheduled task on a PC that nobody documents is much harder to inherit.
 
@@ -36,7 +36,7 @@ Use a queue wherever a step writes something important: an invoice, a payment in
 
 A retry is only useful if it is patient. Retry with a gap, and make the gap longer each time: a minute, five minutes, half an hour. This is often called exponential backoff, and the name is the only complicated part. A tight loop of retries can look like an attack to the system you are calling, and it can turn a short outage into a longer block.
 
-Set a limit. After five or six attempts, stop and move the item to a parking bay, sometimes called a dead-letter queue. Alert the owner and keep the original data so the item can be replayed once the problem is fixed. A retry that never gives up is not resilience. It is a queue that grows forever and hides the fact that something is broken.
+Set a limit. After five or six attempts, stop and move the item to a parking bay, sometimes called a dead-letter queue. Alert the owner and keep the original data so the item can be replayed once the problem is fixed. A retry that never gives up builds a queue that grows forever and hides the fact that something is broken.
 
 ## Idempotency: the same step twice must be safe
 
@@ -48,7 +48,7 @@ The usual guard is a key from the source system, such as the order number, store
 
 ## Make a named person responsible
 
-An alert sent to a shared inbox is not an alert. It is a hope. Choose a named person, and a named backup, for each workflow. Tell them what a failure means and what to do in the first ten minutes.
+An alert sent to a shared inbox tends to be read by nobody. Choose a named person, and a named backup, for each workflow. Tell them what a failure means and what to do in the first ten minutes.
 
 A good alert answers four questions: which workflow failed, which record was involved, what was expected to happen, and what the person should do next. A link to the failed run is worth more than a paragraph of log text.
 
