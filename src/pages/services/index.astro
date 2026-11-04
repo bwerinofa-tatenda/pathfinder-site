@@ -11,16 +11,14 @@ const [assessment, ...rest] = serviceList;
   description="AI readiness assessments, AI agents, operational automation, system integration, secure AI, sales and marketing automation and revenue operations for South African businesses."
 >
   <PageHero
-    label="Services"
-    title="AI and automation services that grow revenue and cut costs."
-    lede="Most clients start with the AI Readiness Assessment, so every Rand goes where it pays back first. If you already know what needs automating, we can go straight to a fixed-price build."
+    title="What we build, and what each one costs to start."
+    lede="Most businesses start with the assessment, because it tells you which of these is worth paying for. If you already know what needs automating, we can price the build straight away."
   />
 
   <section class="section is-white">
     <div class="wrap">
       <a class="start card" href={`/services/${assessment.slug}`}>
         <div class="start-copy">
-          <p class="label is-cta">Start here</p>
           <h2>{assessment.title}</h2>
           <p>{assessment.lede}</p>
         </div>
@@ -37,7 +35,7 @@ const [assessment, ...rest] = serviceList;
             <a class="row" href={`/services/${s.slug}`}>
               <h2 class="row-title">{s.title}</h2>
               <p class="row-body">{s.lede}</p>
-              <p class="row-price"><span class="label">From</span> {s.price.from}</p>
+              <p class="row-price"><span class="muted">from</span> {s.price.from}</p>
             </a>
           </li>
         ))}
@@ -47,8 +45,8 @@ const [assessment, ...rest] = serviceList;
   </section>
 
   <CtaBand
-    title="Find out where automation will pay first"
-    body="The assessment ranks every opportunity in your business by what it's worth in Rand, so your first build is the one that pays back fastest."
+    title="Not sure which of these you need?"
+    body="That's what the first call is for. Tell us where the time goes and we'll say which service fits, or whether you need one at all."
   />
 </Base>
 
@@ -62,7 +60,7 @@ const [assessment, ...rest] = serviceList;
     border-color: var(--ink);
   }
   .start-copy { display: grid; gap: 18px; }
-  .start-copy p:not(.label) { font-size: var(--fs-md); line-height: 1.5; max-width: 56ch; }
+  .start-copy p { font-size: var(--fs-md); line-height: 1.5; max-width: 56ch; }
   .start-side { display: grid; align-content: end; gap: 10px; }
   .start-price { font-size: var(--fs-xl); font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: var(--ink) !important; }
   .start-price span { font-size: var(--fs-base); color: var(--muted); letter-spacing: 0; }

@@ -15,8 +15,8 @@ const { s } = Astro.props as { s: Service };
 const others = serviceList.filter((o) => o.slug !== s.slug);
 ---
 <Base title={s.title} description={s.description}>
-  <PageHero label={s.label} title={s.h1} lede={s.lede}>
-    <p class="price-line"><span class="label">From</span> <strong>{s.price.from}</strong> <span class="muted">{s.price.note}</span></p>
+  <PageHero title={s.h1} lede={s.lede}>
+    <p class="price-line"><span>From</span> <strong>{s.price.from}</strong> <span class="muted">{s.price.note}</span></p>
   </PageHero>
 
   <section class="section is-paper">
@@ -49,7 +49,6 @@ const others = serviceList.filter((o) => o.slug !== s.slug);
   <section class="section is-ink on-ink">
     <div class="wrap split">
       <div class="section-head">
-        <p class="label">Agreed before the build</p>
         <h2>{s.measure.title}</h2>
         <p>{s.measure.intro}</p>
         <div class="actions"><a class="btn btn-primary" href={bookingHref}>Book a discovery call</a></div>
@@ -79,7 +78,6 @@ const others = serviceList.filter((o) => o.slug !== s.slug);
     <section class="section is-white">
       <div class="wrap">
         <div class="section-head">
-          <p class="label">{s.extra.label}</p>
           <h2>{s.extra.title}</h2>
           <p>{s.extra.intro}</p>
         </div>
@@ -99,7 +97,7 @@ const others = serviceList.filter((o) => o.slug !== s.slug);
     <div class="wrap split">
       <div class="section-head">
         <h2>{s.audience.title}</h2>
-        <div class="actions"><a class="btn btn-secondary" href={bookingHref}>Sound familiar? Book a call</a></div>
+        <div class="actions"><a class="btn btn-secondary" href={bookingHref}>Book a call</a></div>
       </div>
       <ul class="audience">
         {s.audience.items.map((a) => <li>{a}</li>)}
@@ -120,7 +118,7 @@ const others = serviceList.filter((o) => o.slug !== s.slug);
 
   <section class="section is-white related">
     <div class="wrap">
-      <div class="section-head"><p class="label">Other services</p></div>
+      <div class="section-head"><h2>Other services</h2></div>
       <ul class="related-list">
         {others.map((o) => (
           <li><a href={`/services/${o.slug}`}>{o.title}</a></li>

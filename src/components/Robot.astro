@@ -1,0 +1,263 @@
+---
+// The brand robot at display size. The same nine shapes as Logo.astro, split into parts so the
+// script can assemble them, let the eyes follow the pointer, blink, and react to robot:work.
+interface Props {
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { tone = 'dark', class: className } = Astro.props;
+const edge = tone === 'dark' ? '#4d54ff' : '#000699';
+const uid = Math.random().toString(36).slice(2, 8);
+---
+
+<div class={`robot${className ? ` ${className}` : ''}`} data-robot>
+  <svg viewBox="-14 -16 118 114" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id={`robot-g-${uid}`} cx="47" cy="46" r="50" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#F91D8A" />
+        <stop offset="0.45" stop-color="#A200D4" />
+        <stop offset="1" stop-color={edge} />
+      </radialGradient>
+      <radialGradient id={`robot-f-${uid}`} cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#A200D4" stop-opacity="0.45" />
+        <stop offset="1" stop-color="#A200D4" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <ellipse class="robot-floor" cx="45" cy="88" rx="44" ry="6" fill={`url(#robot-f-${uid})`} />
+    <g fill={`url(#robot-g-${uid})`}>
+      <g data-part="foot-l"><rect x="17" y="73" width="21" height="13" rx="2" /></g>
+      <g data-part="foot-r"><rect x="52" y="73" width="21" height="13" rx="2" /></g>
+      <g data-part="leg-l"><rect x="29" y="63" width="9" height="11" /></g>
+      <g data-part="leg-r"><rect x="52" y="63" width="9" height="11" /></g>
+      <g data-part="body"><rect x="20" y="33" width="50" height="31" rx="2" /></g>
+      <g data-part="shoulders"><rect x="13" y="34" width="64" height="9" /></g>
+      <g data-part="arm-l"><rect x="0" y="31" width="13" height="32" rx="2" /></g>
+      <g data-part="arm-r"><rect x="77" y="31" width="13" height="32" rx="2" /></g>
+      <g data-part="head">
+        <g class="robot-look">
+          <rect x="22" y="0" width="46" height="25" rx="3" />
+          <g class="robot-eyes">
+            <g class="robot-blink">
+              <circle cx="35" cy="12.5" r="5.5" fill="#fff" />
+              <circle cx="55" cy="12.5" r="5.5" fill="#fff" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .robot {
+    width: clamp(150px, 26vw, 300px);
+    aspect-ratio: 118 / 114;
+  }
+  .robot svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .robot-look,
+  .robot-eyes {
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .robot-blink {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  [data-part='arm-r'],
+  [data-part='arm-l'] {
+    transform-box: fill-box;
+    transform-origin: 50% 8%;
+  }
+  /* Hide the parts before the script takes over, but never leave them hidden if it never runs. */
+  @media (prefers-reduced-motion: no-preference) {
+    .robot:not(.is-ready) [data-part] {
+      opacity: 0;
+      animation: robot-show 0s 2.5s forwards;
+    }
+  }
+  @keyframes robot-show {
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+  const play = (el: Element, keyframes: Keyframe[], options: KeyframeAnimationOptions) => {
+    const animation = el.animate(keyframes, options);
+    // Never leave a finished animation attached to the element.
+    animation.finished.then(() => animation.cancel()).catch(() => {});
+    return animation;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-robot]').forEach((robot) => {
+    const part = (name: string) => robot.querySelector<SVGGElement>(`[data-part="${name}"]`);
+    const eyes = robot.querySelector<SVGGElement>('.robot-eyes');
+    const look = robot.querySelector<SVGGElement>('.robot-look');
+    const blink = robot.querySelector<SVGGElement>('.robot-blink');
+
+    if (reduceMotion) {
+      robot.classList.add('is-ready');
+      return;
+    }
+
+    // Assembly. Start every part in the same tick that is-ready switches the CSS guard off.
+    robot.classList.add('is-ready');
+    const assembly: Array<[string, string, number]> = [
+      ['foot-l', 'translateY(-14px)', 0],
+      ['foot-r', 'translateY(-14px)', 60],
+      ['leg-l', 'translateY(-14px)', 120],
+      ['leg-r', 'translateY(-14px)', 170],
+      ['body', 'translateY(-18px)', 240],
+      ['shoulders', 'translateY(-18px)', 280],
+      ['arm-l', 'translateX(-16px)', 380],
+      ['arm-r', 'translateX(16px)', 380],
+      ['head', 'translateY(-26px)', 520],
+    ];
+
+    let headAnimation: Animation | undefined;
+    for (const [name, from, delay] of assembly) {
+      const el = part(name);
+      if (!el) continue;
+      const animation = play(
+        el,
+        [
+          { transform: from, opacity: 0 },
+          { transform: 'none', opacity: 1 },
+        ],
+        { duration: 620, delay, easing: EASE, fill: 'backwards' },
+      );
+      if (name === 'head') headAnimation = animation;
+    }
+
+    if (blink) {
+      play(
+        blink,
+        [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
+        { duration: 200, delay: 1040, fill: 'backwards' },
+      );
+    }
+
+    let onScreen = true;
+    new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+      },
+      { threshold: 0 },
+    ).observe(robot);
+
+    let blinkTimer: number | undefined;
+    const doBlink = () => {
+      if (!blink) return;
+      blink.animate(
+        [
+          { transform: 'scaleY(1)' },
+          { transform: 'scaleY(0.1)' },
+          { transform: 'scaleY(1)' },
+        ],
+        { duration: 160, easing: 'ease-in-out' },
+      );
+    };
+    const blinkTick = () => {
+      if (!document.hidden && onScreen) {
+        doBlink();
+        if (Math.random() < 0.2) window.setTimeout(doBlink, 220);
+      }
+      blinkTimer = window.setTimeout(blinkTick, 3200 + Math.random() * 3600);
+    };
+
+    // Looking at the pointer, on devices with a real pointer.
+    if (hoverFine) {
+      let pointerX = 0;
+      let pointerY = 0;
+      let frame = 0;
+
+      const applyLook = () => {
+        frame = 0;
+        const head = part('head');
+        if (!head || !eyes || !look) return;
+        const rect = head.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const clamp = (n: number) => Math.max(-1, Math.min(1, n));
+        const dx = clamp((pointerX - cx) / (window.innerWidth / 2));
+        const dy = clamp((pointerY - cy) / (window.innerHeight / 2));
+        eyes.style.transform = `translate(${dx * 3}px, ${dy * 2}px)`;
+        look.style.transform = `translate(${dx * 1.2}px, ${dy * 0.8}px)`;
+      };
+
+      window.addEventListener(
+        'pointermove',
+        (event) => {
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+          if (!frame) frame = window.requestAnimationFrame(applyLook);
+        },
+        { passive: true },
+      );
+
+      document.documentElement.addEventListener(
+        'pointerleave',
+        () => {
+          if (frame) {
+            window.cancelAnimationFrame(frame);
+            frame = 0;
+          }
+          if (eyes) eyes.style.transform = '';
+          if (look) look.style.transform = '';
+        },
+        { passive: true },
+      );
+    }
+
+    // Reacting to work.
+    const nod = () => {
+      const head = part('head');
+      if (!head) return;
+      head.animate(
+        [{ transform: 'none' }, { transform: 'translateY(2.5px)' }, { transform: 'none' }],
+        { duration: 280, easing: 'ease-out' },
+      );
+    };
+    const wave = () => {
+      const arm = part('arm-r');
+      if (!arm) return;
+      arm.animate(
+        [
+          { transform: 'none' },
+          { transform: 'rotate(-28deg)' },
+          { transform: 'rotate(-14deg)' },
+          { transform: 'rotate(-28deg)' },
+          { transform: 'none' },
+        ],
+        { duration: 900, easing: 'ease-in-out' },
+      );
+    };
+
+    document.addEventListener('robot:work', (event) => {
+      const kind = (event as CustomEvent<{ kind?: string }>).detail?.kind;
+      if (kind === 'nod') nod();
+      else if (kind === 'wave') {
+        wave();
+        nod();
+      }
+    });
+
+    if (headAnimation) {
+      headAnimation.finished
+        .then(() => {
+          document.dispatchEvent(new CustomEvent('robot:built'));
+          blinkTimer = window.setTimeout(blinkTick, 3200 + Math.random() * 3600);
+        })
+        .catch(() => {});
+    }
+  });
+</script>

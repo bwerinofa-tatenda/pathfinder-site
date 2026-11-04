@@ -42,13 +42,16 @@
   - (this commit) brand from the robot logo: new palette and tokens, robot mark in nav and
     footer, favicon.svg/ico, apple-touch-icon and og.png regenerated, navy heroes and CTA band.
     QA: 43 pages build, 0 broken links, no overflow at 375/768/1280 on every page.
-- **NEXT:** wait for D1, then run `node tools/check-d1.cjs` myself and read the five files. Owner
-  still owes the OPEN items below before `bookingUrl` is set and the site deploys.
-- **RUNNING OUTSIDE THE TREE:** D1 opencode run, dispatched 2026-11-04 from `pathfinder-site/`
-  against commit (see the commit that adds `briefs/d1-components.md`). Scope: the five files
-  listed in the brief only. Report: opencode stdout saved to the session scratchpad as `d1.log`.
-  Leftover check: `git status --short` must show only those five files plus my own edits, and
-  `Get-CimInstance Win32_Process -Filter "Name='opencode.exe'"` must be empty after it exits.
+  - (this commit) D1 components landed: Robot, RunFeed, Carousel, RoiChart, reveal.ts. DeepSeek's
+    run and my re-run of `node tools/check-d1.cjs` both ALL PASS; five files read and accepted
+    unchanged. services.ts copy rewritten (tells removed, eyebrow `label` fields dropped, uneven
+    section shapes); services index and [slug] eyebrows removed.
+- **NEXT:** copy rewrite continues with `src/data/industries.ts`, then home, use-cases pages,
+  pricing, about, careers, contact, landers, Lander/CtaBand/Steps/Footer/404/LegalPage, then
+  `BlockIcon.astro`, global.css cleanup, integration. Owner still owes the OPEN items below
+  before `bookingUrl` is set and the site deploys.
+- **RUNNING OUTSIDE THE TREE:** nothing. (The `opencode.exe serve --service` process started
+  2026-10-22 is the owner's own and is not a leftover.)
 - **DECIDED:**
   - Rebuild as a static Astro site with the old URLs, not a restyle of the scraped Next.js export.
     The scraped copy lives in three places per page (HTML, RSC payload, JS chunks) and belongs to
@@ -63,7 +66,8 @@
     a month.
   - No Calendly, GTM or Lusha from the old site. Booking goes through `src/config.ts`
     (`bookingUrl`); empty means CTAs go to `/contact`.
-  - Fonts self-hosted from npm: Schibsted Grotesk (variable) and IBM Plex Mono.
+  - Fonts self-hosted from npm: Jost (variable) for display, Schibsted Grotesk (variable) for
+    text. IBM Plex Mono is dropped in the "built from blocks" redesign.
   - Visual tokens follow `../RESTYLE_BRIEF.md` for type and shape. Colour comes from the owner's
     robot logo (`../LogoMakr-5ta5tw.png`), which supersedes the brief's bolt mark and its purple
     and orange. Wordmark stays "Pathfinder Technologies".

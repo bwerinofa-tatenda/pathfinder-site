@@ -1,0 +1,406 @@
+---
+// A unit bar chart of the assessment roadmap. One block is one `unit` rand of value a year, so a
+// row can be counted rather than eyeballed. The table toggle exposes the same numbers as text.
+import type { RoadmapRow } from '../data/roadmap';
+
+interface Props {
+  rows: RoadmapRow[];
+  unit: number;
+  title: string;
+  subtitle: string;
+  note: string;
+}
+
+const { rows, unit, title, subtitle, note } = Astro.props;
+const max = Math.ceil(Math.max(...rows.map((row) => row.value)) / unit);
+const total = rows.reduce((sum, row) => sum + row.value, 0);
+const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
+const uid = Math.random().toString(36).slice(2, 8);
+
+const plotted = rows.map((row) => {
+  const full = Math.floor(row.value / unit);
+  const f = Math.round((row.value / unit - full) * 1000) / 1000;
+  return { ...row, full, f };
+});
+---
+
+<figure class="roichart" data-roichart aria-labelledby={`rc-title-${uid}`}>
+  <div class="rc-head">
+    <div>
+      <p class="rc-title" id={`rc-title-${uid}`}>{title}</p>
+      <p class="rc-sub">{subtitle}</p>
+    </div>
+    <button type="button" class="rc-toggle" aria-pressed="false" hidden>Show as table</button>
+  </div>
+  <ol class="rc-list" style={`--max: ${max}`}>
+    {plotted.map((row, index) => (
+      <li
+        class="rc-row"
+        tabindex="0"
+        style={`--i: ${index}`}
+        aria-label={`${row.task}: ${rand(row.value)} a year, pays back in ${row.payback}`}
+      >
+        <div class="rc-task">
+          <span class="rc-name">{row.task}</span>
+          <span class="rc-gain">{row.gain}</span>
+        </div>
+        <div class="rc-bar" aria-hidden="true">
+          {Array.from({ length: row.full }, (_, j) => (
+            <span class="rc-block" style={`--j: ${j}`}></span>
+          ))}
+          {row.f > 0 && <span class="rc-block is-part" style={`--j: ${row.full}; --f: ${row.f}`}></span>}
+        </div>
+        <p class="rc-value">{rand(row.value)}</p>
+        <p class="rc-pay">Pays back in {row.payback}</p>
+        <div class="rc-tip" aria-hidden="true">
+          <p class="rc-tip-task">{row.task}</p>
+          <p>{row.working} = {rand(row.value)} a year</p>
+          <p>Pays back in {row.payback}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <table class="rc-table" hidden>
+    <thead>
+      <tr>
+        <th scope="col">Opportunity</th>
+        <th scope="col">Gain</th>
+        <th scope="col">Working</th>
+        <th scope="col">Value a year</th>
+        <th scope="col">Pays back in</th>
+      </tr>
+    </thead>
+    <tbody>
+      {plotted.map((row) => (
+        <tr>
+          <th scope="row">{row.task}</th>
+          <td>{row.gain}</td>
+          <td>{row.working}</td>
+          <td>{rand(row.value)}</td>
+          <td>{row.payback}</td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row" colspan="3">Total value a year</th>
+        <td>{rand(total)}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+  <div class="rc-foot">
+    <p class="rc-key"><span class="rc-block rc-key-block" aria-hidden="true" style="--i: 0; --j: 0"></span>One block is {rand(unit)} a year</p>
+    <p class="rc-total">Total value a year <strong data-count={total}>{rand(total)}</strong></p>
+  </div>
+  <figcaption class="rc-note">{note}</figcaption>
+</figure>
+
+<style>
+  .roichart {
+    margin: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+  }
+  .roichart [hidden] {
+    display: none !important;
+  }
+  .rc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px clamp(20px, 3vw, 32px);
+    border-bottom: 1px solid var(--line);
+  }
+  .rc-head > div {
+    min-width: 0;
+  }
+  .rc-title {
+    font-weight: 600;
+  }
+  .rc-sub {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .rc-toggle {
+    flex: none;
+    min-height: 36px;
+    padding: 0 12px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    font: 500 0.8125rem/1 var(--font-sans);
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .rc-toggle:hover {
+      border-color: var(--ink);
+    }
+  }
+  .rc-list {
+    list-style: none;
+    margin: 0;
+    padding: 8px 0;
+  }
+  .rc-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 6.5rem 8.5rem;
+    gap: 0 20px;
+    align-items: center;
+    padding: 14px clamp(20px, 3vw, 32px);
+    border-bottom: 1px solid var(--line);
+    outline: none;
+  }
+  .rc-row:last-child {
+    border-bottom: none;
+  }
+  .rc-row:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  @media (hover: hover) {
+    .rc-row:hover {
+      background: var(--paper);
+    }
+  }
+  .rc-name {
+    display: block;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .rc-gain {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .rc-bar {
+    display: grid;
+    grid-template-columns: repeat(var(--max), minmax(0, 1fr));
+    gap: 2px;
+    align-items: center;
+  }
+  .rc-block {
+    height: 20px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .rc-block.is-part {
+    width: calc(var(--f) * 100%);
+  }
+  .rc-value {
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .rc-pay {
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .rc-tip {
+    position: absolute;
+    z-index: 2;
+    right: clamp(20px, 3vw, 32px);
+    bottom: calc(100% - 10px);
+    width: max-content;
+    max-width: min(22rem, calc(100% - 40px));
+    background: var(--ink);
+    color: var(--white);
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    box-shadow: 0 8px 24px rgba(14, 11, 43, 0.22);
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 0.16s,
+      transform 0.16s,
+      visibility 0.16s;
+  }
+  .rc-row:focus-visible .rc-tip,
+  .rc-row:focus .rc-tip {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: hover) {
+    .rc-row:hover .rc-tip {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .rc-tip-task {
+    font-weight: 600;
+  }
+  .rc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .rc-table:not([hidden]) {
+    display: block;
+    overflow-x: auto;
+  }
+  .rc-table th,
+  .rc-table td {
+    padding: 12px clamp(12px, 2vw, 20px);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .rc-table thead th {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .rc-table tfoot th,
+  .rc-table tfoot td {
+    border-bottom: none;
+  }
+  .rc-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    padding: 16px clamp(20px, 3vw, 32px);
+    border-top: 1px solid var(--line);
+  }
+  .rc-key {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .rc-key-block {
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+  .rc-total {
+    font-weight: 500;
+  }
+  .rc-total strong {
+    margin-left: 12px;
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .rc-note {
+    padding: 0 clamp(20px, 3vw, 32px) 18px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  @media (max-width: 720px) {
+    .rc-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'task task'
+        'bar bar'
+        'pay value';
+      row-gap: 10px;
+    }
+    .rc-task {
+      grid-area: task;
+    }
+    .rc-bar {
+      grid-area: bar;
+    }
+    .rc-pay {
+      grid-area: pay;
+      text-align: left;
+    }
+    .rc-value {
+      grid-area: value;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .roichart.is-armed .rc-block {
+      opacity: 0;
+    }
+    .roichart.is-in .rc-block {
+      animation: rc-block 0.24s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: calc(var(--i) * 140ms + var(--j) * 16ms);
+    }
+  }
+  @keyframes rc-block {
+    from {
+      opacity: 0;
+      transform: translateX(-6px);
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (n: number) => `R${Math.round(n).toLocaleString('en-US')}`;
+
+  document.querySelectorAll<HTMLElement>('[data-roichart]').forEach((chart) => {
+    const toggle = chart.querySelector<HTMLButtonElement>('.rc-toggle');
+    const list = chart.querySelector<HTMLElement>('.rc-list');
+    const table = chart.querySelector<HTMLTableElement>('.rc-table');
+    const total = chart.querySelector<HTMLElement>('.rc-total strong[data-count]');
+
+    if (toggle) toggle.hidden = false;
+
+    if (toggle && list && table) {
+      toggle.addEventListener('click', () => {
+        const showTable = table.hidden;
+        table.hidden = !showTable;
+        list.hidden = showTable;
+        toggle.setAttribute('aria-pressed', String(showTable));
+        toggle.textContent = showTable ? 'Show as chart' : 'Show as table';
+      });
+    }
+
+    if (reduceMotion || !total) return;
+
+    const rect = chart.getBoundingClientRect();
+    const viewport = window.innerHeight || document.documentElement.clientHeight;
+    const visible = Math.max(0, Math.min(rect.bottom, viewport) - Math.max(rect.top, 0));
+    if (rect.height > 0 && visible / rect.height >= 0.35) return;
+
+    const target = Number(total.dataset.count);
+    chart.classList.add('is-armed');
+    total.textContent = 'R0';
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry || !entry.isIntersecting) return;
+        observer.disconnect();
+        chart.classList.remove('is-armed');
+        chart.classList.add('is-in');
+        window.setTimeout(() => chart.classList.remove('is-in'), 2000);
+
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min(1, Math.max(0, (now - start) / 1200));
+          const eased = 1 - Math.pow(1 - t, 3);
+          if (t < 1) {
+            total.textContent = fmt(Math.round((target * eased) / 100) * 100);
+            window.requestAnimationFrame(tick);
+          } else {
+            total.textContent = fmt(target);
+          }
+        };
+        window.requestAnimationFrame(tick);
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(chart);
+  });
+</script>
