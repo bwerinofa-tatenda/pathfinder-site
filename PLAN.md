@@ -2,8 +2,34 @@
 
 ## STATUS
 
-- **STATUS:** complete, awaiting owner review
+- **STATUS:** in progress: "built from blocks" redesign. Owner feedback: design generic and
+  static, icons generic (and `$` is wrong for Rand), layouts lean right, wants carousels and
+  motion, copy still reads as AI-written; quality bar is the ArtSeer site. Logo stays as is.
 - **LAST UPDATED:** 2026-11-04
+- **DIRECTION ("built from blocks"):** the robot mark is nine rounded blocks, so the site is too.
+  - Hero, left-aligned: copy on the left; on the right the large robot assembles block by block on
+    load (the one authored moment), then blinks and looks at the pointer, above an example run feed
+    (an after-hours enquiry handled form-to-booked-call). Each finished step makes the robot nod.
+  - ROI roadmap becomes a unit bar chart (one block = R10,000 a year), dataviz rules: one series in
+    `#a200d4` (validated on light), 20px bars, 2px gaps, values in ink, hover/focus tooltip with the
+    working, table view toggle, blocks fill when in view.
+  - Icons: `BlockIcon.astro`, authored from rounded blocks in the logo gradient, Rand "R" for money.
+  - Carousels (`Carousel.astro`, native scroll-snap, bleeds right, first slide on the page column).
+  - Dropped: eyebrow labels, IBM Plex Mono, notched button, hard offset hover shadow, dither seams.
+    Reveal is a bottom-up clip build, used on grouped content only, never on every heading.
+  - Copy rewritten by me (not delegated) under `humanizer` and `copywriting` rules.
+- **SKILLS USED:** `humanizer`, `copywriting`, `copy-editing` (installed 2026-11-04 in
+  `~/.claude/skills`), `dataviz` (bundled), impeccable craft-floor and persuade guidance (read from a
+  scratch clone, scripts not run), `frontend-design`.
+- **LEGS:**
+  - D1 (DeepSeek v4.1 flash max via opencode): `Robot`, `RunFeed`, `Carousel`, `RoiChart`,
+    `src/scripts/reveal.ts`. Brief `briefs/d1-components.md`, check `node tools/check-d1.cjs`,
+    fixture `src/pages/lab.astro` (delete after integration).
+  - Me, in parallel: `BlockIcon.astro`, global.css changes, all copy (home, data files, pages,
+    landers, components, 404), eyebrow removal, blog tell sweep.
+  - Then: integrate components into pages, delete `lab.astro` and `RoiPreview.astro`, QA (build,
+    links, overflow 375/768/1280, motion and reduced-motion screenshots of every page type),
+    DESIGN.md, commit.
 - **DONE:**
   - `7333a9a` scaffold: design system, nav, footer, logo, favicon, path-finding hero, homepage.
   - `5dc4232` services index and 7 service pages, pricing, industries index and 4 industry
@@ -16,8 +42,13 @@
   - (this commit) brand from the robot logo: new palette and tokens, robot mark in nav and
     footer, favicon.svg/ico, apple-touch-icon and og.png regenerated, navy heroes and CTA band.
     QA: 43 pages build, 0 broken links, no overflow at 375/768/1280 on every page.
-- **NEXT:** owner supplies the OPEN items below; then set `bookingUrl` and deploy.
-- **RUNNING OUTSIDE THE TREE:** nothing.
+- **NEXT:** wait for D1, then run `node tools/check-d1.cjs` myself and read the five files. Owner
+  still owes the OPEN items below before `bookingUrl` is set and the site deploys.
+- **RUNNING OUTSIDE THE TREE:** D1 opencode run, dispatched 2026-11-04 from `pathfinder-site/`
+  against commit (see the commit that adds `briefs/d1-components.md`). Scope: the five files
+  listed in the brief only. Report: opencode stdout saved to the session scratchpad as `d1.log`.
+  Leftover check: `git status --short` must show only those five files plus my own edits, and
+  `Get-CimInstance Win32_Process -Filter "Name='opencode.exe'"` must be empty after it exits.
 - **DECIDED:**
   - Rebuild as a static Astro site with the old URLs, not a restyle of the scraped Next.js export.
     The scraped copy lives in three places per page (HTML, RSC payload, JS chunks) and belongs to
