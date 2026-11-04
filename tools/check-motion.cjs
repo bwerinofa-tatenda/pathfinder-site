@@ -1,7 +1,8 @@
-// Acceptance check for leg D1 (Robot, RunFeed, Carousel, RoiChart, reveal.ts).
-// Builds the site, serves dist/ on 127.0.0.1:8791 and drives /lab/ in Chrome, once with motion
-// and once with prefers-reduced-motion. Prints PASS/FAIL per check and ALL PASS at the end.
-//   node tools/check-d1.cjs            (from pathfinder-site/)
+// Behaviour check for the moving parts (Robot, RunFeed, Carousel, RoiChart, reveal.ts), on the
+// home page, which uses all five. Builds the site, serves dist/ on 127.0.0.1:8791 and drives / in
+// Chrome, once with motion and once with prefers-reduced-motion. Prints PASS/FAIL per check and
+// ALL PASS at the end.
+//   node tools/check-motion.cjs        (from pathfinder-site/)
 const { spawnSync } = require('child_process');
 const http = require('http');
 const fs = require('fs');
@@ -11,7 +12,11 @@ const { chromium } = require('D:/Projects/SMM/skool-scraper/node_modules/playwri
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const PORT = 8791;
-const URL = `http://127.0.0.1:${PORT}/lab/`;
+const URL = `http://127.0.0.1:${PORT}/`;
+// The articles carousel (eight posts) and the four problem cards, which reveal below the fold.
+const CAR = 'section:has(.carousel-track[aria-label="Articles"])';
+const REVEAL_A = '.problem:nth-child(1)';
+const REVEAL_B = '.problem:nth-child(2)';
 const results = [];
 const check = (name, ok, detail = '') => {
   results.push(ok);
@@ -28,7 +33,7 @@ function build() {
     return false;
   }
   check('astro build', true);
-  return fs.existsSync(path.join(DIST, 'lab', 'index.html'));
+  return fs.existsSync(path.join(DIST, 'index.html'));
 }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.json': 'application/json', '.xml': 'application/xml' };
@@ -87,7 +92,7 @@ async function motionSuite(browser) {
   check(label('robot is assembled and still after 2.6s'), settled);
   check(label('robot has .is-ready'), await page.$eval('.robot', (r) => r.classList.contains('is-ready')));
   const w = await page.$eval('.robot', (r) => r.getBoundingClientRect().width);
-  check(label('robot width 200 to 340px at 1280'), w >= 200 && w <= 340, `${w}`);
+  check(label('robot width 150 to 220px at 1280'), w >= 150 && w <= 220, `${w}`);
 
   await page.mouse.move(5, 300);
   await sleep(500);
@@ -185,17 +190,17 @@ async function motionSuite(browser) {
   await page.click(tg);
 
   // Carousel
-  const car = '#lab-carousel .carousel';
+  const car = `${CAR} .carousel`;
   check(label('carousel ready'), await page.$eval(car, (c) => c.classList.contains('is-ready')));
   await page.$eval(car, (c) => c.scrollIntoView({ block: 'center' }));
   await sleep(300);
-  const align = await page.evaluate(() => {
-    const first = document.querySelector('#lab-carousel .carousel-track > *').getBoundingClientRect().left;
-    const head = document.querySelector('#lab-carousel .wrap h2').getBoundingClientRect().left;
+  const align = await page.evaluate((sel) => {
+    const first = document.querySelector(`${sel} .carousel-track > *`).getBoundingClientRect().left;
+    const head = document.querySelector(`${sel} .wrap h2`).getBoundingClientRect().left;
     return { first, head };
-  });
+  }, CAR);
   check(label('first slide lines up with the page column'), Math.abs(align.first - align.head) <= 2, JSON.stringify(align));
-  const slides = await page.$$eval('#lab-carousel .carousel-track > *', (s) => s.map((x) => `${x.getAttribute('aria-roledescription')}|${x.getAttribute('aria-label')}`));
+  const slides = await page.$$eval(`${CAR} .carousel-track > *`, (s) => s.map((x) => `${x.getAttribute('aria-roledescription')}|${x.getAttribute('aria-label')}`));
   check(label('slides labelled n of 8'), slides.length === 8 && slides.every((s, i) => s === `slide|${i + 1} of 8`), slides.join(' '));
   check(label('prev disabled at start'), await page.$eval(`${car} .carousel-prev`, (b) => b.disabled));
   const dots = await page.$$eval(`${car} .carousel-dots > span`, (d) => ({ n: d.length, on: d.filter((x) => x.classList.contains('is-on')).length }));
@@ -215,19 +220,24 @@ async function motionSuite(browser) {
   check(label('track is keyboard focusable'), (await page.$eval(`${car} .carousel-track`, (t) => t.tabIndex)) === 0);
 
   // Reveal
-  check(label('reveal leaves in-view content alone'), await page.$eval('#reveal-top', (e) => !e.classList.contains('is-pending')));
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.reload({ waitUntil: 'load' });
   await sleep(300);
-  check(label('reveal holds content below the fold'), await page.$eval('#reveal-a', (e) => e.classList.contains('is-pending')));
-  check(label('reveal sets a stagger index'), (await page.$eval('#reveal-b', (e) => getComputedStyle(e).getPropertyValue('--d').trim())) === '1');
-  await page.$eval('#reveal-a', (e) => e.scrollIntoView({ block: 'center' }));
+  check(label('reveal holds content below the fold'), await page.$eval(REVEAL_A, (e) => e.classList.contains('is-pending')));
+  check(label('reveal sets a stagger index'), (await page.$eval(REVEAL_B, (e) => getComputedStyle(e).getPropertyValue('--d').trim())) === '1');
+  await page.$eval(REVEAL_A, (e) => e.scrollIntoView({ block: 'center' }));
   await sleep(1800);
-  const rv = await page.$eval('#reveal-a', (e) => ({ c: e.className, op: getComputedStyle(e).opacity, cp: getComputedStyle(e).clipPath }));
+  const rv = await page.$eval(REVEAL_A, (e) => ({ c: e.className, op: getComputedStyle(e).opacity, cp: getComputedStyle(e).clipPath }));
   check(label('reveal finishes and cleans up'), !rv.c.includes('is-pending') && !rv.c.includes('is-in') && rv.op === '1' && (rv.cp === 'none' || rv.cp === ''), JSON.stringify(rv));
 
   check(label('no console errors'), errors.length === 0, errors.join(' | '));
   await ctx.close();
+
+  // A viewport tall enough to show the problem cards at load: they must not be held back.
+  const tall = await open(browser, { reduced: false, height: 2000 });
+  await sleep(300);
+  check(label('reveal leaves in-view content alone'), await tall.page.$eval(REVEAL_A, (e) => !e.classList.contains('is-pending')));
+  await tall.ctx.close();
 }
 
 async function reducedSuite(browser) {
@@ -255,7 +265,7 @@ async function reducedSuite(browser) {
   check(label('chart blocks visible without scrolling'), await page.$$eval('.roichart .rc-block', (b) => b.every((x) => getComputedStyle(x).opacity === '1')));
   check(label('chart total final at once'), (await page.$eval('.roichart .rc-total', (t) => t.textContent)).includes('R576,000'));
   check(label('reveal never holds content'), await page.$$eval('[data-reveal]', (e) => e.every((x) => !x.classList.contains('is-pending'))));
-  const car = '#lab-carousel .carousel';
+  const car = `${CAR} .carousel`;
   await page.click(`${car} .carousel-next`);
   await sleep(150);
   check(label('carousel next scrolls without smooth delay'), (await page.$eval(`${car} .carousel-track`, (t) => t.scrollLeft)) > 50);

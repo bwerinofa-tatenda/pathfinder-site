@@ -13,8 +13,7 @@ const Heading = headingLevel;
     <Heading class="post-title">{post.data.title}</Heading>
     <p class="post-desc">{post.data.description}</p>
     <p class="post-meta">
-      <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{formatDate(post.data.pubDate)}</time>,
-      {readingMinutes(post)} min read
+      <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{formatDate(post.data.pubDate)}</time>{`, ${readingMinutes(post)} min read`}
     </p>
   </div>
 </a>

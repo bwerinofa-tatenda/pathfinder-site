@@ -4,30 +4,30 @@
 import Base from '../layouts/Base.astro';
 import Faq, { type QA } from './Faq.astro';
 import CtaBand from './CtaBand.astro';
-import RoiPreview from './RoiPreview.astro';
+import RoiChart from './RoiChart.astro';
 import RoiCalculator from './RoiCalculator.astro';
+import { roadmap, roadmapNote, UNIT } from '../data/roadmap';
 import { bookingHref } from '../config';
 
 interface Props {
   title: string;
   description: string;
-  label: string;
   h1: string;
   thing: string; // "AI" or "automation", used in running copy
   intro: string;
 }
-const { title, description, label, h1, thing, intro } = Astro.props;
+const { title, description, h1, thing, intro } = Astro.props;
 
 const facts = [
   { value: 'About a week', label: 'from kick-off to roadmap' },
-  { value: 'From R5,000', label: 'fixed fee, agreed upfront' },
-  { value: 'Five or more', label: 'ROI-positive opportunities, or you don’t pay' },
+  { value: 'From R5,000', label: 'fixed fee, agreed before we start' },
+  { value: 'Five or more', label: 'opportunities with a positive return, or your fee back' },
 ];
 
 const benefits = [
-  { title: 'Know exactly where to invest', body: `The audit shows precisely where ${thing} will save the most time and money, so your first build is the one that pays back fastest.` },
-  { title: 'Make every Rand count', body: 'Budget goes to the highest-return opportunities, and every one is tied to a result you can measure from day one.' },
-  { title: 'Avoid costly mistakes', body: 'Find out what to fix, what to buy and what to leave alone before you commit money to a tool or a build.' },
+  { title: 'Know where to start', body: `The audit shows where ${thing} would save the most time and money, so your first build is the one that pays back fastest.` },
+  { title: 'Spend on what returns most', body: 'Budget goes to the opportunities with the highest return, and each one comes with a measure you can check after launch.' },
+  { title: 'Avoid expensive mistakes', body: 'You find out what to fix, what to buy and what to leave alone before you commit money to a tool or a build.' },
 ];
 
 const deliverables = [
@@ -40,11 +40,11 @@ const deliverables = [
 ];
 
 const faq: QA[] = [
-  { q: 'How much does it cost?', a: 'From R5,000, as a fixed fee agreed upfront, excluding VAT where it applies. No hourly billing and no surprises. The fee is credited in full against your first build with us.' },
-  { q: 'What if we’re not ready?', a: 'The audit will tell you, and what to fix first. There is no obligation to go further.' },
+  { q: 'How much does it cost?', a: 'From R5,000, as a fixed fee agreed before we start, excluding VAT where it applies. The fee is credited in full against your first build with us.' },
+  { q: 'What if we’re not ready?', a: 'Then the audit will say so, and tell you what to fix first. You don’t have to go any further with us.' },
   { q: 'How long does it take?', a: 'About a week from kick-off to the written roadmap.' },
-  { q: 'Do you build it too?', a: 'Yes, if you want us to. There is no lock-in: each build in the roadmap is scoped so you can get it priced by us or by anyone else.' },
-  { q: 'Which industries do you work with?', a: 'Any business with repetitive processes and growing complexity. See our <a href="/use-cases">industry pages</a> for technology, financial services, legal and recruitment.' },
+  { q: 'Do you build it too?', a: 'Yes, if you want us to. Each build in the roadmap is scoped well enough that you could get it priced by us or by anyone else.' },
+  { q: 'Which industries do you work with?', a: 'Any business with repetitive work that’s growing faster than its team. Our <a href="/use-cases">industry pages</a> cover technology, financial services, legal and recruitment.' },
   { q: 'What’s the first step?', a: 'Book a free 30-minute discovery call with our CTO.' },
 ];
 ---
@@ -52,19 +52,17 @@ const faq: QA[] = [
   <section class="lander-hero is-ink on-ink">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="label">{label}</p>
         <h1>{h1}</h1>
-        <p class="lede">Get a clear, costed roadmap in about a week, for a fixed fee. If it doesn’t find at least five opportunities that pay for themselves, you don’t pay.</p>
+        <p class="lede">A costed roadmap in about a week, for a fixed fee from R5,000. If we can’t find at least five opportunities that pay for themselves, we refund the fee.</p>
         <div class="actions">
           <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
           <a class="btn btn-secondary" href="#what-you-get">What you get</a>
         </div>
-        <p class="actions-note">Built for South African businesses in professional services, financial services, legal, recruitment, technology, property and manufacturing.</p>
+        <p class="actions-note">For South African businesses in professional services, financial services, legal, recruitment, technology, property and manufacturing.</p>
       </div>
       <aside class="speak card">
-        <p class="label">Who you’ll speak with</p>
-        <p class="speak-title">Our CTO, on every discovery call.</p>
-        <p>No account managers and no hand-offs. Thirty minutes, no obligation, and a straight answer on whether an audit is the right next step for your business.</p>
+        <p class="speak-title">You’ll speak with our CTO.</p>
+        <p>The call is free and takes 30 minutes. You’ll get a straight answer on whether an audit is worth doing for your business.</p>
         <dl class="facts">
           {facts.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
         </dl>
@@ -75,7 +73,7 @@ const faq: QA[] = [
   <section class="section is-paper">
     <div class="wrap">
       <div class="section-head">
-        <h2>Stop guessing. Start with clarity</h2>
+        <h2>Find out where the money is before you build</h2>
         <p>{intro}</p>
       </div>
       <div class="grid" style="--min: 280px">
@@ -92,9 +90,8 @@ const faq: QA[] = [
   <section class="section is-white" id="what-you-get">
     <div class="wrap split">
       <div class="section-head">
-        <p class="label">The deliverable</p>
         <h2>What you walk away with</h2>
-        <p>A written report and roadmap your team can act on, whether or not we do the build. Fixed fee, typically delivered in about a week.</p>
+        <p>A written report and roadmap your team can act on, whether or not we do the build. It takes about a week and the fee is fixed.</p>
         <div class="actions"><a class="btn btn-primary" href={bookingHref}>Book a discovery call</a></div>
       </div>
       <dl class="deliver">
@@ -106,18 +103,16 @@ const faq: QA[] = [
   <section class="section is-paper">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">Example</p>
         <h2>Your roadmap, ranked by return</h2>
-        <p>Every opportunity is costed in hours and Rand, ranked by what it returns, and given a payback period. This is what the summary looks like.</p>
+        <p>Every opportunity gets a value in Rand a year and a payback time, and the list is ranked so the fastest payback is built first. Hover over or tap a row to see the working.</p>
       </div>
-      <div class="roadmap"><RoiPreview /></div>
+      <RoiChart rows={roadmap} unit={UNIT} title="Example roadmap" subtitle="Ranked by value a year" note={roadmapNote} />
     </div>
   </section>
 
   <section class="section is-white">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">ROI calculator</p>
         <h2>What is manual work costing you?</h2>
         <p>Put in your own numbers. The audit replaces these estimates with measured figures from your business.</p>
       </div>
@@ -128,10 +123,10 @@ const faq: QA[] = [
   <section class="section is-paper">
     <div class="wrap split">
       <div class="section-head">
-        <h2>Before you book, let’s clear this up</h2>
+        <h2>Questions before you book</h2>
         <div class="guarantee">
-          <p class="label is-cta">Our guarantee</p>
-          <p>If the audit doesn’t identify at least five prioritised automation opportunities with documented ROI estimates, you don’t pay.</p>
+          <h3>The guarantee</h3>
+          <p>If the audit doesn’t find at least five automation opportunities with a positive return, each with a documented ROI estimate, we refund the fee.</p>
         </div>
       </div>
       <Faq items={faq} />
@@ -139,8 +134,8 @@ const faq: QA[] = [
   </section>
 
   <CtaBand
-    title="Still not sure? Let’s talk it through"
-    body={`Thirty minutes, no obligation. You’ll leave with a clear sense of whether an ${thing} audit is the right next step for your business.`}
+    title="Talk it through with our CTO"
+    body={`Thirty minutes, free. By the end you’ll know whether an ${thing} audit is worth doing for your business.`}
     guarantee={false}
     secondary={null}
   />
@@ -154,7 +149,7 @@ const faq: QA[] = [
   .hero-copy .lede { max-width: 52ch; }
   .speak { display: grid; gap: 14px; padding: clamp(24px, 3vw, 32px); box-shadow: inset 0 3px 0 var(--brand-pink); }
   .speak-title { font-size: var(--fs-lg); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
-  .speak p:not(.label):not(.speak-title) { color: var(--muted-dark); }
+  .speak p:not(.speak-title) { color: var(--muted-dark); }
   .facts { margin: 10px 0 0; display: grid; border-top: 1px solid var(--line-dark); }
   .facts div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line-dark); }
   .facts dt { font-weight: 500; white-space: nowrap; }
@@ -163,9 +158,8 @@ const faq: QA[] = [
   .deliver div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .deliver dt { font-weight: 500; font-size: var(--fs-md); letter-spacing: -0.015em; }
   .deliver dd { margin: 0; color: var(--muted); }
-  .roadmap { max-width: 980px; }
   .guarantee { margin-top: 12px; display: grid; gap: 10px; padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: inset 3px 0 0 var(--cta); }
-  .guarantee p:not(.label) { color: var(--ink); }
+  .guarantee p { color: var(--ink); }
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .deliver div { grid-template-columns: 1fr; gap: 4px; } }
 </style>

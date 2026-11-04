@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Steps from '../../components/Steps.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Carousel from '../../components/Carousel.astro';
+import BlockIcon from '../../components/BlockIcon.astro';
 import { industryList } from '../../data/industries';
 
 export function getStaticPaths() {
@@ -88,11 +90,20 @@ const others = industryList.filter((o) => o.slug !== i.slug);
   <section class="section is-white related">
     <div class="wrap">
       <div class="section-head"><h2>Other industries</h2></div>
-      <ul class="related-list">
-        {others.map((o) => <li><a href={`/use-cases/${o.slug}`}>{o.title}</a></li>)}
-        <li><a href="/services">All services</a></li>
-      </ul>
     </div>
+    <Carousel label="Other industries" item="min(360px, 82vw)">
+      {others.map((o) => (
+        <a class="card related-card" href={`/use-cases/${o.slug}`}>
+          <BlockIcon name={o.slug} />
+          <h3>{o.title}</h3>
+          <p>{o.lede}</p>
+        </a>
+      ))}
+      <a class="card related-card" href="/services">
+        <h3>All services</h3>
+        <p>The seven services we offer in any industry, each with a starting price.</p>
+      </a>
+    </Carousel>
   </section>
 
   <CtaBand title={i.closing.title} body={i.closing.body} />
@@ -111,10 +122,11 @@ const others = industryList.filter((o) => o.slug !== i.slug);
   .workflows li { position: relative; padding: 18px 0 18px 22px; border-bottom: 1px solid var(--line-dark); line-height: 1.4; }
   .workflows li::before { content: ''; position: absolute; left: 0; top: 26px; width: 6px; height: 6px; background: var(--accent-on-dark); }
   .focus-outro { margin-top: 24px; color: var(--muted); max-width: 64ch; }
-  .related .section-head { margin-bottom: 20px; }
-  .related-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .related-list a { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 0.9375rem; }
-  .related-list a:hover { border-color: var(--ink); }
+  .related .section-head { margin-bottom: clamp(28px, 3vw, 40px); }
+  .related-card { display: flex; flex-direction: column; gap: 14px; height: 100%; }
+  .related-card h3 { transition: color 0.15s; }
+  .related-card:hover h3 { color: var(--accent); }
+  .related-card p { color: var(--muted); }
   @media (max-width: 860px) {
     .areas, .workflows { grid-template-columns: 1fr; }
   }

@@ -5,24 +5,23 @@ import Steps from '../../components/Steps.astro';
 import CtaBand from '../../components/CtaBand.astro';
 
 const wrong = [
-  'Tools bought without a plan for how they would be used',
-  'AI added on top of a broken process',
-  'Consultants who advise but never build',
-  'Pilots that never reach production',
+  'Tools bought before anyone decided how they’d be used',
+  'AI added on top of a process that was already broken',
+  'Pilots that never make it into daily work',
 ];
 
 const different = [
-  { title: 'The return comes first', body: 'We estimate the return before we build anything. Only work that pays for itself goes ahead.' },
-  { title: 'Built for your business', body: 'No templates and no generic workflows. Every plan is designed around how your business makes money and how your team works.' },
-  { title: 'Certified where it counts', body: 'Certified in Make, Airtable and Pipedrive, with custom development in Python, C# and SQL when no-code is not the right tool.' },
-  { title: 'Start to finish', body: 'Assessment, build, training and support. We don’t advise and disappear: we build, test, launch and look after it.' },
+  { title: 'The return comes first', body: 'We estimate what each piece of work will return before we build it, and only recommend the ones that pay for themselves.' },
+  { title: 'Designed around your business', body: 'Every plan starts from how your business makes money and how your team actually works.' },
+  { title: 'Certified where it counts', body: 'Make, Airtable and Pipedrive certified, and we write Python, C# or SQL when a no-code tool isn’t the right fit.' },
+  { title: 'We stay after launch', body: 'We build, test, train your team and go live, then keep it running and report what it saves.' },
 ];
 
 const steps = [
-  { title: 'Readiness assessment', body: 'We review your processes and systems to find where automation will have the most impact.' },
-  { title: 'Choose the processes', body: 'We prioritise the work with the clearest commercial upside.' },
-  { title: 'Redesign the process', body: 'We fix the workflow first, then redesign it around AI and automation.' },
-  { title: 'Work out the return', body: 'We estimate time saved, cost avoided and revenue effect before anything is built.' },
+  { title: 'Readiness assessment', body: 'We review your processes and systems with the people who run them.' },
+  { title: 'Choose the processes', body: 'We pick the work with the clearest commercial return.' },
+  { title: 'Fix the process', body: 'We fix the workflow before we automate it, so a bad habit doesn’t just get faster.' },
+  { title: 'Work out the return', body: 'We estimate time saved, cost avoided and revenue gained before anything is built.' },
   { title: 'Build, test and launch', body: 'We build, test, train your team and go live, then measure the result against the baseline.' },
 ];
 ---
@@ -31,25 +30,22 @@ const steps = [
   description="Pathfinder Technologies is a South African AI and automation consultancy. We find where automation will save the most time and money, then design, build and support it."
 >
   <PageHero
-    label="About Pathfinder Technologies"
     title="Create. Automate. Thrive."
-    lede="Technology should take friction out of a business, not add to it. We find where AI and automation will save you the most time and money, then redesign the process, connect the systems and build the solution, with the return worked out before we start."
+    lede="We’re a South African consultancy that finds where AI and automation will save a business time and money, works out what each change will return, and then builds it."
     secondary={{ href: '/services', label: 'See our services' }}
   />
 
   <section class="section is-paper">
     <div class="wrap split">
       <div class="section-head">
-        <p class="label">Our story</p>
         <h2>Technology should pay for itself</h2>
       </div>
       <div class="story">
-        <p>Too many businesses carry manual processes, disconnected systems and software bills that never pay for themselves.</p>
-        <p>AI and automation are not about replacing people. They take the repetitive work away, so people can make better decisions and move faster.</p>
-        <p>We kept seeing the same pattern: money spent on technology, and teams still re-keying data, chasing approvals and running AI pilots that never showed a return.</p>
-        <p>We started Pathfinder Technologies to change that. Not by selling subscriptions or pushing a platform, but by designing, building and running solutions that pay their way.</p>
+        <p>Plenty of businesses pay for software that never earns its cost, while their staff re-key the same figures into three systems and chase approvals by email.</p>
+        <p>AI and automation are good at exactly that kind of repetitive work. Taking it off people’s desks gives them time for the judgement calls they were hired to make.</p>
+        <p>We started Pathfinder Technologies to do this work properly. We find the processes worth automating, put a Rand figure on each one, then build and run the ones that pay.</p>
         <div class="card wrong">
-          <h3>Automation done wrong looks like this</h3>
+          <h3>Where automation projects usually go wrong</h3>
           <ul class="ticks is-cross">{wrong.map((w) => <li>{w}</li>)}</ul>
         </div>
       </div>
@@ -59,12 +55,11 @@ const steps = [
   <section class="section is-white">
     <div class="wrap split">
       <div class="section-head">
-        <p class="label">Who you work with</p>
-        <h2>A consulting and implementation partner, not a software company</h2>
+        <h2>Advice and the build, from the same people</h2>
       </div>
       <div class="story">
-        <p>We bring together technical depth, commercial sense and hands-on operational experience. We don't sell a product, so the only thing we recommend is what fits your business.</p>
-        <p>Your discovery call is with our CTO, not a salesperson. We take on a limited number of new clients each month, so the people who scope your work have the time to build it properly.</p>
+        <p>We have no software of our own to sell, so what we recommend is whatever fits your business, and that’s usually the tools you already pay for.</p>
+        <p>Your discovery call is with our CTO, who stays on the work through to go-live. We take on a limited number of new clients each month so that the people who scope a project also have the time to build it.</p>
       </div>
     </div>
   </section>
@@ -72,9 +67,7 @@ const steps = [
   <section class="section is-ink">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">Why Pathfinder Technologies</p>
-        <h2>What makes us different</h2>
-        <p>Creation drives innovation. Automation drives efficiency. Together, they help a business thrive.</p>
+        <h2>What you can hold us to</h2>
       </div>
       <div class="different">
         {different.map((d) => (
@@ -84,24 +77,23 @@ const steps = [
           </div>
         ))}
       </div>
-      <p class="governance"><strong>Transparent, compliant and accountable.</strong> Governance is built in from the first workshop, not added at the end.</p>
+      <p class="governance"><strong>Data rules come first.</strong> Before we build, we agree which personal information each automation may touch and who signs it off, in line with POPIA.</p>
     </div>
   </section>
 
   <section class="section is-paper">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">How we work</p>
-        <h2>Five steps from first call to measurable ROI</h2>
-        <p>Only work with a positive return goes ahead.</p>
+        <h2>From first call to a working build</h2>
+        <p>Work goes ahead only if the numbers say it will pay.</p>
       </div>
       <Steps steps={steps} />
     </div>
   </section>
 
   <CtaBand
-    title="Start with a clear strategy"
-    body="The AI Readiness Assessment shows where AI and automation will add the most value, with a roadmap and a return estimate for each opportunity. It starts with a free call."
+    title="Start with the assessment"
+    body="It shows where AI and automation would earn the most in your business, with a cost and a return for each opportunity. It starts with a free call."
   />
 </Base>
 

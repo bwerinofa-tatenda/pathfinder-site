@@ -5,6 +5,8 @@ import Compare from '../../components/Compare.astro';
 import Steps from '../../components/Steps.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Carousel from '../../components/Carousel.astro';
+import BlockIcon from '../../components/BlockIcon.astro';
 import { serviceList, type Service } from '../../data/services';
 import { bookingHref } from '../../config';
 
@@ -119,12 +121,16 @@ const others = serviceList.filter((o) => o.slug !== s.slug);
   <section class="section is-white related">
     <div class="wrap">
       <div class="section-head"><h2>Other services</h2></div>
-      <ul class="related-list">
-        {others.map((o) => (
-          <li><a href={`/services/${o.slug}`}>{o.title}</a></li>
-        ))}
-      </ul>
     </div>
+    <Carousel label="Other services" item="min(300px, 78vw)">
+      {others.map((o) => (
+        <a class="card related-card" href={`/services/${o.slug}`}>
+          <BlockIcon name={o.slug} />
+          <h3>{o.title}</h3>
+          <p class="related-price">From {o.price.from}{o.price.unit && ` ${o.price.unit}`}</p>
+        </a>
+      ))}
+    </Carousel>
   </section>
 
   <CtaBand title={s.closing.title} body={s.closing.body} />
@@ -140,10 +146,11 @@ const others = serviceList.filter((o) => o.slug !== s.slug);
   .audience { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
   .audience li { padding: 20px 0 20px 34px; border-bottom: 1px solid var(--line-strong); font-size: var(--fs-md); line-height: 1.4; position: relative; }
   .audience li::before { content: ''; position: absolute; left: 4px; top: 30px; width: 14px; height: 2px; background: var(--accent); }
-  .related .section-head { margin-bottom: 20px; }
-  .related-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .related-list a { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 0.9375rem; }
-  .related-list a:hover { border-color: var(--ink); }
+  .related .section-head { margin-bottom: clamp(28px, 3vw, 40px); }
+  .related-card { display: flex; flex-direction: column; gap: 14px; height: 100%; }
+  .related-card h3 { transition: color 0.15s; }
+  .related-card:hover h3 { color: var(--accent); }
+  .related-price { margin-top: auto; color: var(--muted); font-size: var(--fs-sm); }
   @media (max-width: 640px) {
     .measures div { grid-template-columns: 1fr; gap: 6px; }
   }

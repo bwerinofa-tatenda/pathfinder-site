@@ -2,7 +2,6 @@
 import { bookingHref } from '../config';
 
 interface Props {
-  label?: string;
   title: string;
   lede?: string;
   cta?: boolean;
@@ -10,7 +9,6 @@ interface Props {
   note?: string;
 }
 const {
-  label,
   title,
   lede,
   cta = true,
@@ -20,16 +18,17 @@ const {
 ---
 <section class="page-hero is-ink on-ink">
   <div class="wrap page-hero-inner">
-    {label && <p class="label">{label}</p>}
     <h1>{title}</h1>
     {lede && <p class="lede">{lede}</p>}
     <slot />
-    {cta && (
+    {(cta || note) && (
       <div>
-        <div class="actions">
-          <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
-          {secondary && <a class="btn btn-secondary" href={secondary.href}>{secondary.label}</a>}
-        </div>
+        {cta && (
+          <div class="actions">
+            <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
+            {secondary && <a class="btn btn-secondary" href={secondary.href}>{secondary.label}</a>}
+          </div>
+        )}
         {note && <p class="actions-note">{note}</p>}
       </div>
     )}
@@ -37,25 +36,12 @@ const {
 </section>
 
 <style>
-  /* Navy with the logo's glow; the dot grid echoes the home hero, fading out behind the text. */
+  /* Navy with the logo's glow. */
   .page-hero {
-    position: relative;
     padding: clamp(56px, 8vw, 112px) 0 clamp(56px, 7vw, 96px);
     background: var(--brand-glow), var(--navy);
-    overflow: hidden;
-  }
-  .page-hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle, rgba(217, 155, 255, 0.28) 1px, transparent 1.4px) 12px 12px / 24px 24px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 90%);
-    mask-image: linear-gradient(90deg, transparent 40%, #000 90%);
-    pointer-events: none;
   }
   .page-hero-inner {
-    position: relative;
-    z-index: 1;
     display: grid;
     gap: 24px;
     justify-items: start;

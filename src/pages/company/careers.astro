@@ -6,9 +6,9 @@ import { site } from '../../config';
 const applyHref = `mailto:${site.email}?subject=${encodeURIComponent('Careers at Pathfinder Technologies')}`;
 
 const work = [
-  { title: 'Real problems', body: 'You’ll work on the processes that slow businesses down: invoices, onboarding, CRM, reporting and the data in between. Every project starts from a measured baseline.' },
-  { title: 'Build, not just advise', body: 'We design, build, test and support what we make, in Make, n8n, Airtable, Pipedrive and HubSpot, and in Python, C# and SQL when the job needs code.' },
-  { title: 'Flexible and remote', body: 'Our roles are flexible and remote-based, with time on site at a client when a workshop needs it.' },
+  { title: 'Work you can measure', body: 'You’ll work on the processes that slow businesses down, such as invoices, onboarding, CRM and reporting. Every project starts from a measured baseline, so you can see what your work changed.' },
+  { title: 'You build what you design', body: 'We design, build, test and support our own work in Make, n8n, Airtable, Pipedrive and HubSpot, and in Python, C# or SQL when the job needs code.' },
+  { title: 'Remote and flexible', body: 'Roles are remote, with the occasional day at a client’s office when a workshop needs it.' },
 ];
 
 const people = [
@@ -23,7 +23,6 @@ const people = [
   description="Careers at Pathfinder Technologies: flexible, remote-based roles building AI and automation for South African businesses."
 >
   <PageHero
-    label="Careers at Pathfinder Technologies"
     title="Build the automations growing businesses run on."
     lede="We design and build AI and automation for South African businesses. If you like untangling messy processes and shipping things that work, we'd like to hear from you."
     cta={false}
@@ -37,7 +36,6 @@ const people = [
   <section class="section is-white">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">The work</p>
         <h2>What working here is like</h2>
       </div>
       <div class="grid" style="--min: 280px">
@@ -54,7 +52,6 @@ const people = [
   <section class="section is-paper">
     <div class="wrap split">
       <div class="section-head">
-        <p class="label">Who we look for</p>
         <h2>Practical people who finish things</h2>
       </div>
       <ul class="people">{people.map((p) => <li>{p}</li>)}</ul>
@@ -64,7 +61,6 @@ const people = [
   <section class="section is-ink on-ink">
     <div class="wrap split">
       <div class="section-head">
-        <p class="label">How to apply</p>
         <h2>Tell us what you've built</h2>
       </div>
       <div class="apply">

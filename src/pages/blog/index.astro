@@ -14,7 +14,6 @@ const categories = [...new Set(articles.map((p) => p.data.category))].sort();
   description="Practical articles on AI, automation, POPIA, CRM and finance operations for South African businesses."
 >
   <PageHero
-    label="Insights"
     title="Practical notes on AI and automation."
     lede="How to decide what to automate, how to build it so it lasts, and how to stay on the right side of POPIA while you do it. Written for owners and managers of South African businesses."
     cta={false}
@@ -23,7 +22,7 @@ const categories = [...new Set(articles.map((p) => p.data.category))].sort();
   <section class="section is-white">
     <div class="wrap">
       <a class="guides-band" href="/guides">
-        <p class="label">Guides</p>
+        <h2 class="guides-title">Longer guides</h2>
         <ul>{guides.map((g) => <li>{g.data.title}</li>)}</ul>
         <span class="text-link">Read the guides</span>
       </a>
@@ -42,7 +41,7 @@ const categories = [...new Set(articles.map((p) => p.data.category))].sort();
 
   <CtaBand
     title="Want this applied to your business?"
-    body="Book a free call. We will look at how your work moves today and tell you where automation would pay first."
+    body="Book a free call. We’ll look at how work moves through your business today and tell you where automation would pay back first."
   />
 </Base>
 
@@ -60,6 +59,7 @@ const categories = [...new Set(articles.map((p) => p.data.category))].sort();
     color: var(--white);
     text-decoration: none;
   }
+  .guides-title { font-size: var(--fs-md); color: var(--white); }
   .guides-band ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; font-weight: 500; }
   .guides-band .text-link { color: var(--white); }
   .guides-band:hover .text-link { color: var(--accent-on-dark); }
