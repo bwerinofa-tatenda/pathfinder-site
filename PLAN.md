@@ -34,27 +34,33 @@
     of `briefs/r1-fixes.md`. `Robot`, `RunFeed`, `ToolStrip` and `src/data/runfeed.ts` deleted;
     Jost and Schibsted out of the lockfile. Report `briefs/reports/r1.md`. Build: 43 pages. The
     inner pages still use the old tokens and look broken until R2 and R3 land.
-- **NEXT:** R2 and R3 are dispatched in parallel (2026-11-11), each a general-purpose agent on
-  Sonnet 5.5 at high effort, each carrying out one brief file. Both read the tree at `376ecbd`
-  plus the commit that logs this dispatch. Neither builds, commits or starts a server.
-  - R2: brief `briefs/r2-inner-pages.md`, report `briefs/reports/r2.md`. Scope:
-    `src/pages/services/`, `src/pages/use-cases/`, `src/pages/pricing.astro`,
-    `src/pages/company/`, `src/pages/contact.astro`, the two landers, and the components
-    `Compare`, `Faq`, `RoiCalculator`, `RoiChart`, `Lander`; in `global.css` only under
-    `/* ---------- Inner pages ---------- */`. Screenshots in the scratchpad folder `r2\`.
-  - R3: brief `briefs/r3-insights-legal.md`, report `briefs/reports/r3.md`. Scope:
-    `src/pages/blog/`, `src/pages/guides/`, `src/pages/404.astro`, `PostPage`, `LegalPage`, the
-    deletion of `PostCover.astro`, and `tools/check-motion.cjs`; in `global.css` only under
-    `/* ---------- Reading pages ---------- */`. Screenshots in the scratchpad folder `r3\`.
-  - What they left behind: `git status --short` (everything they do is uncommitted), and
-    `git diff --stat HEAD`.
-  - When they return: read both reports; look at every page in each brief's list at 1440, 900
-    and 390 (`node tools/shot.cjs http://127.0.0.1:8760/pricing out.png --w=1440 --full`); send
-    fixes back to the same agent; then step 5 of the plan and one commit per brief.
-  - If an agent is stopped by the usage limit, its work is in the tree and its brief stands by
-    itself: resume the same agent (R2 is `aea7476585836cc38`, R3 is `a41dcca82d339eb39`; the ids
-    only resolve inside the session that launched them), or give a fresh one the brief and tell
-    it to start from `git status --short`.
+  - `f62fc9f` R2: services, industries, pricing, about, careers, contact and the two landers
+    (`briefs/r2-inner-pages.md`, report `briefs/reports/r2.md`). `BlockIcon.astro` deleted.
+  - `f262641` R3: blog, guides, article, legal and 404 pages, `tools/check-motion.cjs` rewritten,
+    `PostCover.astro` deleted (`briefs/r3-insights-legal.md`, report `briefs/reports/r3.md`).
+    After both: build 43 pages; link check 43 pages, 2764 internal references, 0 broken.
+- **NEXT:** the review fixes are dispatched in parallel (2026-11-11), each to a general-purpose
+  agent on Sonnet 5.5 at high effort, each carrying out one brief file. Both read the tree at the
+  commit that logs this dispatch (the one after `f262641`). Neither builds, commits or starts a
+  server. Each brief stands by itself, so a fresh agent can carry it out.
+  - R2 fixes: brief `briefs/r2-fixes.md`, report appended to `briefs/reports/r2.md` under
+    `## Fixes`. Scope: `Lander.astro` and `automation-agency-south-africa.astro` (an ink plate
+    and a stronger shade behind the lander hero), `global.css` (`.cells` row gap in place of
+    bottom padding), `services/index.astro` (no row plate under 560px), `contact.astro` (shorter
+    "next step" band).
+  - R3 fixes: brief `briefs/r3-fixes.md`, report appended to `briefs/reports/r3.md` under
+    `## Fixes`. Scope: `src/lib/posts.ts` (two plates for each category, taken in turn, so
+    neighbouring cards differ) and `src/pages/404.astro` (the plate cropped to its right on a
+    phone).
+  - What they left behind: `git status --short` (everything they do is uncommitted).
+  - When they return: read both `## Fixes` sections; look at the pages each brief names; then
+    `npm run build` (43 pages), `node <scratchpad>/linkcheck.cjs dist`,
+    `node <scratchpad>/sweep.cjs http://127.0.0.1:8760 dist` (every page at 375, 768, 1280,
+    1440), `node tools/check-motion.cjs`; one commit per fix brief; then show the owner.
+  - If an agent is stopped by the usage limit, its work is in the tree: resume it (R2 is
+    `aea7476585836cc38`, R3 is `a41dcca82d339eb39`; the ids only resolve inside the session that
+    launched them), or give a fresh one the fix brief and tell it to start from
+    `git status --short`.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
