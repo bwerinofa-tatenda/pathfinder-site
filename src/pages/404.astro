@@ -24,14 +24,17 @@ import Plate from '../components/Plate.astro';
 </Base>
 
 <style>
+  /* The left third of this plate is bare: the terrain runs out. A phone crops to the right,
+     where the terrain is. */
   section :global(.lost) {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
+    object-position: right center;
     border-radius: var(--radius-plate);
   }
   @media (min-width: 640px) {
-    section :global(.lost) { aspect-ratio: 16 / 7; }
+    section :global(.lost) { aspect-ratio: 16 / 7; object-position: center; }
   }
 </style>
