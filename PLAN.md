@@ -31,24 +31,35 @@
   - `b9e6f99` graphics project, `DESIGN.md`, `briefs/copy-deck.md`, the three briefs,
     `tools/shot.cjs`. Nothing on the site uses the new work yet; the build is still the old look,
     43 pages.
-- **NEXT:** R1 is dispatched (2026-11-11): a general-purpose agent on Sonnet 5.5 at high effort,
-  carrying out `briefs/r1-foundation-home.md`.
-  - Report: `briefs/reports/r1.md`. The agent read the tree at `b9e6f99`.
+- **NEXT:** R1 is resumed with a fix list (2026-11-11). The first run (a general-purpose agent on
+  Sonnet 5.5 at high effort, carrying out `briefs/r1-foundation-home.md`) was stopped by the usage
+  limit after it had built everything and before it wrote its report. This session then looked at
+  the home page at 390, 768, 1024, 1280, 1366, 1440 and 1920 wide and wrote
+  `briefs/r1-fixes.md`: the stuck nav becomes solid ink, the hero copy goes into the flow with a
+  four-line headline that fits a short laptop screen, and two unused selectors go. The same agent
+  (id `a6c941f1957871fdd`) carries out that file and then finishes the first brief.
+  - Report: `briefs/reports/r1.md`. The agent reads the tree at this commit plus its own
+    uncommitted work.
   - Scope: `src/styles/global.css`, `src/scripts/`, `src/layouts/Base.astro`, `src/lib/posts.ts`,
     `src/pages/index.astro`, `package.json`, and the components `Logo`, `Nav`, `Footer`,
     `PageHero`, `CtaBand`, `Steps`, `Carousel`, `PostCard`, plus new `CapabilityIndex` and
     `RouteTable`. It does not build or commit.
   - What it left behind: `git status --short` (everything it did is uncommitted), and
-    `git diff --stat b9e6f99`.
-  - When it returns: read the report, look at the home page at 1440, 1024, 768 and 390
-    (`node tools/shot.cjs http://127.0.0.1:8760/ out.png --w=1440 --sel="#capabilities"`), send
-    fixes back to the same agent, `npm install`, `npm run build` (expect 43 pages), commit, then
-    dispatch R2 and R3 in parallel.
+    `git diff --stat HEAD`.
+  - When it returns: read the report, check the hero at the viewports in the fix list's table
+    (`node tools/shot.cjs http://127.0.0.1:8760/ out.png --w=1366 --h=650 --wait=2500`),
+    `npm install` (drops Jost and Schibsted from the lockfile), `npm run build` (expect 43 pages),
+    commit, then dispatch R2 and R3 in parallel.
+  - If the agent can't be resumed: a fresh agent can carry out `briefs/r1-fixes.md` alone; the
+    file stands by itself.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
-  session's and can be stopped. (The `opencode.exe serve --service` process started 2026-10-22 is
-  the owner's own.)
+  session's and can be stopped. On 2026-11-11 the harness reported that it stopped the dev and
+  studio shells because the machine was low on memory, and said not to start them again unless
+  the owner asks. Port 8760 still answered 200 after that and the review used it; if it stops
+  answering, the work waits for the owner's word instead of a restart. (The
+  `opencode.exe serve --service` process started 2026-10-22 is the owner's own.)
 - **DECIDED (this revamp):**
   - "No figures on the home page" is read as no numbers at all: no prices, no ROI chart, no
     calculator, no statistics. Prices stay on `/pricing`, the service pages and the landers.
