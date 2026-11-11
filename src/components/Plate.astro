@@ -1,0 +1,31 @@
+---
+// A plate: one photograph of the terrain, made by the studio (studio/README.md) and named after
+// the page or subject it illustrates. The names are the keys of `plates` in src/visuals/scenes.ts.
+// A plate is decoration, so its alt text is empty unless the caller gives one.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { plates } from '../visuals/scenes';
+
+interface Props {
+  name: string;
+  alt?: string;
+  /** How wide the plate is drawn, as a `sizes` value. */
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+const { name, alt = '', sizes = '(min-width: 900px) 50vw, 100vw', loading = 'lazy', class: cls } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/plates/*.webp', { eager: true });
+const file = files[`../assets/plates/${name}.webp`];
+if (!file) throw new Error(`No plate named "${name}". Plates are listed in src/visuals/scenes.ts.`);
+---
+<Image
+  src={file.default}
+  alt={alt}
+  widths={[480, 800, 1200, 1600, 2000]}
+  sizes={sizes}
+  loading={loading}
+  class:list={['plate', cls]}
+  data-plate-theme={plates[name]?.theme ?? 'ink'}
+/>

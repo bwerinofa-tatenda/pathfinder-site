@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio: hero comp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@100..900&family=Hanken+Grotesk:wght@100..900&family=Host+Grotesk:wght@300..800&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Schibsted+Grotesk:wght@400..900&family=Funnel+Display:wght@300..800&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0a1c2e;
+        --display: 'Archivo';
+        --text: 'Archivo';
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--ink); color: #fff; font-family: var(--text), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+      .hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; }
+      .stage { position: absolute; inset: 0; }
+      .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .stage::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(10, 28, 46, 0.94) 0%, rgba(10, 28, 46, 0.72) 30%, rgba(10, 28, 46, 0) 62%),
+          linear-gradient(0deg, rgba(10, 28, 46, 0.9) 0%, rgba(10, 28, 46, 0) 22%);
+        pointer-events: none;
+      }
+      .labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+      .terrain-stop { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; will-change: transform; }
+      .terrain-stop i { flex: none; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; border: 1.5px solid #fff; background: var(--ink); }
+      .terrain-stop.is-to i { background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.16); }
+      .terrain-stop b { margin-top: -11px; font-weight: 500; text-shadow: 0 1px 12px var(--ink), 0 0 3px var(--ink); }
+      .terrain-stop.is-flip b { position: absolute; right: calc(100% + 16px); }
+      nav { position: absolute; z-index: 3; inset: 0 0 auto 0; height: 76px; display: flex; align-items: center; gap: 40px; padding: 0 48px; font-size: 15px; }
+      nav strong { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; margin-right: 24px; }
+      nav span { opacity: 0.78; }
+      nav .cta { margin-left: auto; opacity: 1; padding: 11px 18px; background: #fff; color: var(--ink); border-radius: var(--r, 8px); font-weight: 600; }
+      .copy { position: absolute; z-index: 3; left: 48px; bottom: 11vh; max-width: 780px; }
+      h1 { margin: 0; font-family: var(--display), sans-serif; font-weight: var(--w, 500); font-stretch: var(--stretch, 100%); font-size: clamp(40px, 5.6vw, 92px); line-height: 0.98; letter-spacing: var(--track, -0.035em); text-wrap: balance; }
+      .copy p { margin: 28px 0 0; max-width: 54ch; font-size: 20px; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; font-size: 16px; font-weight: 600; }
+      .actions a { padding: 15px 24px; border-radius: var(--r, 8px); text-decoration: none; }
+      .actions .primary { background: #fff; color: var(--ink); }
+      .actions .ghost { color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+
+      @media (max-width: 719px) {
+        .hero { height: auto; min-height: 0; padding-bottom: 48px; }
+        .stage { position: relative; height: 54svh; min-height: 360px; }
+        .stage::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(10, 28, 46, 0) 30%), linear-gradient(180deg, rgba(10, 28, 46, 0.85) 0%, rgba(10, 28, 46, 0) 24%); }
+        nav { padding: 0 20px; height: 64px; }
+        nav span:not(.cta) { display: none; }
+        .copy { position: relative; left: 0; bottom: 0; padding: 0 20px; margin-top: -8px; }
+        .copy p { font-size: 18px; margin-top: 20px; }
+        .actions { margin-top: 28px; }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <div class="stage">
+        <canvas id="terrain"></canvas>
+        <div class="labels" id="labels"></div>
+      </div>
+      <nav>
+        <strong>Pathfinder Technologies</strong>
+        <span>Services</span><span>Industries</span><span>Insights</span><span>About</span>
+        <span class="cta">Start a conversation</span>
+      </nav>
+      <div class="copy">
+        <h1>The shortest route from manual work to working systems.</h1>
+        <p>
+          Pathfinder Technologies designs, builds and runs AI agents, automation and integrations for South African
+          businesses, inside the software you already use.
+        </p>
+        <div class="actions"><a class="primary">Start a conversation</a><a class="ghost">What we do</a></div>
+      </div>
+    </section>
+    <script type="module">
+      import { mountTerrain } from '../src/visuals/terrain.ts';
+      import { heroScene } from '../src/visuals/scenes.ts';
+
+      const q = new URLSearchParams(location.search);
+      const root = document.documentElement.style;
+      if (q.get('font')) root.setProperty('--display', `'${q.get('font')}'`);
+      if (q.get('text')) root.setProperty('--text', `'${q.get('text')}'`);
+      if (q.get('w')) root.setProperty('--w', q.get('w'));
+      if (q.get('stretch')) root.setProperty('--stretch', q.get('stretch') + '%');
+      if (q.get('track')) root.setProperty('--track', q.get('track') + 'em');
+      if (q.get('r')) root.setProperty('--r', q.get('r') + 'px');
+      const handle = mountTerrain(document.getElementById('terrain'), {
+        ...heroScene,
+        still: q.has('still'),
+        labels: document.getElementById('labels'),
+      });
+      if (!handle) document.body.dataset.error = 'no webgl2';
+    </script>
+  </body>
+</html>

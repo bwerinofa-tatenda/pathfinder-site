@@ -1,0 +1,80 @@
+---
+// The live terrain behind the home hero: the engine in src/visuals/terrain.ts drawing heroScene,
+// with a route found and drawn every few seconds. It fills its parent, which must be positioned.
+// Where WebGL 2 or JavaScript is missing, the poster plate (a photograph of the same scene) stands
+// in. With reduced motion the engine draws one finished frame and stops.
+// The shade sits over the terrain and under the waypoint labels. It darkens the side the copy is
+// set on: the left from 720px up, the top and bottom edges below that, where the copy sits under
+// the terrain instead of over it.
+import Plate from './Plate.astro';
+---
+<div class="hero-terrain" aria-hidden="true">
+  <canvas></canvas>
+  <noscript><Plate name="poster" sizes="100vw" loading="eager" /></noscript>
+  <div class="hero-terrain-shade"></div>
+  <div class="hero-terrain-stops"></div>
+  <template><Plate name="poster" sizes="100vw" loading="eager" /></template>
+</div>
+
+<script>
+  import { mountTerrain } from '../visuals/terrain';
+  import { heroScene } from '../visuals/scenes';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.hero-terrain')) {
+    const canvas = root.querySelector('canvas')!;
+    const labels = root.querySelector<HTMLElement>('.hero-terrain-stops');
+    if (!mountTerrain(canvas, { ...heroScene, labels })) {
+      canvas.replaceWith(root.querySelector('template')!.content);
+    }
+  }
+</script>
+
+<style>
+  .hero-terrain { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+  .hero-terrain canvas,
+  .hero-terrain :global(.plate) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-terrain :global(.plate) { object-fit: cover; object-position: 72% 50%; }
+  .hero-terrain-shade,
+  .hero-terrain-stops { position: absolute; inset: 0; pointer-events: none; }
+  .hero-terrain-shade {
+    background:
+      linear-gradient(90deg, rgba(10, 28, 46, 0.94) 0%, rgba(10, 28, 46, 0.72) 30%, rgba(10, 28, 46, 0) 62%),
+      linear-gradient(0deg, rgba(10, 28, 46, 0.9) 0%, rgba(10, 28, 46, 0) 22%),
+      linear-gradient(180deg, rgba(10, 28, 46, 0.55) 0%, rgba(10, 28, 46, 0) 16%);
+  }
+  @media (max-width: 719px) {
+    .hero-terrain-shade {
+      background:
+        linear-gradient(0deg, var(--ink) 0%, rgba(10, 28, 46, 0) 30%),
+        linear-gradient(180deg, rgba(10, 28, 46, 0.85) 0%, rgba(10, 28, 46, 0) 24%);
+    }
+  }
+
+  /* The waypoint labels are made by the engine, so they are styled from outside its markup. */
+  .hero-terrain :global(.terrain-stop) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  .hero-terrain :global(.terrain-stop i) {
+    flex: none;
+    width: 11px;
+    height: 11px;
+    margin: -5.5px 0 0 -5.5px;
+    border: 1.5px solid var(--white);
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .hero-terrain :global(.terrain-stop.is-to i) { background: var(--white); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.16); }
+  .hero-terrain :global(.terrain-stop b) { margin-top: -11px; font-weight: 500; text-shadow: 0 1px 12px var(--ink), 0 0 3px var(--ink); }
+  .hero-terrain :global(.terrain-stop.is-flip b) { position: absolute; right: calc(100% + 16px); }
+</style>
