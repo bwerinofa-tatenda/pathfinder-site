@@ -3,11 +3,14 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import PostCard from '../../components/PostCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { getPosts } from '../../lib/posts';
+import Plate from '../../components/Plate.astro';
+import { getPosts, postPlate, postUrl, readingMinutes, formatDate } from '../../lib/posts';
 
 const articles = await getPosts('article');
 const guides = await getPosts('guide');
 const categories = [...new Set(articles.map((p) => p.data.category))].sort();
+// The newest article is set large above the filters; the grid holds the rest.
+const [newest, ...rest] = articles;
 ---
 <Base
   title="Insights"
@@ -21,21 +24,41 @@ const categories = [...new Set(articles.map((p) => p.data.category))].sort();
 
   <section class="section is-white">
     <div class="wrap">
-      <a class="guides-band" href="/guides">
-        <h2 class="guides-title">Longer guides</h2>
-        <ul>{guides.map((g) => <li>{g.data.title}</li>)}</ul>
-        <span class="text-link">Read the guides</span>
-      </a>
+      {newest && (
+        <a class="feature" href={postUrl(newest)} data-cat={newest.data.category}>
+          <div class="feature-plate">
+            <Plate name={postPlate(newest)} loading="eager" sizes="(min-width: 1376px) 700px, (min-width: 900px) 56vw, 100vw" />
+          </div>
+          <div class="feature-copy">
+            <p class="label">{newest.data.category}</p>
+            <h2>{newest.data.title}</h2>
+            <p class="feature-desc">{newest.data.description}</p>
+            <p class="feature-meta">
+              <time datetime={newest.data.pubDate.toISOString().slice(0, 10)}>{formatDate(newest.data.pubDate)}</time>{`, ${readingMinutes(newest)} min read`}
+            </p>
+          </div>
+        </a>
+      )}
 
       <div class="filters" role="group" aria-label="Filter by topic" hidden>
         <button type="button" class="chip" aria-pressed="true" data-cat="">All</button>
         {categories.map((c) => <button type="button" class="chip" aria-pressed="false" data-cat={c}>{c}</button>)}
       </div>
 
-      <div class="grid posts" style="--min: 300px">
-        {articles.map((p) => <div data-cat={p.data.category}><PostCard post={p} /></div>)}
+      <div class="posts">
+        {rest.map((p) => <div data-cat={p.data.category}><PostCard post={p} /></div>)}
       </div>
       <p class="visually-hidden" aria-live="polite" data-count></p>
+
+      <a class="guides-band is-ink" href="/guides">
+        <Plate name="guides" class="guides-plate" sizes="(min-width: 900px) 640px, 100vw" />
+        <div class="guides-shade"></div>
+        <div class="guides-copy">
+          <h2>Longer guides</h2>
+          <ul class="rule-list">{guides.map((g) => <li>{g.data.title}</li>)}</ul>
+          <span class="text-link">Read the guides</span>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -46,45 +69,103 @@ const categories = [...new Set(articles.map((p) => p.data.category))].sort();
 </Base>
 
 <style>
-  .guides-band {
+  .feature {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 16px 32px;
+    gap: 24px clamp(32px, 4vw, 64px);
     align-items: center;
-    padding: 24px 28px;
-    margin-bottom: 40px;
-    border: 1px solid var(--line-dark);
-    border-radius: var(--radius);
-    background: var(--ink);
-    color: var(--white);
+    margin-bottom: clamp(48px, 6vw, 88px);
     text-decoration: none;
   }
-  .guides-title { font-size: var(--fs-md); color: var(--white); }
-  .guides-band ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; font-weight: 500; }
-  .guides-band .text-link { color: var(--white); }
-  .guides-band:hover .text-link { color: var(--accent-on-dark); }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .feature[hidden] { display: none; }
+  .feature-plate {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--radius-plate);
+    background: var(--ink);
+  }
+  .feature-plate :global(.plate) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+  }
+  .feature:hover .feature-plate :global(.plate),
+  .feature:focus-visible .feature-plate :global(.plate) { transform: scale(1.03); }
+  .feature-copy { display: grid; gap: 14px; justify-items: start; }
+  .feature h2 {
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+    line-height: 1.08;
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 0.15s;
+  }
+  .feature:hover h2,
+  .feature:focus-visible h2 { text-decoration-color: var(--mark); }
+  .feature-desc { color: var(--fg-muted); font-size: var(--fs-md); line-height: 1.5; max-width: 52ch; }
+  .feature-meta { color: var(--fg-muted); font-size: var(--fs-sm); }
+  @media (min-width: 900px) {
+    .feature { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(32px, 4vw, 48px); }
+  .filters[hidden] { display: none; }
   .chip {
     font: inherit;
-    font-size: 0.9375rem;
+    font-size: var(--fs-sm);
     font-weight: 500;
-    padding: 8px 16px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--white);
-    color: var(--ink);
+    line-height: 1.5;
+    padding: 8px 14px;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--fg);
     cursor: pointer;
+    transition: border-color 0.15s;
   }
-  .chip:hover { border-color: var(--ink); }
-  .chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .chip:hover { border-color: var(--fg); }
+  .chip[aria-pressed='true'] { background: var(--fg); border-color: var(--fg); color: var(--on-fg); }
+
+  .posts { display: grid; gap: 40px 24px; grid-template-columns: minmax(0, 1fr); }
   .posts > div { display: grid; }
   .posts > div[hidden] { display: none; }
-  @media (max-width: 760px) { .guides-band { grid-template-columns: 1fr; } }
+  @media (min-width: 640px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* The guides plate fills the right of the panel; the shade keeps the left, where the text is, plain ink. */
+  .guides-band {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    margin-top: clamp(64px, 8vw, 120px);
+    padding: clamp(32px, 5vw, 72px);
+    border-radius: var(--radius-plate);
+    text-decoration: none;
+  }
+  .guides-band :global(.guides-plate) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .guides-shade {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 28, 46, 0.82);
+  }
+  .guides-copy { position: relative; display: grid; gap: 28px; justify-items: start; max-width: 520px; }
+  .guides-copy h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.08; }
+  .guides-copy .rule-list { width: 100%; }
+  .guides-copy .rule-list > * { padding: 14px 0; font-weight: 500; }
+  @media (min-width: 720px) {
+    .guides-band :global(.guides-plate) { inset: 0 0 0 auto; width: 55%; }
+    .guides-shade { background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 48%, rgba(10, 28, 46, 0.05) 100%); }
+  }
 </style>
 
 <script>
   const bar = document.querySelector<HTMLElement>('.filters');
-  const items = [...document.querySelectorAll<HTMLElement>('.posts > [data-cat]')];
+  const items = [...document.querySelectorAll<HTMLElement>('.feature[data-cat], .posts > [data-cat]')];
   const status = document.querySelector<HTMLElement>('[data-count]');
   if (bar) {
     bar.hidden = false;

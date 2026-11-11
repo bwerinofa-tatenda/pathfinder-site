@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Plate from '../components/Plate.astro';
 ---
 <Base title="Page not found" description="The page you were looking for doesn't exist.">
   <PageHero
-    title="We can’t find that page."
+    title="This page isn’t on the map."
     lede="It may have moved, or the link may have a typo in it. The home page, services and pricing are linked below."
     cta={false}
   >
@@ -14,4 +15,23 @@ import PageHero from '../components/PageHero.astro';
       <a class="btn btn-secondary" href="/pricing">See pricing</a>
     </div>
   </PageHero>
+
+  <section class="section is-mist">
+    <div class="wrap">
+      <Plate name="not-found" class="lost" sizes="100vw" />
+    </div>
+  </section>
 </Base>
+
+<style>
+  section :global(.lost) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-plate);
+  }
+  @media (min-width: 640px) {
+    section :global(.lost) { aspect-ratio: 16 / 7; }
+  }
+</style>
