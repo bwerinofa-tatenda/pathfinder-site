@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import BlockIcon from '../../components/BlockIcon.astro';
+import Plate from '../../components/Plate.astro';
 import { industryList } from '../../data/industries';
 ---
 <Base
@@ -16,24 +16,23 @@ import { industryList } from '../../data/industries';
 
   <section class="section is-white">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Choose your industry</h2>
-      </div>
-      <div class="grid" style="--min: 260px">
+      <h2 class="visually-hidden">Choose your industry</h2>
+      <div class="industries">
         {industryList.map((i) => (
-          <a class="card industry" href={`/use-cases/${i.slug}`} data-reveal>
-            <BlockIcon name={i.slug} />
+          <a class="tile industry" href={`/use-cases/${i.slug}`}>
+            <div class="tile-plate">
+              <Plate name={i.slug} sizes="(min-width: 1000px) 600px, (min-width: 700px) 45vw, 100vw" />
+            </div>
             <h3>{i.title}</h3>
             <p>{i.lede}</p>
-            <ul>{i.areas.map((a) => <li>{a.title}</li>)}</ul>
-            <span class="text-link">See {i.title.toLowerCase()}</span>
+            <p class="areas">{i.areas.map((a) => a.title).join(', ')}</p>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section is-paper">
+  <section class="section is-mist">
     <div class="wrap split">
       <div class="section-head">
         <h2>Your industry isn’t listed?</h2>
@@ -53,12 +52,13 @@ import { industryList } from '../../data/industries';
 </Base>
 
 <style>
-  .industry { display: flex; flex-direction: column; gap: 14px; text-decoration: none; }
-  .industry h3 { transition: color 0.15s; }
-  .industry:hover { border-color: var(--ink); }
-  .industry:hover h3 { color: var(--accent); }
-  .industry p { color: var(--muted); }
-  .industry ul { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 0.9375rem; }
-  .industry .text-link { margin-top: auto; padding-top: 6px; }
+  .industries { display: grid; gap: clamp(40px, 5vw, 56px) clamp(24px, 3vw, 40px); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 700px) {
+    .industries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .industry { gap: 12px; }
+  .industry .tile-plate { aspect-ratio: 16 / 10; margin-bottom: 4px; }
+  .industry h3 { font-size: var(--fs-lg); font-weight: 540; letter-spacing: -0.02em; line-height: 1.15; }
+  .industry .areas { font-size: var(--fs-sm); }
   .body { display: grid; gap: 18px; font-size: var(--fs-md); line-height: 1.55; max-width: 62ch; }
 </style>

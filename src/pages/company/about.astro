@@ -30,12 +30,14 @@ const steps = [
   description="Pathfinder Technologies is a South African AI and automation consultancy. We find where automation will save the most time and money, then design, build and support it."
 >
   <PageHero
-    title="Create. Automate. Thrive."
+    title="The people who scope your project are the ones who build it."
     lede="We’re a South African consultancy that finds where AI and automation will save a business time and money, works out what each change will return, and then builds it."
     secondary={{ href: '/services', label: 'See our services' }}
+    plate="about"
+    fill
   />
 
-  <section class="section is-paper">
+  <section class="section is-mist">
     <div class="wrap split">
       <div class="section-head">
         <h2>Technology should pay for itself</h2>
@@ -44,9 +46,9 @@ const steps = [
         <p>Plenty of businesses pay for software that never earns its cost, while their staff re-key the same figures into three systems and chase approvals by email.</p>
         <p>AI and automation are good at exactly that kind of repetitive work. Taking it off people’s desks gives them time for the judgement calls they were hired to make.</p>
         <p>We started Pathfinder Technologies to do this work properly. We find the processes worth automating, put a Rand figure on each one, then build and run the ones that pay.</p>
-        <div class="card wrong">
+        <div class="wrong">
           <h3>Where automation projects usually go wrong</h3>
-          <ul class="ticks is-cross">{wrong.map((w) => <li>{w}</li>)}</ul>
+          <ul class="rule-list">{wrong.map((w) => <li>{w}</li>)}</ul>
         </div>
       </div>
     </div>
@@ -69,7 +71,7 @@ const steps = [
       <div class="section-head">
         <h2>What you can hold us to</h2>
       </div>
-      <div class="different">
+      <div class="cells" style="--cols: 4">
         {different.map((d) => (
           <div>
             <h3>{d.title}</h3>
@@ -81,7 +83,7 @@ const steps = [
     </div>
   </section>
 
-  <section class="section is-paper">
+  <section class="section is-mist">
     <div class="wrap">
       <div class="section-head">
         <h2>From first call to a working build</h2>
@@ -100,21 +102,6 @@ const steps = [
 <style>
   .story { display: grid; gap: 18px; font-size: var(--fs-md); line-height: 1.55; max-width: 62ch; }
   .wrong { margin-top: 12px; display: grid; gap: 18px; font-size: var(--fs-base); }
-  .wrong .ticks { color: var(--muted); }
-  .different { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-dark); }
-  .different > div { display: grid; align-content: start; gap: 12px; padding: 28px 28px 28px 0; }
-  .different > div + div { padding-left: 28px; border-left: 1px solid var(--line-dark); }
-  .different p { color: var(--muted-dark); }
-  .governance { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line-dark); color: var(--muted-dark); }
-  .governance strong { color: var(--white); font-weight: 500; }
-  @media (max-width: 1000px) {
-    .different { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .different > div:nth-child(3) { padding-left: 0; border-left: 0; }
-    .different > div:nth-child(n + 3) { border-top: 1px solid var(--line-dark); }
-  }
-  @media (max-width: 640px) {
-    .different { grid-template-columns: 1fr; }
-    .different > div, .different > div + div { padding: 24px 0; border-left: 0; }
-    .different > div + div { border-top: 1px solid var(--line-dark); }
-  }
+  .governance { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--rule-strong); color: var(--fg-muted); padding-right: max(0px, calc(100% - 70ch)); }
+  .governance strong { color: var(--fg); font-weight: 560; }
 </style>

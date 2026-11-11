@@ -14,20 +14,22 @@ const { withoutTitle, without, withTitle, with: withItems } = Astro.props;
 </div>
 
 <style>
-  .compare {
+  /* Two columns with a hairline between them; each opens with a strong rule. */
+  .compare { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .compare-col {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--white);
-    overflow: hidden;
+    align-content: start;
+    gap: 22px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule-strong);
   }
-  .compare-col { display: grid; align-content: start; gap: 22px; padding: clamp(24px, 3vw, 40px); }
-  .is-before { color: var(--muted); }
-  .is-before h3 { color: var(--ink); }
-  .is-after { border-left: 1px solid var(--line); background: linear-gradient(var(--accent-tint), var(--accent-tint)) top / 100% 3px no-repeat; }
-  @media (max-width: 760px) {
-    .compare { grid-template-columns: 1fr; }
-    .is-after { border-left: 0; border-top: 1px solid var(--line); }
+  .is-before { color: var(--fg-muted); }
+  .is-before h3 { color: var(--fg); }
+  .is-after { color: var(--fg); margin-top: 40px; }
+  @media (min-width: 760px) {
+    .compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .is-after { margin-top: 0; }
+    .is-before { padding-right: clamp(24px, 4vw, 56px); border-right: 1px solid var(--rule); }
+    .is-after { padding-left: clamp(24px, 4vw, 56px); }
   }
 </style>

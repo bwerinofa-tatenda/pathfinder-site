@@ -38,27 +38,27 @@ const people = [
       <div class="section-head">
         <h2>What working here is like</h2>
       </div>
-      <div class="grid" style="--min: 280px">
+      <div class="cells" style="--cols: 3">
         {work.map((w) => (
-          <article class="card">
+          <div>
             <h3>{w.title}</h3>
             <p>{w.body}</p>
-          </article>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section is-paper">
+  <section class="section is-mist">
     <div class="wrap split">
       <div class="section-head">
         <h2>Practical people who finish things</h2>
       </div>
-      <ul class="people">{people.map((p) => <li>{p}</li>)}</ul>
+      <ul class="rule-list people">{people.map((p) => <li>{p}</li>)}</ul>
     </div>
   </section>
 
-  <section class="section is-ink on-ink">
+  <section class="section is-ink">
     <div class="wrap split">
       <div class="section-head">
         <h2>Tell us what you've built</h2>
@@ -75,9 +75,7 @@ const people = [
 </Base>
 
 <style>
-  .people { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
-  .people li { padding: 20px 0 20px 34px; border-bottom: 1px solid var(--line-strong); font-size: var(--fs-md); line-height: 1.4; position: relative; }
-  .people li::before { content: ''; position: absolute; left: 4px; top: 30px; width: 14px; height: 2px; background: var(--accent); }
-  .apply { display: grid; gap: 24px; font-size: var(--fs-md); line-height: 1.55; color: var(--muted-dark); max-width: 60ch; }
+  .people { font-size: var(--fs-md); line-height: 1.4; }
+  .apply { display: grid; gap: 24px; font-size: var(--fs-md); line-height: 1.55; color: var(--fg-muted); max-width: 60ch; }
   .apply .small { font-size: var(--fs-sm); }
 </style>

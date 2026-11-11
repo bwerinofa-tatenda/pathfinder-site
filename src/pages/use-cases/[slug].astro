@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Steps from '../../components/Steps.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Carousel from '../../components/Carousel.astro';
-import BlockIcon from '../../components/BlockIcon.astro';
+import Plate from '../../components/Plate.astro';
 import { industryList } from '../../data/industries';
 
 export function getStaticPaths() {
@@ -12,18 +12,20 @@ export function getStaticPaths() {
 }
 const { i } = Astro.props as { i: (typeof industryList)[number] };
 const others = industryList.filter((o) => o.slug !== i.slug);
+// The steps band is mist, so the related-industries band is white unless the focus band sits between.
+const relatedTone = i.focus ? 'is-mist' : 'is-white';
 ---
 <Base title={`AI & Automation for ${i.title}`} description={i.description}>
-  <PageHero title={i.h1} lede={i.lede} />
+  <PageHero title={i.h1} lede={i.lede} plate={i.slug} />
 
-  <section class="section is-paper">
+  <section class="section is-mist">
     <div class="wrap split">
       <div class="section-head">
         <h2>{i.problemTitle}</h2>
         <p>{i.context}</p>
       </div>
       <div>
-        <ul class="pressures">{i.pressures.map((p) => <li>{p}</li>)}</ul>
+        <ul class="rule-list pressures">{i.pressures.map((p) => <li>{p}</li>)}</ul>
         <p class="consequence">{i.consequence}</p>
       </div>
     </div>
@@ -35,13 +37,13 @@ const others = industryList.filter((o) => o.slug !== i.slug);
         <h2>{i.areasTitle}</h2>
         <p>{i.areasIntro}</p>
       </div>
-      <div class="areas" style={`--cols: ${i.areas.length === 3 ? 3 : 2}`}>
+      <div class="cells" style={`--cols: ${i.areas.length === 3 ? 3 : 2}`}>
         {i.areas.map((a) => (
-          <article class="card area">
+          <div>
             <h3>{a.title}</h3>
-            <p class="area-problem">{a.problem}</p>
-            <ul class="ticks">{a.items.map((t) => <li>{t}</li>)}</ul>
-          </article>
+            <p>{a.problem}</p>
+            <ul class="ticks area-items">{a.items.map((t) => <li>{t}</li>)}</ul>
+          </div>
         ))}
       </div>
     </div>
@@ -53,11 +55,11 @@ const others = industryList.filter((o) => o.slug !== i.slug);
         <h2>Workflows we build</h2>
         <p>Each one is scoped and priced before we start, and you see it working within the first couple of weeks.</p>
       </div>
-      <ul class="workflows">{i.workflows.map((w) => <li>{w}</li>)}</ul>
+      <ul class="rule-list workflows">{i.workflows.map((w) => <li>{w}</li>)}</ul>
     </div>
   </section>
 
-  <section class="section is-paper">
+  <section class="section is-mist">
     <div class="wrap">
       <div class="section-head">
         <h2>{i.approachTitle}</h2>
@@ -74,12 +76,12 @@ const others = industryList.filter((o) => o.slug !== i.slug);
           <h2>{i.focus.title}</h2>
           <p>{i.focus.intro}</p>
         </div>
-        <div class="grid" style="--min: 280px">
+        <div class="cells" style={`--cols: ${i.focus.items.length === 3 ? 3 : 2}`}>
           {i.focus.items.map((f) => (
-            <article class="card">
+            <div>
               <h3>{f.title}</h3>
               <p>{f.body}</p>
-            </article>
+            </div>
           ))}
         </div>
         <p class="focus-outro">{i.focus.outro}</p>
@@ -87,19 +89,24 @@ const others = industryList.filter((o) => o.slug !== i.slug);
     </section>
   )}
 
-  <section class="section is-white related">
+  <section class={`section related ${relatedTone}`}>
     <div class="wrap">
       <div class="section-head"><h2>Other industries</h2></div>
     </div>
     <Carousel label="Other industries" item="min(360px, 82vw)">
       {others.map((o) => (
-        <a class="card related-card" href={`/use-cases/${o.slug}`}>
-          <BlockIcon name={o.slug} />
+        <a class="tile" href={`/use-cases/${o.slug}`}>
+          <div class="tile-plate">
+            <Plate name={o.slug} sizes="360px" />
+          </div>
           <h3>{o.title}</h3>
           <p>{o.lede}</p>
         </a>
       ))}
-      <a class="card related-card" href="/services">
+      <a class="tile" href="/services">
+        <div class="tile-plate">
+          <Plate name="system-data-integration" sizes="360px" />
+        </div>
         <h3>All services</h3>
         <p>The seven services we offer in any industry, each with a starting price.</p>
       </a>
@@ -110,24 +117,14 @@ const others = industryList.filter((o) => o.slug !== i.slug);
 </Base>
 
 <style>
-  .pressures { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
-  .pressures li { padding: 18px 0 18px 34px; border-bottom: 1px solid var(--line-strong); font-size: var(--fs-md); line-height: 1.4; position: relative; }
-  .pressures li::before { content: ''; position: absolute; left: 4px; top: 28px; width: 14px; height: 2px; background: var(--cta); }
-  .consequence { margin-top: 28px; padding-left: 18px; border-left: 2px solid var(--ink); font-size: var(--fs-md); line-height: 1.5; max-width: 60ch; }
-  .areas { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px; }
-  .area { display: flex; flex-direction: column; gap: 16px; }
-  .area-problem { color: var(--muted); }
-  .area .ticks { font-size: 0.9375rem; padding-top: 16px; border-top: 1px solid var(--line); }
-  .workflows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
-  .workflows li { position: relative; padding: 18px 0 18px 22px; border-bottom: 1px solid var(--line-dark); line-height: 1.4; }
-  .workflows li::before { content: ''; position: absolute; left: 0; top: 26px; width: 6px; height: 6px; background: var(--accent-on-dark); }
-  .focus-outro { margin-top: 24px; color: var(--muted); max-width: 64ch; }
-  .related .section-head { margin-bottom: clamp(28px, 3vw, 40px); }
-  .related-card { display: flex; flex-direction: column; gap: 14px; height: 100%; }
-  .related-card h3 { transition: color 0.15s; }
-  .related-card:hover h3 { color: var(--accent); }
-  .related-card p { color: var(--muted); }
-  @media (max-width: 860px) {
-    .areas, .workflows { grid-template-columns: 1fr; }
+  .pressures { font-size: var(--fs-md); line-height: 1.4; }
+  .consequence { margin-top: 32px; padding-left: 20px; border-left: 2px solid var(--fg); font-size: var(--fs-md); line-height: 1.5; max-width: 60ch; }
+  .area-items { margin-top: 4px; font-size: var(--fs-sm); }
+  /* Ruled items in two columns, with no marker. */
+  .workflows > li { line-height: 1.4; }
+  @media (min-width: 640px) {
+    .workflows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
   }
+  .focus-outro { margin-top: 8px; color: var(--fg-muted); max-width: 64ch; }
+  .related .section-head { margin-bottom: clamp(28px, 3vw, 40px); }
 </style>

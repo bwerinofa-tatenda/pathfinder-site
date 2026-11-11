@@ -6,7 +6,7 @@ import Steps from '../../components/Steps.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Carousel from '../../components/Carousel.astro';
-import BlockIcon from '../../components/BlockIcon.astro';
+import Plate from '../../components/Plate.astro';
 import { serviceList, type Service } from '../../data/services';
 import { bookingHref } from '../../config';
 
@@ -15,13 +15,22 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props as { s: Service };
 const others = serviceList.filter((o) => o.slug !== s.slug);
+
+// After the steps band (mist), the optional sections alternate white and mist whichever are present.
+const tones = ['is-white', 'is-mist'];
+let tone = 0;
+const nextTone = () => tones[tone++ % 2];
+const extraTone = s.extra ? nextTone() : '';
+const audienceTone = nextTone();
+const faqTone = s.faq ? nextTone() : '';
+const relatedTone = nextTone();
 ---
 <Base title={s.title} description={s.description}>
-  <PageHero title={s.h1} lede={s.lede}>
+  <PageHero title={s.h1} lede={s.lede} plate={s.slug}>
     <p class="price-line"><span>From</span> <strong>{s.price.from}</strong> <span class="muted">{s.price.note}</span></p>
   </PageHero>
 
-  <section class="section is-paper">
+  <section class="section is-mist">
     <div class="wrap">
       <div class="section-head">
         <h2>{s.problem.title}</h2>
@@ -32,30 +41,30 @@ const others = serviceList.filter((o) => o.slug !== s.slug);
   </section>
 
   <section class="section is-white">
-    <div class="wrap">
+    <div class="wrap split">
       <div class="section-head">
         <h2>{s.deliver.title}</h2>
         <p>{s.deliver.intro}</p>
       </div>
-      <div class="grid" style="--min: 320px">
+      <ul class="rule-list is-pairs">
         {s.deliver.items.map((it) => (
-          <article class="card">
+          <li>
             <h3>{it.title}</h3>
             <p>{it.body}</p>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
-  <section class="section is-ink on-ink">
+  <section class="section is-ink">
     <div class="wrap split">
       <div class="section-head">
         <h2>{s.measure.title}</h2>
         <p>{s.measure.intro}</p>
         <div class="actions"><a class="btn btn-primary" href={bookingHref}>Book a discovery call</a></div>
       </div>
-      <dl class="measures">
+      <dl class="rule-list is-pairs">
         {s.measure.items.map((m) => (
           <div>
             <dt>{m.title}</dt>
@@ -66,7 +75,7 @@ const others = serviceList.filter((o) => o.slug !== s.slug);
     </div>
   </section>
 
-  <section class="section is-paper">
+  <section class="section is-mist">
     <div class="wrap">
       <div class="section-head">
         <h2>{s.steps.title}</h2>
@@ -77,38 +86,38 @@ const others = serviceList.filter((o) => o.slug !== s.slug);
   </section>
 
   {s.extra && (
-    <section class="section is-white">
+    <section class={`section ${extraTone}`}>
       <div class="wrap">
         <div class="section-head">
           <h2>{s.extra.title}</h2>
           <p>{s.extra.intro}</p>
         </div>
-        <div class="grid" style={`--min: ${s.extra.items.length === 2 ? 420 : 260}px`}>
+        <div class="cells" style={`--cols: ${s.extra.items.length === 3 ? 3 : 2}`}>
           {s.extra.items.map((it) => (
-            <article class="card">
+            <div>
               <h3>{it.title}</h3>
               <p>{it.body}</p>
-            </article>
+            </div>
           ))}
         </div>
       </div>
     </section>
   )}
 
-  <section class:list={['section', s.extra ? 'is-paper' : 'is-white']}>
+  <section class={`section ${audienceTone}`}>
     <div class="wrap split">
       <div class="section-head">
         <h2>{s.audience.title}</h2>
-        <div class="actions"><a class="btn btn-secondary" href={bookingHref}>Book a call</a></div>
+        <div class="actions"><a class="btn btn-secondary" href={bookingHref}>Book a discovery call</a></div>
       </div>
-      <ul class="audience">
+      <ul class="rule-list audience">
         {s.audience.items.map((a) => <li>{a}</li>)}
       </ul>
     </div>
   </section>
 
   {s.faq && (
-    <section class="section is-white">
+    <section class={`section ${faqTone}`}>
       <div class="wrap split">
         <div class="section-head">
           <h2>Frequently asked questions</h2>
@@ -118,14 +127,16 @@ const others = serviceList.filter((o) => o.slug !== s.slug);
     </section>
   )}
 
-  <section class="section is-white related">
+  <section class={`section related ${relatedTone}`}>
     <div class="wrap">
       <div class="section-head"><h2>Other services</h2></div>
     </div>
     <Carousel label="Other services" item="min(300px, 78vw)">
       {others.map((o) => (
-        <a class="card related-card" href={`/services/${o.slug}`}>
-          <BlockIcon name={o.slug} />
+        <a class="tile" href={`/services/${o.slug}`}>
+          <div class="tile-plate">
+            <Plate name={o.slug} sizes="300px" />
+          </div>
           <h3>{o.title}</h3>
           <p class="related-price">From {o.price.from}{o.price.unit && ` ${o.price.unit}`}</p>
         </a>
@@ -138,20 +149,8 @@ const others = serviceList.filter((o) => o.slug !== s.slug);
 
 <style>
   .price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-  .price-line strong { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; }
-  .measures { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line-dark); }
-  .measures div { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line-dark); }
-  .measures dt { font-weight: 500; font-size: var(--fs-md); letter-spacing: -0.02em; line-height: 1.3; }
-  .measures dd { margin: 0; color: var(--muted-dark); }
-  .audience { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
-  .audience li { padding: 20px 0 20px 34px; border-bottom: 1px solid var(--line-strong); font-size: var(--fs-md); line-height: 1.4; position: relative; }
-  .audience li::before { content: ''; position: absolute; left: 4px; top: 30px; width: 14px; height: 2px; background: var(--accent); }
+  .price-line strong { font-size: 1.5rem; font-weight: 520; font-stretch: 108%; letter-spacing: -0.03em; }
+  .audience { font-size: var(--fs-md); line-height: 1.4; }
   .related .section-head { margin-bottom: clamp(28px, 3vw, 40px); }
-  .related-card { display: flex; flex-direction: column; gap: 14px; height: 100%; }
-  .related-card h3 { transition: color 0.15s; }
-  .related-card:hover h3 { color: var(--accent); }
-  .related-price { margin-top: auto; color: var(--muted); font-size: var(--fs-sm); }
-  @media (max-width: 640px) {
-    .measures div { grid-template-columns: 1fr; gap: 6px; }
-  }
+  .related-price { font-size: var(--fs-sm); }
 </style>

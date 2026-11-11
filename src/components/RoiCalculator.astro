@@ -22,7 +22,7 @@ const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
           <output name={`${f.name}-out`} for={f.name}>{f.prefix ?? ''}{f.value.toLocaleString('en-US')}{f.unit}</output>
         </span>
         <input type="range" name={f.name} id={f.name} min={f.min} max={f.max} step={f.step} value={f.value}
-          data-prefix={f.prefix ?? ''} data-unit={f.unit} style={`--fill: ${((f.value - f.min) / (f.max - f.min)) * 100}%`} />
+          data-prefix={f.prefix ?? ''} data-unit={f.unit} />
       </label>
     ))}
   </form>
@@ -32,8 +32,8 @@ const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
       <p class="calc-big" data-out="yearly">{rand(yearly)}</p>
       <p class="calc-sub">a year, in paid staff time</p>
     </div>
-    <div class="calc-result is-gain" aria-live="polite">
-      <p class="label is-cta">Automating it gives back</p>
+    <div class="calc-result" aria-live="polite">
+      <p class="label">Automating it gives back</p>
       <p class="calc-big" data-out="saved">{rand(saved)}</p>
       <p class="calc-sub">a year, and <strong data-out="hours">{hours.toLocaleString('en-US')}</strong> hours your team can spend on clients and growth</p>
     </div>
@@ -48,70 +48,43 @@ const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
     gap: clamp(24px, 4vw, 56px);
     align-items: stretch;
   }
-  .calc-inputs { gap: 28px; padding: clamp(24px, 3vw, 36px); }
+  .calc .calc-inputs { gap: 28px; padding: clamp(24px, 3vw, 36px); }
   .calc-field { display: grid; gap: 12px; }
   .calc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: 500; }
   .calc-row output {
     font-variant-numeric: tabular-nums;
     font-size: var(--fs-md);
+    font-weight: 520;
     letter-spacing: -0.02em;
-    color: var(--accent);
     white-space: nowrap;
   }
+  /* The slider is the browser's own, drawn in ink; its focus ring is the global one. */
   input[type='range'] {
-    -webkit-appearance: none;
-    appearance: none;
     width: 100%;
     height: 24px;
     margin: 0;
-    background: transparent;
+    accent-color: var(--fg);
     cursor: pointer;
   }
-  input[type='range']::-webkit-slider-runnable-track {
-    height: 4px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--accent) var(--fill), var(--line-strong) var(--fill));
-  }
-  input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line-strong); }
-  input[type='range']::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
-  input[type='range']::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 22px;
-    height: 22px;
-    margin-top: -9px;
-    border-radius: 50%;
-    background: var(--white);
-    border: 2px solid var(--accent);
-  }
-  input[type='range']::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--white);
-    border: 2px solid var(--accent);
-  }
-  input[type='range']:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
+  /* The results are ruled blocks, not boxes. */
   .calc-results { display: grid; gap: 16px; align-content: start; }
   .calc-result {
     display: grid;
     gap: 10px;
-    padding: clamp(24px, 3vw, 32px);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    padding: 24px 0 clamp(16px, 2vw, 24px);
+    border-top: 1px solid var(--rule-strong);
   }
-  .calc-result.is-gain { background: var(--ink); border-color: var(--ink); color: var(--white); }
-  .calc-result.is-gain .label { color: var(--muted-dark); }
   .calc-big {
-    font-size: var(--fs-2xl);
-    font-weight: 500;
-    letter-spacing: -0.035em;
+    font-size: var(--fs-h2);
+    font-weight: 520;
+    font-stretch: 108%;
+    letter-spacing: -0.03em;
     line-height: 1;
   }
-  .calc-sub { color: var(--muted); }
-  .is-gain .calc-sub { color: var(--muted-dark); }
-  .is-gain .calc-sub strong { color: var(--white); font-weight: 500; }
-  .calc-note { font-size: 0.8125rem; color: var(--muted); }
+  .calc-sub { color: var(--fg-muted); }
+  .calc-sub strong { color: var(--fg); font-weight: 520; }
+  .calc-note { font-size: var(--fs-label); color: var(--fg-muted); }
   @media (max-width: 860px) { .calc { grid-template-columns: 1fr; } }
 </style>
 
@@ -125,8 +98,6 @@ const rand = (n: number) => `R${n.toLocaleString('en-US')}`;
       const v: Record<string, number> = {};
       for (const i of inputs) {
         v[i.name] = Number(i.value);
-        const pct = ((v[i.name] - Number(i.min)) / (Number(i.max) - Number(i.min))) * 100;
-        i.style.setProperty('--fill', `${pct}%`);
         const o = root.querySelector<HTMLOutputElement>(`output[for="${i.name}"]`);
         if (o) o.textContent = `${i.dataset.prefix}${v[i.name].toLocaleString('en-US')}${i.dataset.unit}`;
       }

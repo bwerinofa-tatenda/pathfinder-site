@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Faq, { type QA } from './Faq.astro';
 import CtaBand from './CtaBand.astro';
+import Plate from './Plate.astro';
 import RoiChart from './RoiChart.astro';
 import RoiCalculator from './RoiCalculator.astro';
 import { roadmap, roadmapNote, UNIT } from '../data/roadmap';
@@ -15,8 +16,9 @@ interface Props {
   h1: string;
   thing: string; // "AI" or "automation", used in running copy
   intro: string;
+  plate: string; // the plate shown behind the hero copy
 }
-const { title, description, h1, thing, intro } = Astro.props;
+const { title, description, h1, thing, intro, plate } = Astro.props;
 
 const facts = [
   { value: 'About a week', label: 'from kick-off to roadmap' },
@@ -49,7 +51,9 @@ const faq: QA[] = [
 ];
 ---
 <Base title={title} description={description}>
-  <section class="lander-hero is-ink on-ink">
+  <section class="lander-hero is-ink">
+    <Plate name={plate} class="lander-bg" loading="eager" sizes="100vw" />
+    <div class="lander-shade"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>{h1}</h1>
@@ -60,7 +64,7 @@ const faq: QA[] = [
         </div>
         <p class="actions-note">For South African businesses in professional services, financial services, legal, recruitment, technology, property and manufacturing.</p>
       </div>
-      <aside class="speak card">
+      <aside class="speak">
         <p class="speak-title">You’ll speak with our CTO.</p>
         <p>The call is free and takes 30 minutes. You’ll get a straight answer on whether an audit is worth doing for your business.</p>
         <dl class="facts">
@@ -70,18 +74,18 @@ const faq: QA[] = [
     </div>
   </section>
 
-  <section class="section is-paper">
+  <section class="section is-mist">
     <div class="wrap">
       <div class="section-head">
         <h2>Find out where the money is before you build</h2>
         <p>{intro}</p>
       </div>
-      <div class="grid" style="--min: 280px">
+      <div class="cells" style="--cols: 3">
         {benefits.map((b) => (
-          <article class="card">
+          <div>
             <h3>{b.title}</h3>
             <p>{b.body}</p>
-          </article>
+          </div>
         ))}
       </div>
     </div>
@@ -94,13 +98,13 @@ const faq: QA[] = [
         <p>A written report and roadmap your team can act on, whether or not we do the build. It takes about a week and the fee is fixed.</p>
         <div class="actions"><a class="btn btn-primary" href={bookingHref}>Book a discovery call</a></div>
       </div>
-      <dl class="deliver">
+      <dl class="rule-list is-pairs">
         {deliverables.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
       </dl>
     </div>
   </section>
 
-  <section class="section is-paper">
+  <section class="section is-mist">
     <div class="wrap">
       <div class="section-head">
         <h2>Your roadmap, ranked by return</h2>
@@ -120,7 +124,7 @@ const faq: QA[] = [
     </div>
   </section>
 
-  <section class="section is-paper">
+  <section class="section is-mist">
     <div class="wrap split">
       <div class="section-head">
         <h2>Questions before you book</h2>
@@ -142,24 +146,43 @@ const faq: QA[] = [
 </Base>
 
 <style>
-  .lander-hero { padding: clamp(48px, 7vw, 104px) 0; background: var(--brand-glow), var(--navy); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  /* An ink band like the page hero: the plate sits behind the copy under a shade that keeps the text readable. */
+  .lander-hero {
+    position: relative;
+    overflow: hidden;
+    padding: calc(var(--nav-h) + clamp(48px, 7vw, 104px)) 0 clamp(56px, 7vw, 96px);
+  }
+  .lander-hero :global(.lander-bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lander-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 28, 46, 0.94) 0%, rgba(10, 28, 46, 0.7) 45%, rgba(10, 28, 46, 0.25) 100%);
+  }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  @media (min-width: 901px) { .hero-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
   .hero-copy { display: grid; gap: 24px; justify-items: start; }
   .hero-copy h1 { max-width: 16ch; }
   .hero-copy .lede { max-width: 52ch; }
-  .speak { display: grid; gap: 14px; padding: clamp(24px, 3vw, 32px); box-shadow: inset 0 3px 0 var(--brand-pink); }
-  .speak-title { font-size: var(--fs-lg); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
-  .speak p:not(.speak-title) { color: var(--muted-dark); }
-  .facts { margin: 10px 0 0; display: grid; border-top: 1px solid var(--line-dark); }
-  .facts div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line-dark); }
+  .speak {
+    display: grid;
+    gap: 14px;
+    padding: clamp(24px, 3vw, 32px);
+    background: var(--ink-raised);
+    border: 1px solid var(--ink-line);
+    border-radius: var(--radius-plate);
+  }
+  .speak-title { font-size: var(--fs-lg); font-weight: 540; font-stretch: 104%; letter-spacing: -0.02em; line-height: 1.2; }
+  .speak p:not(.speak-title) { color: var(--fg-muted); }
+  .facts { margin: 10px 0 0; display: grid; border-top: 1px solid var(--rule-strong); }
+  .facts div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--rule); }
   .facts dt { font-weight: 500; white-space: nowrap; }
-  .facts dd { margin: 0; color: var(--muted-dark); font-size: var(--fs-sm); text-align: right; }
-  .deliver { margin: 0; border-top: 1px solid var(--line); }
-  .deliver div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .deliver dt { font-weight: 500; font-size: var(--fs-md); letter-spacing: -0.015em; }
-  .deliver dd { margin: 0; color: var(--muted); }
-  .guarantee { margin-top: 12px; display: grid; gap: 10px; padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: inset 3px 0 0 var(--cta); }
-  .guarantee p { color: var(--ink); }
-  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .deliver div { grid-template-columns: 1fr; gap: 4px; } }
+  .facts dd { margin: 0; color: var(--fg-muted); font-size: var(--fs-sm); text-align: right; }
+  .guarantee { margin-top: 32px; display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--rule-strong); }
+  .guarantee p { color: var(--fg); }
 </style>
