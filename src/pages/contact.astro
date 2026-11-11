@@ -57,7 +57,7 @@ const next = [
     </div>
   </section>
 
-  <section class="section is-mist">
+  <section class="section is-mist next">
     <div class="wrap">
       <div class="cells" style="--cols: 3">
         {next.map((n) => (
@@ -73,6 +73,7 @@ const next = [
 
 <style>
   .contact { align-items: start; }
+  .section.next { padding-block: clamp(56px, 6vw, 88px); }
   .call { margin: 8px 0 0; }
   .call > li { padding: 14px 0; }
   .direct { display: grid; gap: 8px; margin-top: 24px; }

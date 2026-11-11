@@ -122,5 +122,9 @@ const [assessment, ...rest] = serviceList;
     }
     .row-price { margin-top: 10px; }
   }
+  @media (max-width: 559px) {
+    .row { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'price'; }
+    .row-plate { display: none; }
+  }
   .actions-note { margin-top: 32px; }
 </style>

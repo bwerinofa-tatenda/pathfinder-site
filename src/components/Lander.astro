@@ -16,7 +16,7 @@ interface Props {
   h1: string;
   thing: string; // "AI" or "automation", used in running copy
   intro: string;
-  plate: string; // the plate shown behind the hero copy
+  plate: string; // an ink plate, shown behind the hero copy; the copy is white, so a mist plate can't be used
 }
 const { title, description, h1, thing, intro, plate } = Astro.props;
 
@@ -159,10 +159,17 @@ const faq: QA[] = [
     height: 100%;
     object-fit: cover;
   }
+  /* Under 901px the copy runs the full width of the band, so the shade is flat. From 901px the
+     copy keeps to the left and the shade thins towards the right, where the plate shows. */
   .lander-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(10, 28, 46, 0.94) 0%, rgba(10, 28, 46, 0.7) 45%, rgba(10, 28, 46, 0.25) 100%);
+    background: rgba(10, 28, 46, 0.88);
+  }
+  @media (min-width: 901px) {
+    .lander-shade {
+      background: linear-gradient(90deg, rgba(10, 28, 46, 0.97) 0%, rgba(10, 28, 46, 0.9) 50%, rgba(10, 28, 46, 0.5) 100%);
+    }
   }
   .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
   @media (min-width: 901px) { .hero-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
