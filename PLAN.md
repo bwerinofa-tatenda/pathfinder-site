@@ -23,35 +23,37 @@
   4. R2 and R3 (Sonnet, in parallel, after R1 is accepted): inner pages
      (`briefs/r2-inner-pages.md`) and reading pages plus `tools/check-motion.cjs`
      (`briefs/r3-insights-legal.md`). Verify: screenshots, `node tools/check-motion.cjs`.
-  5. Me: delete the retired components once nothing imports them (`Robot`, `RunFeed`,
-     `BlockIcon`, `ToolStrip`, `PostCover`, `src/data/runfeed.ts`), `npm install` to drop Jost and
-     Schibsted from the lockfile, full build (43 pages), link check, overflow check at 375, 768,
-     1280, 1440 on every page, then show the owner.
+  5. Me: delete `BlockIcon.astro` once nothing imports it (R3 deletes `PostCover.astro` itself),
+     full build (43 pages), link check, overflow check at 375, 768, 1280, 1440 on every page,
+     `node tools/check-motion.cjs`, then show the owner.
 - **DONE:**
   - `b9e6f99` graphics project, `DESIGN.md`, `briefs/copy-deck.md`, the three briefs,
-    `tools/shot.cjs`. Nothing on the site uses the new work yet; the build is still the old look,
-    43 pages.
-- **NEXT:** R1 is resumed with a fix list (2026-11-11). The first run (a general-purpose agent on
-  Sonnet 5.5 at high effort, carrying out `briefs/r1-foundation-home.md`) was stopped by the usage
-  limit after it had built everything and before it wrote its report. This session then looked at
-  the home page at 390, 768, 1024, 1280, 1366, 1440 and 1920 wide and wrote
-  `briefs/r1-fixes.md`: the stuck nav becomes solid ink, the hero copy goes into the flow with a
-  four-line headline that fits a short laptop screen, and two unused selectors go. The same agent
-  (id `a6c941f1957871fdd`) carries out that file and then finishes the first brief.
-  - Report: `briefs/reports/r1.md`. The agent reads the tree at this commit plus its own
-    uncommitted work.
-  - Scope: `src/styles/global.css`, `src/scripts/`, `src/layouts/Base.astro`, `src/lib/posts.ts`,
-    `src/pages/index.astro`, `package.json`, and the components `Logo`, `Nav`, `Footer`,
-    `PageHero`, `CtaBand`, `Steps`, `Carousel`, `PostCard`, plus new `CapabilityIndex` and
-    `RouteTable`. It does not build or commit.
-  - What it left behind: `git status --short` (everything it did is uncommitted), and
+    `tools/shot.cjs`.
+  - `376ecbd` R1: the foundation (`global.css`, `Base`, `Logo`, `Nav`, `Footer`, `PageHero`,
+    `CtaBand`, `Steps`, `Carousel`, `PostCard`, `draw.ts`) and the home page, with the three fixes
+    of `briefs/r1-fixes.md`. `Robot`, `RunFeed`, `ToolStrip` and `src/data/runfeed.ts` deleted;
+    Jost and Schibsted out of the lockfile. Report `briefs/reports/r1.md`. Build: 43 pages. The
+    inner pages still use the old tokens and look broken until R2 and R3 land.
+- **NEXT:** R2 and R3 are dispatched in parallel (2026-11-11), each a general-purpose agent on
+  Sonnet 5.5 at high effort, each carrying out one brief file. Both read the tree at `376ecbd`
+  plus the commit that logs this dispatch. Neither builds, commits or starts a server.
+  - R2: brief `briefs/r2-inner-pages.md`, report `briefs/reports/r2.md`. Scope:
+    `src/pages/services/`, `src/pages/use-cases/`, `src/pages/pricing.astro`,
+    `src/pages/company/`, `src/pages/contact.astro`, the two landers, and the components
+    `Compare`, `Faq`, `RoiCalculator`, `RoiChart`, `Lander`; in `global.css` only under
+    `/* ---------- Inner pages ---------- */`. Screenshots in the scratchpad folder `r2\`.
+  - R3: brief `briefs/r3-insights-legal.md`, report `briefs/reports/r3.md`. Scope:
+    `src/pages/blog/`, `src/pages/guides/`, `src/pages/404.astro`, `PostPage`, `LegalPage`, the
+    deletion of `PostCover.astro`, and `tools/check-motion.cjs`; in `global.css` only under
+    `/* ---------- Reading pages ---------- */`. Screenshots in the scratchpad folder `r3\`.
+  - What they left behind: `git status --short` (everything they do is uncommitted), and
     `git diff --stat HEAD`.
-  - When it returns: read the report, check the hero at the viewports in the fix list's table
-    (`node tools/shot.cjs http://127.0.0.1:8760/ out.png --w=1366 --h=650 --wait=2500`),
-    `npm install` (drops Jost and Schibsted from the lockfile), `npm run build` (expect 43 pages),
-    commit, then dispatch R2 and R3 in parallel.
-  - If the agent can't be resumed: a fresh agent can carry out `briefs/r1-fixes.md` alone; the
-    file stands by itself.
+  - When they return: read both reports; look at every page in each brief's list at 1440, 900
+    and 390 (`node tools/shot.cjs http://127.0.0.1:8760/pricing out.png --w=1440 --full`); send
+    fixes back to the same agent; then step 5 of the plan and one commit per brief.
+  - If an agent is stopped by the usage limit, its work is in the tree and its brief stands by
+    itself: resume the same agent, or give a fresh one the brief and tell it to start from
+    `git status --short`.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
@@ -63,6 +65,8 @@
 - **DECIDED (this revamp):**
   - "No figures on the home page" is read as no numbers at all: no prices, no ROI chart, no
     calculator, no statistics. Prices stay on `/pricing`, the service pages and the landers.
+    The only digits left on the home page are in product names (`n8n`, `Microsoft 365`) and the
+    footer's copyright year; they are names and a date, not figures, so they stay.
   - The palette, the type and the cartography idea replace the logo-derived violet and pink. The
     frontend-design skill flagged cream with a serif and near-black with one bright accent as
     generated defaults, so the dark is a blue ink and the light is a cool mist.
