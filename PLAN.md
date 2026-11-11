@@ -52,8 +52,9 @@
     and 390 (`node tools/shot.cjs http://127.0.0.1:8760/pricing out.png --w=1440 --full`); send
     fixes back to the same agent; then step 5 of the plan and one commit per brief.
   - If an agent is stopped by the usage limit, its work is in the tree and its brief stands by
-    itself: resume the same agent, or give a fresh one the brief and tell it to start from
-    `git status --short`.
+    itself: resume the same agent (R2 is `aea7476585836cc38`, R3 is `a41dcca82d339eb39`; the ids
+    only resolve inside the session that launched them), or give a fresh one the brief and tell
+    it to start from `git status --short`.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
