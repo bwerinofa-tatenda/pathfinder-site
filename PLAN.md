@@ -28,15 +28,27 @@
      Schibsted from the lockfile, full build (43 pages), link check, overflow check at 375, 768,
      1280, 1440 on every page, then show the owner.
 - **DONE:**
-  - (this commit) graphics project, `DESIGN.md`, `briefs/copy-deck.md`, the three briefs,
+  - `b9e6f99` graphics project, `DESIGN.md`, `briefs/copy-deck.md`, the three briefs,
     `tools/shot.cjs`. Nothing on the site uses the new work yet; the build is still the old look,
     43 pages.
-- **NEXT:** start the dev server (`npx astro dev --port 8760 --host 127.0.0.1`, from this folder)
-  and dispatch R1: a general-purpose agent on Sonnet 5.5 at high effort, told to carry out
-  `briefs/r1-foundation-home.md`. Its report goes to `briefs/reports/r1.md`.
-- **RUNNING OUTSIDE THE TREE:** the studio server on `http://127.0.0.1:8750` (`npm run studio`)
-  and the old build's preview on `http://127.0.0.1:8742`. Both are this session's and can be
-  stopped. (The `opencode.exe serve --service` process started 2026-10-22 is the owner's own.)
+- **NEXT:** R1 is dispatched (2026-11-11): a general-purpose agent on Sonnet 5.5 at high effort,
+  carrying out `briefs/r1-foundation-home.md`.
+  - Report: `briefs/reports/r1.md`. The agent read the tree at `b9e6f99`.
+  - Scope: `src/styles/global.css`, `src/scripts/`, `src/layouts/Base.astro`, `src/lib/posts.ts`,
+    `src/pages/index.astro`, `package.json`, and the components `Logo`, `Nav`, `Footer`,
+    `PageHero`, `CtaBand`, `Steps`, `Carousel`, `PostCard`, plus new `CapabilityIndex` and
+    `RouteTable`. It does not build or commit.
+  - What it left behind: `git status --short` (everything it did is uncommitted), and
+    `git diff --stat b9e6f99`.
+  - When it returns: read the report, look at the home page at 1440, 1024, 768 and 390
+    (`node tools/shot.cjs http://127.0.0.1:8760/ out.png --w=1440 --sel="#capabilities"`), send
+    fixes back to the same agent, `npm install`, `npm run build` (expect 43 pages), commit, then
+    dispatch R2 and R3 in parallel.
+- **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
+  (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
+  (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
+  session's and can be stopped. (The `opencode.exe serve --service` process started 2026-10-22 is
+  the owner's own.)
 - **DECIDED (this revamp):**
   - "No figures on the home page" is read as no numbers at all: no prices, no ROI chart, no
     calculator, no statistics. Prices stay on `/pricing`, the service pages and the landers.
