@@ -32,13 +32,13 @@ const facts = [
   site.address,
 ].filter(Boolean);
 ---
-<footer class="footer is-ink on-ink">
+<footer class="footer is-ink">
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <Logo tone="white" />
-        <p>AI and automation for South African businesses. We find the work worth automating, then build it.</p>
-        <a class="footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <Logo />
+        <p>AI agents, automation and integrations for South African businesses.</p>
+        <a class="text-link footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
       <div class="footer-cols">
         {cols.map((c) => (
@@ -63,31 +63,33 @@ const facts = [
 </footer>
 
 <style>
-  .footer { padding: clamp(64px, 8vw, 104px) 0 32px; }
+  /* An ink band follows the page's last section, so the footer carries its own top rule. */
+  .footer { padding: clamp(64px, 8vw, 104px) 0 32px; border-top: 1px solid var(--ink-line); }
   .footer-top {
     display: grid;
     gap: 56px;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
   }
-  .footer-brand { display: grid; gap: 20px; align-content: start; max-width: 340px; }
-  .footer-brand p { color: var(--muted-dark); }
-  .footer-mail { color: var(--white); text-underline-offset: 4px; }
+  .footer-brand { display: grid; gap: 20px; align-content: start; justify-items: start; max-width: 340px; }
+  .footer-brand p { color: var(--fg-muted); }
   .footer-cols {
     display: grid;
     gap: 32px;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  .footer-cols .label { color: var(--fg); }
   .footer-cols ul,
   .footer-base ul { list-style: none; margin: 0; padding: 0; }
   .footer-cols ul { display: grid; gap: 10px; margin-top: 18px; }
   .footer-cols a,
   .footer-base a {
-    color: var(--muted-dark);
-    font-size: 0.9375rem;
+    color: var(--fg-muted);
+    font-size: var(--fs-sm);
     text-decoration: none;
+    transition: color 0.15s;
   }
   .footer-cols a:hover,
-  .footer-base a:hover { color: var(--white); }
+  .footer-base a:hover { color: var(--fg); }
   .footer-base {
     display: flex;
     flex-wrap: wrap;
@@ -95,9 +97,9 @@ const facts = [
     gap: 16px;
     margin-top: 72px;
     padding-top: 24px;
-    border-top: 1px solid var(--line-dark);
-    color: var(--muted-dark);
-    font-size: 0.875rem;
+    border-top: 1px solid var(--rule);
+    color: var(--fg-muted);
+    font-size: var(--fs-label);
   }
   .footer-base ul { display: flex; gap: 20px; }
   @media (max-width: 960px) {

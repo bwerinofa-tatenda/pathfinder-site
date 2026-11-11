@@ -1,74 +1,85 @@
 ---
-// A process drawn as a route: numbered blocks on one line. Use only for real sequences.
+// A process drawn as waypoints on one route line. Use only for real sequences; the line shows the
+// order, so the steps carry no numbers.
 export interface Step { title: string; body: string; output?: string }
 interface Props { steps: Step[] }
 const { steps } = Astro.props;
 ---
-<ol class="steps" style={`--count: ${steps.length}`}>
-  {steps.map((s, i) => (
-    <li class="step">
-      <span class="step-stop" aria-hidden="true">{i + 1}</span>
-      <h3>{s.title}</h3>
-      <p>{s.body}</p>
-      {s.output && <p class="step-out">{s.output}</p>}
-    </li>
-  ))}
-</ol>
+<div class="steps" data-draw style={`--count: ${steps.length}`}>
+  <span class="route" aria-hidden="true"><span class="route-line"></span></span>
+  <ol class="steps-list">
+    {steps.map((s, i) => (
+      <li class="step" style={`--i: ${i}`}>
+        <span class="step-stop" aria-hidden="true"></span>
+        <h3>{s.title}</h3>
+        <p>{s.body}</p>
+        {s.output && <p class="step-out label">{s.output}</p>}
+      </li>
+    ))}
+  </ol>
+</div>
 
 <style>
-  .steps {
+  .steps { position: relative; }
+  /* The step markers are the only markers, so the route's own start ring and end dot are hidden. */
+  .steps .route { display: none; }
+  .steps-list {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
-    gap: 0;
-    position: relative;
-  }
-  .steps::before {
-    content: '';
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent) 70%, var(--line));
+    gap: 32px;
   }
   .step {
     position: relative;
     display: grid;
     align-content: start;
     gap: 12px;
-    padding-right: clamp(16px, 2.5vw, 40px);
+    padding-left: 36px;
   }
   .step-stop {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    margin-bottom: 12px;
-    border-radius: var(--radius);
-    background: var(--accent);
-    font: 600 1.0625rem/1 var(--font-display);
-    color: var(--white);
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid var(--fg);
+    border-radius: 50%;
+    background: var(--bg);
   }
-  .step:last-child .step-stop { background: var(--brand-gradient); }
-  .step p { color: var(--muted); }
-  .step .step-out {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 4px;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .step .step-out::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--brand-pink); }
+  .step:last-child .step-stop { border: 0; background: var(--mark); }
+  .step p { color: var(--fg-muted); }
+  .step .step-out { margin-top: 4px; color: var(--fg); }
 
-  @media (max-width: 860px) {
-    .steps { grid-template-columns: 1fr; gap: 32px; }
-    .steps::before { top: 20px; bottom: 20px; left: 20px; right: auto; width: 2px; height: auto; background: var(--accent); }
-    .step { padding: 0 0 0 64px; }
-    .step-stop { position: absolute; left: 0; top: -8px; margin: 0; }
+  /* Narrow: the line runs down the left, one segment from each marker to the next. */
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 5.5px;
+    top: 11.5px;
+    width: 2px;
+    height: calc(100% + 32px);
+    background: var(--route-now);
+    transform-origin: top center;
+    transition: transform 0.5s var(--ease) calc(var(--i) * 0.22s);
+  }
+  .steps.is-pending .step::before { transform: scaleY(0); }
+
+  @media (min-width: 900px) {
+    .steps .route {
+      display: block;
+      position: absolute;
+      top: 2px;
+      left: 0;
+      right: 0;
+    }
+    .steps .route::before,
+    .steps .route::after { display: none; }
+    /* From the first marker's centre to the last marker's centre. */
+    .steps .route-line { left: 6.5px; right: calc(100% / var(--count) - 6.5px); }
+    .steps-list { grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: 0; }
+    .step { padding: 37px clamp(16px, 2.5vw, 40px) 0 0; }
+    .step-stop { top: 0; }
+    .step:not(:last-child)::before { display: none; }
   }
 </style>

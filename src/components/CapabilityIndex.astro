@@ -1,0 +1,102 @@
+---
+// The services as ruled rows beside one plate. The plate follows the row under the pointer or
+// focus; below 960px the plate is hidden and the rows are plain links.
+import Plate from './Plate.astro';
+
+interface Props { items: { slug: string; title: string; blurb: string }[] }
+const { items } = Astro.props;
+---
+<div class="cap" data-cap>
+  <nav class="cap-list" aria-label="Services">
+    {items.map((it, i) => (
+      <a class:list={['cap-row', { 'is-active': i === 0 }]} href={`/services/${it.slug}`}>
+        <h3 class="cap-title">{it.title}</h3>
+        <p>{it.blurb}</p>
+      </a>
+    ))}
+  </nav>
+  <div class="cap-visual" aria-hidden="true">
+    {items.map((it, i) => (
+      <Plate
+        name={it.slug}
+        class:list={['cap-plate', { 'is-active': i === 0 }]}
+        loading={i === 0 ? 'eager' : 'lazy'}
+        sizes="(min-width: 960px) 40vw, 0px"
+      />
+    ))}
+  </div>
+</div>
+
+<style>
+  .cap { display: grid; gap: clamp(40px, 5vw, 80px); }
+  .cap-list { border-top: 1px solid var(--rule-strong); }
+  .cap-row {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  .cap-title { font-size: var(--fs-lg); font-weight: 540; font-stretch: 104%; letter-spacing: -0.02em; line-height: 1.15; }
+  .cap-row p { color: var(--fg-muted); max-width: 52ch; }
+  /* The active row's hairline is covered by a route-coloured line that grows in from the left. */
+  .cap-row::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--route-now);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s var(--ease);
+  }
+  .cap-visual { display: none; }
+
+  @media (max-width: 959px) {
+    .cap-row:hover::after,
+    .cap-row:focus-visible::after { transform: scaleX(1); }
+  }
+  @media (min-width: 960px) {
+    /* The column gap matches .section-head, so the plate lines up with the intro above it. */
+    .cap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 48px; align-items: start; }
+    .cap-row.is-active::after { transform: scaleX(1); }
+    .cap-visual {
+      display: block;
+      position: sticky;
+      top: calc(var(--nav-h) + 32px);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: var(--radius-plate);
+      background: var(--ink);
+    }
+    .cap-visual :global(.cap-plate) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .cap-visual :global(.cap-plate.is-active) { opacity: 1; }
+  }
+</style>
+
+<script>
+  // The row under the pointer or focus becomes active and stays active until another takes over.
+  document.querySelectorAll<HTMLElement>('[data-cap]').forEach((root) => {
+    const rows = [...root.querySelectorAll<HTMLElement>('.cap-row')];
+    const plates = [...root.querySelectorAll<HTMLElement>('.cap-plate')];
+    const activate = (index: number) => {
+      rows.forEach((row, i) => row.classList.toggle('is-active', i === index));
+      plates.forEach((plate, i) => plate.classList.toggle('is-active', i === index));
+    };
+    rows.forEach((row, i) => {
+      row.addEventListener('mouseenter', () => activate(i));
+      row.addEventListener('focusin', () => activate(i));
+    });
+  });
+</script>

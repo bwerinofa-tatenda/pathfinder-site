@@ -1,43 +1,36 @@
 ---
-import PostCover from './PostCover.astro';
-import { postUrl, readingMinutes, formatDate, type Post } from '../lib/posts';
+import Plate from './Plate.astro';
+import { postUrl, postPlate, readingMinutes, formatDate, type Post } from '../lib/posts';
 
-interface Props { post: Post; headingLevel?: 'h2' | 'h3' }
-const { post, headingLevel = 'h3' } = Astro.props;
+interface Props { post: Post; headingLevel?: 'h2' | 'h3'; meta?: boolean }
+const { post, headingLevel = 'h3', meta = true } = Astro.props;
 const Heading = headingLevel;
 ---
-<a class="post-card" href={postUrl(post)}>
-  <PostCover slug={post.id} dark={post.data.kind === 'guide'} class="post-cover" />
-  <div class="post-body">
-    <p class="label">{post.data.category}</p>
-    <Heading class="post-title">{post.data.title}</Heading>
-    <p class="post-desc">{post.data.description}</p>
+<a class="tile post-card" href={postUrl(post)}>
+  <div class="tile-plate">
+    <Plate name={postPlate(post)} sizes="(min-width: 900px) 340px, 82vw" />
+  </div>
+  <p class="label">{post.data.category}</p>
+  <Heading class="post-title">{post.data.title}</Heading>
+  <p class="post-desc">{post.data.description}</p>
+  {meta && (
     <p class="post-meta">
       <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{formatDate(post.data.pubDate)}</time>{`, ${readingMinutes(post)} min read`}
     </p>
-  </div>
+  )}
 </a>
 
 <style>
-  .post-card {
-    display: grid;
-    grid-template-rows: auto 1fr;
+  .post-card { gap: 10px; }
+  .post-card .tile-plate { margin-bottom: 4px; }
+  .post-title { font-size: var(--fs-md); font-weight: 560; letter-spacing: -0.015em; line-height: 1.25; }
+  .post-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--white);
-    text-decoration: none;
-    transition: border-color 0.15s;
+    font-size: var(--fs-sm);
   }
-  .post-card:hover { border-color: var(--ink); }
-  .post-card :global(.post-cover) {
-    width: 100%;
-    aspect-ratio: 600 / 300;
-    height: auto;
-    border-bottom: 1px solid var(--line);
-  }
-  .post-body { display: grid; align-content: start; gap: 12px; padding: 24px; }
-  .post-title { font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.25; }
-  .post-desc { color: var(--muted); font-size: var(--fs-sm); }
-  .post-meta { color: var(--muted); font-size: 0.8125rem; margin-top: 4px; }
+  .post-meta { color: var(--fg-muted); font-size: var(--fs-sm); }
 </style>

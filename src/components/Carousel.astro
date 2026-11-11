@@ -48,7 +48,7 @@ const { label, item = 'min(340px, 82vw)' } = Astro.props;
     min-width: 0;
   }
   .carousel-track:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--signal);
     outline-offset: -2px;
   }
   .carousel-bar {
@@ -64,18 +64,16 @@ const { label, item = 'min(340px, 82vw)' } = Astro.props;
   }
   .carousel-dots {
     display: flex;
-    gap: 4px;
+    gap: 8px;
   }
   .carousel-dots > :global(span) {
-    width: 8px;
-    height: 8px;
-    border-radius: 1px;
-    border: 1px solid currentColor;
-    opacity: 0.45;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rule-strong);
   }
   .carousel-dots > :global(span.is-on) {
-    background: currentColor;
-    opacity: 1;
+    background: var(--fg);
   }
   .carousel-buttons {
     display: flex;
@@ -87,10 +85,11 @@ const { label, item = 'min(340px, 82vw)' } = Astro.props;
     display: grid;
     place-items: center;
     background: transparent;
-    color: currentColor;
-    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    color: var(--fg);
+    border: 1px solid var(--rule-strong);
     border-radius: var(--radius);
     cursor: pointer;
+    transition: border-color 0.15s;
   }
   .carousel-buttons button:disabled {
     opacity: 0.35;
@@ -98,7 +97,7 @@ const { label, item = 'min(340px, 82vw)' } = Astro.props;
   }
   @media (hover: hover) {
     .carousel-buttons button:not(:disabled):hover {
-      border-color: currentColor;
+      border-color: var(--fg);
     }
   }
 </style>

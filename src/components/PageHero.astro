@@ -1,4 +1,5 @@
 ---
+import Plate from './Plate.astro';
 import { bookingHref } from '../config';
 
 interface Props {
@@ -7,6 +8,9 @@ interface Props {
   cta?: boolean;
   secondary?: { href: string; label: string } | null;
   note?: string;
+  /** A plate name: shown beside the copy, or behind it with `fill`. */
+  plate?: string;
+  fill?: boolean;
 }
 const {
   title,
@@ -14,38 +18,77 @@ const {
   cta = true,
   secondary = { href: '/pricing', label: 'See pricing' },
   note,
+  plate,
+  fill = false,
 } = Astro.props;
+const beside = Boolean(plate && !fill);
+const behind = Boolean(plate && fill);
 ---
-<section class="page-hero is-ink on-ink">
+<section class:list={['page-hero', 'is-ink', { 'has-plate': beside, 'has-fill': behind }]}>
+  {behind && (
+    <>
+      <Plate name={plate!} class="page-hero-bg" loading="eager" sizes="100vw" />
+      <div class="page-hero-shade"></div>
+    </>
+  )}
   <div class="wrap page-hero-inner">
-    <h1>{title}</h1>
-    {lede && <p class="lede">{lede}</p>}
-    <slot />
-    {(cta || note) && (
-      <div>
-        {cta && (
-          <div class="actions">
-            <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
-            {secondary && <a class="btn btn-secondary" href={secondary.href}>{secondary.label}</a>}
-          </div>
-        )}
-        {note && <p class="actions-note">{note}</p>}
+    <div class="page-hero-copy">
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+      {(cta || note) && (
+        <div>
+          {cta && (
+            <div class="actions">
+              <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
+              {secondary && <a class="btn btn-secondary" href={secondary.href}>{secondary.label}</a>}
+            </div>
+          )}
+          {note && <p class="actions-note">{note}</p>}
+        </div>
+      )}
+    </div>
+    {beside && (
+      <div class="page-hero-plate">
+        <Plate name={plate!} loading="eager" sizes="(min-width: 960px) 40vw, 100vw" />
       </div>
     )}
   </div>
 </section>
 
 <style>
-  /* Navy with the logo's glow. */
   .page-hero {
-    padding: clamp(56px, 8vw, 112px) 0 clamp(56px, 7vw, 96px);
-    background: var(--brand-glow), var(--navy);
+    position: relative;
+    overflow: hidden;
+    padding: calc(var(--nav-h) + clamp(48px, 7vw, 104px)) 0 clamp(56px, 7vw, 96px);
   }
-  .page-hero-inner {
-    display: grid;
-    gap: 24px;
-    justify-items: start;
+  .page-hero-inner { position: relative; display: grid; gap: clamp(40px, 5vw, 80px); }
+  .page-hero-copy { display: grid; gap: 24px; justify-items: start; align-content: start; }
+  .page-hero h1 { max-width: 16ch; }
+  .page-hero .lede { max-width: 56ch; }
+
+  .page-hero-plate {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-plate);
+    background: var(--ink-raised);
   }
-  h1 { max-width: 18ch; }
-  .lede { max-width: 60ch; }
+  .page-hero-plate :global(.plate) { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 960px) {
+    .has-plate .page-hero-inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+    .page-hero-plate { aspect-ratio: 4 / 3; }
+  }
+
+  .page-hero :global(.page-hero-bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .page-hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 28, 46, 0.94) 0%, rgba(10, 28, 46, 0.7) 45%, rgba(10, 28, 46, 0.25) 100%);
+  }
 </style>

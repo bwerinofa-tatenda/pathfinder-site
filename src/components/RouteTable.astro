@@ -1,0 +1,60 @@
+---
+// Where a piece of work starts, what it travels through and what it arrives as. Each row sits
+// under a route line that draws in as the list scrolls into view.
+interface Props {
+  rows: { from: string; through: string; to: string }[];
+  labels: [string, string, string];
+}
+const { rows, labels } = Astro.props;
+---
+<div class="route-table">
+  <div class="routes-head" aria-hidden="true">
+    {labels.map((l) => <span class="label">{l}</span>)}
+  </div>
+  <ol class="routes">
+    {rows.map((r) => (
+      <li data-draw>
+        <span class="route" aria-hidden="true"><span class="route-line"></span></span>
+        <div class="route-cols">
+          <div class="route-from">
+            <span class="label cell-label">{labels[0]}</span>
+            <p>{r.from}</p>
+          </div>
+          <div class="route-through">
+            <span class="label cell-label">{labels[1]}</span>
+            <p>{r.through}</p>
+          </div>
+          <div class="route-to">
+            <span class="label cell-label">{labels[2]}</span>
+            <p>{r.to}</p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .routes { list-style: none; margin: 0; padding: 0; }
+  .routes-head { display: none; }
+  .route-cols { display: grid; gap: 14px; padding: 18px 0 34px; }
+  .cell-label { display: block; margin-bottom: 4px; }
+  .route-from p { font-size: var(--fs-lg); font-weight: 540; font-stretch: 104%; letter-spacing: -0.02em; line-height: 1.15; }
+  .route-through p { color: var(--fg-muted); }
+  .route-to p { color: var(--fg); font-weight: 500; }
+
+  @media (min-width: 800px) {
+    .routes-head,
+    .route-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: 32px; }
+    .routes-head { margin-bottom: 16px; }
+    .cell-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+</style>

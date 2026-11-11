@@ -1,21 +1,17 @@
 ---
-// The robot mark, redrawn as a vector from LogoMakr-5ta5tw.png. public/logo-icon.svg holds the
-// same shapes. On dark backgrounds the outer stop lifts from #000699 so the edges stay visible.
-interface Props { tone?: 'ink' | 'white' }
-const { tone = 'ink' } = Astro.props;
-const id = `robot-${tone}`;
-const edge = tone === 'white' ? '#4d54ff' : '#000699';
+// The robot mark in one colour: it takes the colour of where it sits, and the eyes are cut out so
+// the background shows through. public/logo-icon.svg holds the original shapes in the gradient.
 ---
-<a href="/" class:list={['logo', `tone-${tone}`]} aria-label="Pathfinder Technologies, home">
-  <svg width="35" height="34" viewBox="0 0 90 88" aria-hidden="true">
+<a href="/" class="logo" aria-label="Pathfinder Technologies, home">
+  <svg width="30" height="29.3" viewBox="0 0 90 88" aria-hidden="true">
     <defs>
-      <radialGradient id={id} cx="47" cy="46" r="50" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#F91D8A" />
-        <stop offset="0.45" stop-color="#A200D4" />
-        <stop offset="1" stop-color={edge} />
-      </radialGradient>
+      <mask id="logo-eyes" maskUnits="userSpaceOnUse" x="0" y="0" width="90" height="88">
+        <rect width="90" height="88" fill="#fff" />
+        <circle cx="35" cy="12.5" r="5.5" fill="#000" />
+        <circle cx="55" cy="12.5" r="5.5" fill="#000" />
+      </mask>
     </defs>
-    <g fill={`url(#${id})`}>
+    <g fill="currentColor" mask="url(#logo-eyes)">
       <rect x="22" y="0" width="46" height="25" rx="3" />
       <rect x="0" y="31" width="13" height="32" rx="2" />
       <rect x="77" y="31" width="13" height="32" rx="2" />
@@ -26,8 +22,6 @@ const edge = tone === 'white' ? '#4d54ff' : '#000699';
       <rect x="52" y="63" width="9" height="11" />
       <rect x="52" y="73" width="21" height="13" rx="2" />
     </g>
-    <circle cx="35" cy="12.5" r="5.5" fill="#fff" />
-    <circle cx="55" cy="12.5" r="5.5" fill="#fff" />
   </svg>
   <span class="logo-word">Pathfinder<span class="logo-sub"> Technologies</span></span>
 </a>
@@ -36,16 +30,16 @@ const edge = tone === 'white' ? '#4d54ff' : '#000699';
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
     text-decoration: none;
-    color: var(--ink);
+    color: inherit;
   }
-  .logo.tone-white { color: var(--white); }
+  .logo svg { flex: none; }
   .logo-word {
-    font-size: 1.1875rem;
-    font-weight: 700;
-    letter-spacing: -0.035em;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    font-stretch: 104%;
+    letter-spacing: -0.015em;
     line-height: 1;
   }
-  .logo-sub { font-weight: 700; }
 </style>
