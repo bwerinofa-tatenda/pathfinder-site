@@ -39,28 +39,23 @@
   - `f262641` R3: blog, guides, article, legal and 404 pages, `tools/check-motion.cjs` rewritten,
     `PostCover.astro` deleted (`briefs/r3-insights-legal.md`, report `briefs/reports/r3.md`).
     After both: build 43 pages; link check 43 pages, 2764 internal references, 0 broken.
-- **NEXT:** the review fixes are dispatched in parallel (2026-11-11), each to a general-purpose
-  agent on Sonnet 5.5 at high effort, each carrying out one brief file. Both read the tree at the
-  commit that logs this dispatch (the one after `f262641`). Neither builds, commits or starts a
-  server. Each brief stands by itself, so a fresh agent can carry it out.
-  - R2 fixes: brief `briefs/r2-fixes.md`, report appended to `briefs/reports/r2.md` under
-    `## Fixes`. Scope: `Lander.astro` and `automation-agency-south-africa.astro` (an ink plate
-    and a stronger shade behind the lander hero), `global.css` (`.cells` row gap in place of
-    bottom padding), `services/index.astro` (no row plate under 560px), `contact.astro` (shorter
-    "next step" band).
-  - R3 fixes: brief `briefs/r3-fixes.md`, report appended to `briefs/reports/r3.md` under
-    `## Fixes`. Scope: `src/lib/posts.ts` (two plates for each category, taken in turn, so
-    neighbouring cards differ) and `src/pages/404.astro` (the plate cropped to its right on a
-    phone).
-  - What they left behind: `git status --short` (everything they do is uncommitted).
-  - When they return: read both `## Fixes` sections; look at the pages each brief names; then
-    `npm run build` (43 pages), `node <scratchpad>/linkcheck.cjs dist`,
-    `node <scratchpad>/sweep.cjs http://127.0.0.1:8760 dist` (every page at 375, 768, 1280,
-    1440), `node tools/check-motion.cjs`; one commit per fix brief; then show the owner.
-  - If an agent is stopped by the usage limit, its work is in the tree: resume it (R2 is
-    `aea7476585836cc38`, R3 is `a41dcca82d339eb39`; the ids only resolve inside the session that
-    launched them), or give a fresh one the fix brief and tell it to start from
-    `git status --short`.
+  - `512e161` R2 review fixes (`briefs/r2-fixes.md`, report under `## Fixes` in
+    `briefs/reports/r2.md`): an ink plate and a stronger shade behind the lander hero, `.cells`
+    rows spaced by a gap, no row plate on the services list under 560px, a shorter "next step"
+    band on the contact page. The agent also removed the `margin-top` of `.governance`
+    (`company/about.astro`) and `.focus-outro` (`use-cases/[slug].astro`), which the new
+    `.cells + *` rule replaces.
+  - `efec4f7` R3 review fixes (`briefs/r3-fixes.md`, report under `## Fixes` in
+    `briefs/reports/r3.md`): two plates for each article category, taken in turn, and the 404
+    plate cropped to its right on a phone.
+  - Step 5 of the plan, run on the tree at `efec4f7`: build 43 pages; link check 43 pages, 2939
+    internal references, 0 broken; every page at 375, 768, 1280 and 1440 with no overflow and no
+    console error (43 pages, 4 widths, 0 failures); `node tools/check-motion.cjs` printed
+    `ALL 21 PASS`.
+- **NEXT:** the revamp is built and waits for the owner. Nothing is dispatched and no agent is
+  running (`git status --short` is empty). The owner looks at the branch `revamp` on
+  `http://127.0.0.1:8760` and answers the items under OPEN; `master` is untouched and nothing is
+  merged or deployed until the owner says so.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
