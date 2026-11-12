@@ -102,6 +102,11 @@
     the one-colour logo mark, and whether the favicons should follow; the headline (two
     alternatives will be offered); the new About H1; whether the service and article copy should
     also be rewritten.
+  - Prices: the owner finds the current prices too low. Recommended prices and the competitor
+    check behind them are in `briefs/pricing-recommendation.md`, waiting for the owner's figures.
+    The site still shows the old prices.
+  - Paused at the owner's request (2026-11-12): a plan for a new service, automated lead
+    generation. Nothing was written for it yet.
   - Email, domain, company registration number, VAT number, physical address, Information
     Officer name, booking URL: owner to supply. They are placeholders in `src/config.ts`.
   - Policy assumptions to confirm: clients own the builds, vendors bill subscriptions directly,
