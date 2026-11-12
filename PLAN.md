@@ -105,6 +105,9 @@
   - Prices: the owner finds the current prices too low. Recommended prices and the competitor
     check behind them are in `briefs/pricing-recommendation.md`, waiting for the owner's figures.
     The site still shows the old prices.
+  - Site changes the owner wants before the prices go in (2026-11-12): a new pricing tier,
+    Enterprise custom builds, with no price and a contact button. The owner said a few more
+    changes are needed and has not listed them yet. Nothing on the site changes until then.
   - Paused at the owner's request (2026-11-12): a plan for a new service, automated lead
     generation. Nothing was written for it yet.
   - Email, domain, company registration number, VAT number, physical address, Information

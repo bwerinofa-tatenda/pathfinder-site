@@ -43,6 +43,11 @@
     document: assessment R15,000, builds from R35,000, revenue engine audit R12,000, fractional AI
     lead from R15,000 a month, support from R2,500 a month. The site still shows the old prices.
   - The owner chose (2026-11-12) that the document says nothing about rewards for introductions.
+  - The owner asked (2026-11-12) for a tier without a price, Enterprise custom builds, contact
+    only, on the site, and suggested it for the document. The document has it as a row of the
+    price table and a sentence under "Straight to a build". What counts as enterprise (work that
+    spans several teams, systems or sites) is this session wording, for the owner to confirm. The
+    snapshot does not have it yet; it is added when the fact check returns.
   - The owner said (2026-11-12) that simpler agents, such as a WhatsApp conversational agent, cost
     far less than R35,000 and should not need an assessment, and was unsure whether to include
     them. The document includes one as "a ready-made agent", the first of three ways to start,
