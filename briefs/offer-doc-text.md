@@ -1,7 +1,7 @@
 # Text of the service offering document (snapshot)
 
 Snapshot of the Claude doc "Pathfinder Technologies: service offering"
-(https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g) at its revision 39, 2026-11-12. The doc is the
+(https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g) at its revision 41, 2026-11-12. The doc is the
 original; this file exists so the text can be checked and so the repo holds a record of it.
 The fact check (`briefs/reports/offer-check.md`) cites line numbers of the revision 13 snapshot,
 which `git show 2bf3885:briefs/offer-doc-text.md` prints.
@@ -52,7 +52,7 @@ Some jobs look much the same from one business to the next, and answering custom
 - hands over to a person, with the conversation attached, when it can't answer
 - logs each conversation to your CRM or a spreadsheet
 
-The build is R12,000, once-off. After that, a monthly maintenance fee from R2,500 keeps the agent running. It covers the running costs, such as AI usage and hosting, and our monitoring and fixes.
+The build is R12,000, once-off. After that, a monthly maintenance fee of R3,000 keeps the agent running. It covers the running costs, such as AI usage and hosting, and our monitoring and fixes.
 
 ### The AI Readiness Assessment
 
@@ -121,7 +121,7 @@ Every price is fixed before work starts, and the scope, price and timeline of a 
 | Service | Price | What you get |
 | --- | --- | --- |
 | AI Readiness Assessment | R15,000 | Workshops with the people who do the work, a Rand value and payback time for every opportunity, and a roadmap ranked by return, usually in about a week. The fee is credited in full against your first build. |
-| Ready-made WhatsApp agent | R12,000 once-off, then from R2,500 a month | Set-up of an agent that answers routine questions from your own documents, captures enquiries, books appointments and hands over to a person. Scope and price are set in advance, so no assessment is needed. The monthly maintenance fee covers the running costs, such as AI usage and hosting, and our monitoring and fixes. |
+| Ready-made WhatsApp agent | R12,000 once-off, then R3,000 a month | Set-up of an agent that answers routine questions from your own documents, captures enquiries, books appointments and hands over to a person. Scope and price are set in advance, so no assessment is needed. The monthly maintenance fee covers the running costs, such as AI usage and hosting, and our monitoring and fixes. |
 | Custom build | from R35,000 | One piece of work, taken from where it starts to where it should end, with scope, price and timeline fixed in writing. You pay in stages as each part goes live, and we measure the result against a baseline taken first. |
 | Enterprise custom build | On request | For work that spans several teams, systems or sites. We scope it with you and quote a fixed price in writing. Contact us to start. |
 | Revenue engine audit | R12,000 | A week reviewing six areas of how you win and keep revenue, with the places where deals stall ranked by size. The fee is credited against the 90-day plan. |

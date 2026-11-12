@@ -10,7 +10,7 @@
 - **LAST UPDATED:** 2026-11-12
 - **WHERE:** a Claude doc, "Pathfinder Technologies: service offering",
   https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g (private until the owner shares it). The doc is
-  outside the tree. `briefs/offer-doc-text.md` is a snapshot of its text at revision 39.
+  outside the tree. `briefs/offer-doc-text.md` is a snapshot of its text at revision 41.
 - **PLAN:**
   1. Outline in the doc: nine sections. Done.
   2. Facts (Sonnet): every statement the site makes about the services, prices, guarantee, process
@@ -33,7 +33,7 @@
   - The fact check, `briefs/reports/offer-check.md`, and its fixes, in the doc (revisions 15 to
     30) and in the snapshot (both committed with this file). The report cites the line numbers of
     the revision 13 snapshot: `git show 2bf3885:briefs/offer-doc-text.md`.
-  - The owner's first round of changes (2026-11-12), in the doc (revisions 32 to 39, and the
+  - The owner's first round of changes (2026-11-12), in the doc (revisions 32 to 41, and the
     drawing redrawn without the refund check) and in the snapshot. They are listed under DECIDED.
 - **NEXT:** nothing is running and nothing is dispatched. The next step is the owner's: the
   decisions under OPEN. When the owner lists the site changes, plan them in `PLAN.md`.
@@ -70,13 +70,13 @@
     language agnostic. The document says "custom code". The site still names them.
   - The owner ruled (2026-11-12) that the ready-made WhatsApp agent costs R12,000 once-off for
     the build, plus a monthly maintenance fee that covers the agent's running costs, such as API
-    calls. The owner reported that competitors charge from R7,500 a month.
+    calls. The owner reported that competitors charge from R7,500 a month, and then set the
+    maintenance fee at R3,000 a month.
   - The owner ruled (2026-11-12) that the last section is "How to start" only.
   - The site changes the owner has asked for are listed in `PLAN.md` under OPEN.
 - **OPEN (for the owner):**
-  - The ready-made WhatsApp agent: the monthly maintenance fee, "from R2,500 a month", is this
-    session's figure. The owner set the R12,000 build and asked for the fee without naming an
-    amount. The document says the fee covers the running costs (AI usage and hosting) and
+  - The ready-made WhatsApp agent: the price is the owner's (R12,000 once-off, then R3,000 a
+    month for maintenance). The document says the fee covers the running costs (AI usage and hosting) and
     monitoring and fixes, and it no longer says that the provider bills WhatsApp's message fees
     directly. Whose accounts a ready-made agent runs in is open: the document still says "We
     build in accounts that belong to you". The scope (answers routine questions from the
