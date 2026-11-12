@@ -49,12 +49,17 @@
   - The contact details are out (committed with this file), at the owner's request (2026-11-12):
     the closing line of "How to start" in the doc (revision 42) and in the snapshot, and that line
     and the address on the cover in the PDF. The script prints `TEXT 174/174` and `PAGES 8`.
-- **NEXT:** nothing is running and nothing is dispatched. The PDF is
-  `offer/Pathfinder-Technologies-service-offering.pdf`, and `node tools/offer-pdf.cjs` rebuilds
-  it from `offer/service-offering.html`. The PDF is a copy of the doc's text at revision 42: when
-  the doc changes, update `briefs/offer-doc-text.md` and the HTML together and rebuild (the script
-  fails if a unit of the snapshot is missing from the page). The next step is the owner's: the
-  decisions under OPEN, which the PDF carries exactly as the doc does.
+- **NEXT:** the PDF agent is resumed for a font fix (Sonnet 5.5, high effort). The owner reported
+  (2026-11-12) that some letters run together in Microsoft Edge. Measured cause: every font in the
+  PDF is Type 3 (Chrome cannot embed a variable font, so it draws glyphs as pictures); a static
+  instance of Archivo embeds as real TrueType. Brief `briefs/offer-pdf-fonts-brief.md`; report: a
+  "Font fix" section in `briefs/reports/offer-pdf.md`; it reads the tree at the commit that adds
+  the brief (`git log -1 --format=%h -- briefs/offer-pdf-fonts-brief.md`). Scope: eight static
+  instances in `offer/fonts/`, made by `tools/offer-fonts.py`, the page's `@font-face` rules, and
+  two new checks in `tools/offer-pdf.cjs` (no Type 3 font in the PDF, an exact face for every
+  weight and width in use). What it left behind: `git status --short`. When it returns: run
+  `node tools/offer-pdf.cjs` (it must print `TEXT 174/174`, `PAGES 8` and `0 Type3`), compare
+  the pages, commit, tell the owner to reopen the PDF in Edge.
 - **DECIDED:**
   - One document that a potential client can read from start to finish. It carries no guidance
     for the people making introductions; the owner had that paragraph removed (2026-11-12).
