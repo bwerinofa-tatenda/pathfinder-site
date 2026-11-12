@@ -7,7 +7,7 @@
   it should look like a proper technology solutions site; no figures on the home page; copy
   updated where needed; a small specialised project makes the graphics. Fable plans, Sonnet
   implements.
-- **LAST UPDATED:** 2026-11-11
+- **LAST UPDATED:** 2026-11-12
 - **DIRECTION:** `DESIGN.md` is the design system. In short: the site is drawn as a survey map.
   One WebGL engine (`src/visuals/terrain.ts`) draws a contour landscape and finds routes across
   it; the home hero runs it live, and every other image is a still of it (a "plate"), made by the
@@ -52,10 +52,15 @@
     internal references, 0 broken; every page at 375, 768, 1280 and 1440 with no overflow and no
     console error (43 pages, 4 widths, 0 failures); `node tools/check-motion.cjs` printed
     `ALL 21 PASS`.
-- **NEXT:** the revamp is built and waits for the owner. Nothing is dispatched and no agent is
-  running (`git status --short` is empty). The owner looks at the branch `revamp` on
-  `http://127.0.0.1:8760` and answers the items under OPEN; `master` is untouched and nothing is
-  merged or deployed until the owner says so.
+- **NEXT:** the site changes the owner asked for on 2026-11-12 (new prices, the guarantee out,
+  the programming languages out, the Enterprise tier) are dispatched to one implementer
+  (general-purpose, Sonnet 5.5, high effort). Brief `briefs/s1-site-changes.md`; report
+  `briefs/reports/s1.md`; it reads the tree at the commit that adds the brief
+  (`git log -1 --format=%h -- briefs/s1-site-changes.md`); scope: the files under `src/` that the
+  brief names. What it left behind: `git status --short`. When it returns: `npm run build`
+  (baseline 43 pages), the six greps under the brief's "Done when", commit, then stop. The owner
+  asked for a pause before any deploy. The deploy is to Vercel, the Vercel CLI on this machine is
+  logged out, and the owner has not said preview or production. `master` is untouched.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
