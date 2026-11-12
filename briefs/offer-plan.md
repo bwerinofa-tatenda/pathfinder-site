@@ -35,17 +35,22 @@
     the revision 13 snapshot: `git show 2bf3885:briefs/offer-doc-text.md`.
   - The owner's first round of changes (2026-11-12), in the doc (revisions 32 to 41, and the
     drawing redrawn without the refund check) and in the snapshot. They are listed under DECIDED.
-- **NEXT:** the PDF agent is dispatched (general-purpose, Sonnet 5.5, high effort). The owner
-  asked (2026-11-12) for the offering as a document and chose a branded PDF. Brief
-  `briefs/offer-pdf-brief.md`; report `briefs/reports/offer-pdf.md`; it reads the tree at the
-  commit that adds the brief (`git log -1 --format=%h -- briefs/offer-pdf-brief.md`). Scope: it
-  writes `offer/service-offering.html`, `tools/offer-pdf.cjs`,
-  `offer/Pathfinder-Technologies-service-offering.pdf` and its report, from the text of
-  `briefs/offer-doc-text.md` (revision 41) and the design system in `DESIGN.md`; no wording
-  changes, no servers, no git writes. What it left behind: `git status --short` should list only
-  `offer/`, `tools/offer-pdf.cjs` and the report. When it returns: run
-  `node tools/offer-pdf.cjs` (it must print `TEXT n/n`), look at every page of the PDF, fix or
-  send back, commit, hand the PDF to the owner.
+  - The branded PDF, first pass (the commit that adds `offer/`): `offer/service-offering.html`,
+    `tools/offer-pdf.cjs` and `offer/Pathfinder-Technologies-service-offering.pdf`, 8 pages. The
+    script prints `TEXT 175/175`. The agent's report is `briefs/reports/offer-pdf.md`. This
+    session looked at all 8 pages (rasterised with `pypdfium2` into the scratchpad, because the
+    Read tool can't render a PDF on this machine) and found three layout faults, listed in NEXT.
+- **NEXT:** the same PDF agent is resumed for a fix round (Sonnet 5.5, high effort). It reads the
+  tree at the commit that adds `offer/` (`git log -1 --format=%h -- offer/service-offering.html`).
+  Scope, in `offer/service-offering.html` only: (1) the ring at the start of each route-table row
+  on page 4 has the line running through it, so it gets the clean ring of the "How to start"
+  stops; (2) the tools paragraph that closes "What we build" is stranded at the top of page 5 and
+  should end page 4; (3) "What you can hold us to" splits two cells on page 6 and six on page 7,
+  so all eight go on one page, and the document stays at 8 pages. It appends a "Fix round"
+  section to `briefs/reports/offer-pdf.md`. What it left behind: `git status --short` should
+  list only the HTML, the PDF and the report as modified. When it returns: run
+  `node tools/offer-pdf.cjs` (it must print `TEXT 175/175` and `PAGES 8`), rasterise and look at
+  every page, commit, hand the PDF to the owner.
 - **DECIDED:**
   - One document that a potential client can read from start to finish. It carries no guidance
     for the people making introductions; the owner had that paragraph removed (2026-11-12).

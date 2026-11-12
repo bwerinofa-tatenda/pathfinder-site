@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathfinder Technologies: service offering</title>
+<style>
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --ink: #0a1c2e;
+  --white: #ffffff;
+  --mist: #edf1f5;
+  --line: #d8e0e8;
+  --line-strong: #aebccb;
+  --muted: #4d6073;
+  --muted-on-ink: #a3b8cb;
+  --ink-line: #1f3a54;
+  --signal-deep: #c2410c;
+  --route-light: linear-gradient(90deg, #f7941d, #e8500e);
+  --font: 'Archivo Variable', sans-serif;
+}
+
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm;
+  @bottom-left {
+    content: "Pathfinder Technologies, service offering";
+    font: 400 8pt/1 'Archivo Variable', sans-serif;
+    color: #4d6073;
+    vertical-align: top;
+    padding-top: 8mm;
+  }
+  @bottom-right {
+    content: counter(page);
+    font: 400 8pt/1 'Archivo Variable', sans-serif;
+    color: #4d6073;
+    text-align: right;
+    vertical-align: top;
+    padding-top: 8mm;
+  }
+}
+@page :first {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--white); }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 10pt;
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--white);
+  hyphens: none;
+  orphans: 2;
+  widows: 2;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+/* ---------- Cover ---------- */
+
+.cover {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
+  break-after: page;
+}
+.cover-plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 210mm;
+  height: 150mm;
+  object-fit: cover;
+  display: block;
+}
+.cover-shade {
+  position: absolute;
+  left: 0;
+  top: 110mm;
+  width: 210mm;
+  height: 40mm;
+  background: linear-gradient(180deg, rgba(10, 28, 46, 0), #0a1c2e);
+}
+.logo {
+  position: absolute;
+  left: 18mm;
+  top: 18mm;
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  color: var(--white);
+}
+.logo svg { height: 9mm; width: auto; flex: none; display: block; }
+.logo-word {
+  font-size: 12pt;
+  font-weight: 600;
+  font-stretch: 104%;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.cover-title {
+  position: absolute;
+  left: 18mm;
+  top: 170mm;
+  font-size: 44pt;
+  font-weight: 520;
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--white);
+}
+.cover-foot {
+  position: absolute;
+  left: 18mm;
+  right: 18mm;
+  bottom: 18mm;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 4mm;
+  border-top: 1px solid var(--ink-line);
+  font-size: 9pt;
+  line-height: 1.3;
+  color: var(--muted-on-ink);
+}
+
+/* ---------- Inner pages ---------- */
+
+section {
+  display: grid;
+  grid-template-columns: 46mm 120mm;
+  column-gap: 8mm;
+  align-items: start;
+  margin-top: 11mm;
+}
+/* The rule is its own grid row, so it cannot be left at the foot of a page without its heading. */
+section::before {
+  content: '';
+  grid-column: 1 / -1;
+  grid-row: 1;
+  height: 4.5mm;
+  border-top: 1px solid var(--line-strong);
+  break-after: avoid;
+}
+section.first { margin-top: 0; }
+section > * { grid-column: 2; }
+section > h2 { grid-column: 1; grid-row: 2; }
+section > .full { grid-column: 1 / -1; }
+section.break-before { break-before: page; margin-top: 0; }
+section.keep { break-inside: avoid; }
+
+h2 {
+  font-size: 17pt;
+  font-weight: 520;
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+  text-align: left;
+  break-after: avoid;
+}
+h3 {
+  font-size: 12pt;
+  font-weight: 560;
+  font-stretch: 104%;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: balance;
+  margin-top: 3mm;
+  margin-bottom: 1.2mm;
+  break-after: avoid;
+}
+/* Padding, not margin: Chrome drops the bottom margin of a grid item that breaks across pages. */
+section > p { padding-bottom: 2.3mm; text-wrap: pretty; }
+section > p.lede {
+  font-size: 13pt;
+  line-height: 1.45;
+  padding-bottom: 3.2mm;
+}
+section > p.lead-in { break-after: avoid; }
+section > .tail { padding-bottom: 0; }
+
+.ticks {
+  display: grid;
+  gap: 1.3mm;
+  padding-bottom: 2.6mm;
+}
+.ticks li {
+  position: relative;
+  padding-left: 6mm;
+  break-inside: avoid;
+}
+.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.label {
+  font-size: 8.5pt;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+/* Route line, as on the site. */
+.route { position: relative; display: block; height: 9px; }
+.route-line {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 3.5px;
+  height: 2px;
+  background: var(--route-light);
+}
+.route::before, .route::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.route::before { left: 0; border: 1.5px solid var(--ink); background: var(--white); }
+.route::after { right: 0; background: var(--signal-deep); }
+
+/* Route table */
+.rt { padding: 0 0 3mm; }
+.rt-head, .rt-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+  column-gap: 6mm;
+}
+.rt-head { margin-bottom: 2mm; }
+.rt-row { break-inside: avoid; }
+.rt-cols { padding: 1.7mm 0 2.7mm; }
+.rt-from {
+  font-size: 12pt;
+  font-weight: 540;
+  font-stretch: 104%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.rt-through { color: var(--muted); }
+.rt-to { font-weight: 500; }
+
+/* Ruled tables */
+table.ruled {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 9pt;
+  line-height: 1.4;
+  margin: 1mm 0 0;
+}
+.tbl { padding-bottom: 4.5mm; }
+.ruled th {
+  text-align: left;
+  vertical-align: bottom;
+  font-size: 8.5pt;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--muted);
+  padding: 2.5mm 5mm 2.5mm 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+.ruled td {
+  vertical-align: top;
+  padding: 2.3mm 5mm 2.3mm 0;
+  border-bottom: 1px solid var(--line);
+}
+.ruled th:last-child, .ruled td:last-child { padding-right: 0; }
+.ruled td:first-child { font-weight: 560; }
+.ruled tr { break-inside: avoid; }
+.ruled thead { display: table-header-group; }
+.ruled td.price { font-weight: 560; font-variant-numeric: tabular-nums; }
+.ruled.services col.c1 { width: 19%; }
+.ruled.services col.c2 { width: 33%; }
+.ruled.services col.c3 { width: 48%; }
+.ruled.services td:nth-child(2) { color: var(--muted); }
+.ruled.prices col.c1 { width: 20%; }
+.ruled.prices col.c2 { width: 22%; }
+.ruled.prices col.c3 { width: 58%; }
+
+/* Drawing */
+.drawing { padding: 1mm 0 5mm; break-inside: avoid; }
+.drawing svg { display: block; width: 174mm; height: auto; }
+.drawing text { fill: var(--ink); font-size: 11.5px; }
+.drawing text.t { font-size: 15px; font-weight: 600; }
+.drawing text.n { font-size: 13px; font-weight: 600; }
+.drawing text.m, .drawing text.l { fill: var(--muted); }
+.drawing .on-ink text.n { fill: var(--white); }
+.drawing .on-ink text.m { fill: var(--muted-on-ink); }
+
+/* Commitments */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6mm 8mm;
+  margin-top: 4mm;
+}
+.cell {
+  display: grid;
+  gap: 1.5mm;
+  align-content: start;
+  border-top: 1px solid var(--line-strong);
+  padding-top: 3.5mm;
+  break-inside: avoid;
+}
+.cell .title { font-weight: 560; line-height: 1.35; }
+.cell .body { color: var(--muted); }
+
+/* Questions */
+.qa { break-inside: avoid; padding: 2.8mm 0; }
+.qa:first-of-type { padding-top: 0; }
+.qa + .qa { border-top: 1px solid var(--line); }
+.qa .q { font-weight: 560; margin-bottom: 1mm; break-after: avoid; }
+
+/* Steps: three waypoints on one route line */
+.steps { position: relative; padding: 1mm 0 7mm; break-inside: avoid; }
+.steps .route { position: absolute; top: 2px; left: 0; right: 0; }
+.steps .route::before, .steps .route::after { display: none; }
+.steps .route-line { left: 6.5px; right: calc(100% / 3 - 6.5px); }
+.steps-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.step {
+  position: relative;
+  padding: 9.8mm 6mm 0 0;
+  color: var(--muted);
+}
+.step-stop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+}
+.step:last-child .step-stop { border: 0; background: var(--signal-deep); }
+
+section > p.contact { font-size: 13pt; line-height: 1.45; margin-bottom: 0; }
+.contact a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <img class="cover-plate" src="../src/assets/plates/cta.webp" alt="">
+  <div class="cover-shade"></div>
+  <div class="logo">
+    <svg viewBox="0 0 90 88" aria-hidden="true">
+      <defs>
+        <mask id="logo-eyes" maskUnits="userSpaceOnUse" x="0" y="0" width="90" height="88">
+          <rect width="90" height="88" fill="#fff" />
+          <circle cx="35" cy="12.5" r="5.5" fill="#000" />
+          <circle cx="55" cy="12.5" r="5.5" fill="#000" />
+        </mask>
+      </defs>
+      <g fill="currentColor" mask="url(#logo-eyes)">
+        <rect x="22" y="0" width="46" height="25" rx="3" />
+        <rect x="0" y="31" width="13" height="32" rx="2" />
+        <rect x="77" y="31" width="13" height="32" rx="2" />
+        <rect x="13" y="34" width="64" height="9" />
+        <rect x="20" y="33" width="50" height="31" rx="2" />
+        <rect x="29" y="63" width="9" height="11" />
+        <rect x="17" y="73" width="21" height="13" rx="2" />
+        <rect x="52" y="63" width="9" height="11" />
+        <rect x="52" y="73" width="21" height="13" rx="2" />
+      </g>
+    </svg>
+    <span class="logo-word">Pathfinder Technologies</span>
+  </div>
+  <h1 class="cover-title">Service offering.</h1>
+  <div class="cover-foot"><span>November 2026</span><span>hello@pathfinder-technologies.io</span></div>
+</div>
+
+<main>
+
+<section class="first">
+  <h2>What we do</h2>
+  <p class="lede">Pathfinder Technologies builds AI agents, automation and system integrations for South African businesses, inside the software they already use.</p>
+  <p class="tail">We take repetitive work off your team’s desks: enquiries that wait hours for a reply, figures re-keyed into three systems, approvals chased by email, reports assembled by hand. Before we build anything, we work out what each change is worth to you in Rand, and we recommend only the ones that pay for themselves.</p>
+</section>
+
+<section>
+  <h2>Who this is for</h2>
+  <p>Any business with repetitive work that is growing faster than its team. We work anywhere in South Africa. Most of the work is done remotely, and workshops can be run on site by arrangement.</p>
+  <p class="lead-in">You’ll recognise a good fit by what the team complains about:</p>
+  <ul class="ticks">
+    <li>The same customer questions get answered by hand every day.</li>
+    <li>Enquiries wait hours or days for a first reply, and quotes go out and are never followed up.</li>
+    <li>Staff type data out of documents and emails, or key the same record into several systems.</li>
+    <li>Approvals sit in inboxes and hold up work and cash.</li>
+    <li>The business pays for several tools that don’t share data, so two reports show two different numbers.</li>
+    <li>Staff already use AI tools, and nobody has decided what client data may go into them.</li>
+    <li>The sales forecast changes on the day it’s presented.</li>
+  </ul>
+  <p>We have written up four sectors in detail: cyber security and technology firms, financial services, law firms and recruitment agencies. Most of what we automate turns up in every sector.</p>
+  <h3>When we are not the right choice</h3>
+  <p>Sometimes automation won’t pay, or a simpler fix will do the job. On the first call we tell you whether automating the work would pay, and roughly what it’s worth. You can stop there.</p>
+  <p class="tail">We also have no software of our own to sell, and we don’t resell anyone else’s. We suggest a new tool only when what you have can’t do the job, and the vendor bills you for any subscription directly.</p>
+</section>
+
+<section>
+  <h2>Three ways to start</h2>
+  <p>Every route begins with a free 30-minute call with our CTO. Which one you take depends on how much you already know about what you need.</p>
+  <h3>A ready-made agent</h3>
+  <p>Some jobs look much the same from one business to the next, and answering customers on WhatsApp is one of them. For those we set the scope and the price in advance, so you don’t need an assessment. A ready-made WhatsApp agent:</p>
+  <ul class="ticks">
+    <li>answers routine questions from your own documents, at any hour</li>
+    <li>captures every enquiry with the customer’s details</li>
+    <li>books a call or an appointment</li>
+    <li>hands over to a person, with the conversation attached, when it can’t answer</li>
+    <li>logs each conversation to your CRM or a spreadsheet</li>
+  </ul>
+  <p>The build is R12,000, once-off. After that, a monthly maintenance fee of R3,000 keeps the agent running. It covers the running costs, such as AI usage and hosting, and our monitoring and fixes.</p>
+  <h3>The AI Readiness Assessment</h3>
+  <p class="lead-in">For a business that knows automation could help and needs to know where to start. It usually takes about a week. We sit with the people who do the work, check your systems and your data, and put a Rand value on every opportunity we find. You get a written report with:</p>
+  <ul class="ticks">
+    <li>a ranked list of opportunities, each with its monthly return, build cost and payback period</li>
+    <li>a roadmap: what to do first, what depends on what, and what to leave alone</li>
+    <li>a scope for each build, with enough detail to get a fixed price from us or from anyone else</li>
+    <li>your baseline: today’s volumes, hours and error rates, so the return can be measured after launch</li>
+    <li>a POPIA and security review of where personal information flows and the safeguards each build will need</li>
+  </ul>
+  <p>The fee is R15,000, fixed, and it is credited in full against your first build with us. The report is yours whether or not we do the build.</p>
+  <h3>Straight to a build</h3>
+  <p>If you already know which process is costing you, we skip the assessment and price the build straight away. Custom builds start from R35,000, with the scope, price and timeline fixed in writing before we start.</p>
+  <p class="tail">Enterprise builds, which span several teams, systems or sites, are quoted individually. Tell us the scope on the first call and we’ll price it in writing.</p>
+</section>
+
+<section class="break-before">
+  <h2>What we build</h2>
+  <p>Each build takes one piece of work from where it starts to where it should end, through the tools you already have.</p>
+
+  <div class="rt full">
+    <div class="rt-head">
+      <span class="label">Starts as</span>
+      <span class="label">Travels through</span>
+      <span class="label">Arrives as</span>
+    </div>
+    <ol class="rt-rows">
+      <li class="rt-row">
+        <span class="route" aria-hidden="true"><span class="route-line"></span></span>
+        <div class="rt-cols"><div class="rt-from">New enquiry</div><div class="rt-through">Website form, WhatsApp, Pipedrive</div><div class="rt-to">A booked call with an owner</div></div>
+      </li>
+      <li class="rt-row">
+        <span class="route" aria-hidden="true"><span class="route-line"></span></span>
+        <div class="rt-cols"><div class="rt-from">Supplier invoice</div><div class="rt-through">Inbox, approval by amount, Xero or Sage</div><div class="rt-to">Paid and reconciled</div></div>
+      </li>
+      <li class="rt-row">
+        <span class="route" aria-hidden="true"><span class="route-line"></span></span>
+        <div class="rt-cols"><div class="rt-from">Signed offer</div><div class="rt-through">HR system, Microsoft 365, payroll</div><div class="rt-to">A new starter ready on day one</div></div>
+      </li>
+      <li class="rt-row">
+        <span class="route" aria-hidden="true"><span class="route-line"></span></span>
+        <div class="rt-cols"><div class="rt-from">Customer question</div><div class="rt-through">WhatsApp or web chat, your own documents</div><div class="rt-to">Answered, or handed to a person</div></div>
+      </li>
+      <li class="rt-row">
+        <span class="route" aria-hidden="true"><span class="route-line"></span></span>
+        <div class="rt-cols"><div class="rt-from">Month-end figures</div><div class="rt-through">CRM, accounting package, spreadsheets</div><div class="rt-to">One report everyone trusts</div></div>
+      </li>
+      <li class="rt-row">
+        <span class="route" aria-hidden="true"><span class="route-line"></span></span>
+        <div class="rt-cols"><div class="rt-from">New client</div><div class="rt-through">Intake form, FICA checks, document store</div><div class="rt-to">Onboarded, with the file complete</div></div>
+      </li>
+    </ol>
+  </div>
+
+  <p class="lead-in">Besides the assessment, the work falls into six services, and each stands on its own.</p>
+
+  <div class="tbl full"><table class="ruled services">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+    <thead>
+      <tr><th>Service</th><th>What it takes off your team</th><th>What you get</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>AI agents</td><td>Work that needs a little judgement: reading emails and documents, answering customers and updating your systems.</td><td>Customer service, document processing, inbox, reporting, staff knowledge and sales research agents. Each one does one job, works from your own documents and follows your approval rules.</td></tr>
+      <tr><td>Operational automation</td><td>Approvals stuck in inboxes, steps done differently each time, and skilled people doing repetitive admin.</td><td>Workflows that run from start to finish across the back office: staff onboarding and offboarding, documents and approvals, invoices and debtors, tasks and hand-offs, scheduling and bookings, and operational reporting.</td></tr>
+      <tr><td>System and data integration</td><td>Re-keying the same data into several systems, and reports that show different numbers.</td><td>Your CRM, accounting package, online store, payment provider and operational tools connected, with alerts to a named person if anything fails.</td></tr>
+      <tr><td>Secure AI implementation</td><td>Client and staff data pasted into public AI tools, with no record of what the AI did or why.</td><td>An AI use policy, data protection controls, monitoring and audit logs, a risk assessment, a POPIA check on each use, and human oversight for decisions that matter.</td></tr>
+      <tr><td>Sales and marketing automation</td><td>Enquiries that wait hours or days for a reply, quotes that are never followed up, and sales time lost to typing notes into the CRM.</td><td>Lead capture and routing, lead scoring, CRM automation in Pipedrive or HubSpot, follow-up sequences with consent and opt-outs handled, campaign automation and pipeline reporting.</td></tr>
+      <tr><td>Revenue operations</td><td>A forecast that changes on the day it’s presented, and a different pipeline number from each team.</td><td>A revenue engine audit of six areas, a 90-day plan with owners and deadlines, and part-time revenue operations leadership on a monthly retainer.</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="tail">We build in Make, n8n or Zapier, and write custom code when a no-code tool isn’t the right fit. We work with the tools you already run, including Pipedrive, HubSpot, Xero, Sage, Airtable, Microsoft 365, Google Workspace, Slack and WhatsApp Business. We are certified in Make, Airtable and Pipedrive.</p>
+</section>
+
+<section>
+  <h2>How an engagement runs</h2>
+  <p>Each stage ends with something you can check before you commit to the next.</p>
+
+  <figure class="drawing full">
+    <svg viewBox="0 0 760 684" role="img" aria-label="Every route starts with a free call, and the price is fixed before work starts" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M0 0L10 5L0 10z" fill="#4d6073" />
+        </marker>
+      </defs>
+      <text class="t" x="0" y="24">Every route starts with a free call, and the price is fixed before work starts</text>
+
+      <g fill="none" stroke="#4d6073" stroke-width="1.25" marker-end="url(#ah)">
+        <path d="M380 116V156" />
+        <path d="M270 88H134V156" />
+        <path d="M490 88H724V304H490" />
+        <path d="M380 228V268" />
+        <path d="M380 340V380" />
+        <path d="M380 452V492" />
+        <path d="M134 228V520H270" />
+        <path d="M380 548V588" />
+      </g>
+
+      <g fill="none" stroke="#aebccb" stroke-width="1.25">
+        <rect x="270" y="60" width="220" height="56" rx="4" />
+        <rect x="24" y="156" width="220" height="72" rx="4" />
+        <rect x="270" y="156" width="220" height="72" rx="4" />
+        <rect x="270" y="380" width="220" height="72" rx="4" />
+        <rect x="270" y="492" width="220" height="56" rx="4" />
+        <rect x="270" y="588" width="220" height="72" rx="4" />
+      </g>
+      <rect class="emph" x="270" y="268" width="220" height="72" rx="4" fill="#0a1c2e" stroke="#0a1c2e" stroke-width="1.25" />
+
+      <g text-anchor="middle">
+        <text class="n" x="380" y="84">Free 30-minute call</text>
+        <text class="m" x="380" y="100">with our CTO</text>
+
+        <text class="n" x="134" y="180">Ready-made agent</text>
+        <text class="m" x="134" y="196">Scope and price set in advance</text>
+        <text class="m" x="134" y="212">No assessment needed</text>
+
+        <text class="n" x="380" y="180">AI Readiness Assessment</text>
+        <text class="m" x="380" y="196">Usually about a week, fixed fee</text>
+        <text class="m" x="380" y="212">Each opportunity valued in Rand</text>
+
+        <g class="on-ink">
+          <text class="n" x="380" y="292">Scope, price and timeline</text>
+          <text class="m" x="380" y="308">fixed in writing</text>
+          <text class="m" x="380" y="324">before any work starts</text>
+        </g>
+
+        <text class="n" x="380" y="404">Build in stages</text>
+        <text class="m" x="380" y="420">Tested on your real work</text>
+        <text class="m" x="380" y="436">Paid as each part goes live</text>
+
+        <text class="n" x="380" y="516">Go live</text>
+        <text class="m" x="380" y="532">Your team trained</text>
+
+        <text class="n" x="380" y="612">Measure and support</text>
+        <text class="m" x="380" y="628">Checked against the baseline</text>
+        <text class="m" x="380" y="644">Then monitoring and fixes</text>
+
+        <text class="l" x="202" y="78">for a standard job</text>
+        <text class="l" x="607" y="62">If you already know the process,</text>
+        <text class="l" x="607" y="78">skip the assessment</text>
+      </g>
+      <text class="l" x="390" y="141">not sure where to start</text>
+    </svg>
+  </figure>
+
+  <p class="tail">A ready-made agent goes from the call to set-up and testing, then go-live. A custom build goes through a written scope first, with or without an assessment before it. Every build is run on your real work before anyone relies on it.</p>
+</section>
+
+<section class="break-before">
+  <h2>Prices</h2>
+  <p>Every price is fixed before work starts, and the scope, price and timeline of a build are agreed in writing. The first call is free.</p>
+
+  <div class="tbl full"><table class="ruled prices">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+    <thead>
+      <tr><th>Service</th><th>Price</th><th>What you get</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>AI Readiness Assessment</td><td class="price">R15,000</td><td>Workshops with the people who do the work, a Rand value and payback time for every opportunity, and a roadmap ranked by return, usually in about a week. The fee is credited in full against your first build.</td></tr>
+      <tr><td>Ready-made WhatsApp agent</td><td class="price">R12,000 once-off, then R3,000 a month</td><td>Set-up of an agent that answers routine questions from your own documents, captures enquiries, books appointments and hands over to a person. Scope and price are set in advance, so no assessment is needed. The monthly maintenance fee covers the running costs, such as AI usage and hosting, and our monitoring and fixes.</td></tr>
+      <tr><td>Custom build</td><td class="price">from R35,000</td><td>One piece of work, taken from where it starts to where it should end, with scope, price and timeline fixed in writing. You pay in stages as each part goes live, and we measure the result against a baseline taken first.</td></tr>
+      <tr><td>Enterprise custom build</td><td class="price">On request</td><td>For work that spans several teams, systems or sites. We scope it with you and quote a fixed price in writing. Contact us to start.</td></tr>
+      <tr><td>Revenue engine audit</td><td class="price">R12,000</td><td>A week reviewing six areas of how you win and keep revenue, with the places where deals stall ranked by size. The fee is credited against the 90-day plan.</td></tr>
+      <tr><td>Fractional AI lead</td><td class="price">from R15,000 a month</td><td>A senior AI lead for the hours you need each month: your AI roadmap, a monthly review of what each build returns, build time, and monitoring and fixes for everything live.</td></tr>
+      <tr><td>Support only</td><td class="price">from R2,500 a month</td><td>Monitoring and fixes for a build that is already live.</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>The price of a build depends on the processes involved and the systems we connect. Where a tool has a subscription, the vendor bills you for it directly, in your name.</p>
+  <p class="tail">Prices exclude VAT, which is added where it applies.</p>
+</section>
+
+<section>
+  <h2>What you can hold us to</h2>
+  <div class="cells full">
+    <div class="cell"><p class="title">The price is fixed before work starts.</p><p class="body">Scope, price and timeline are agreed in writing, and you pay in stages as each part goes live.</p></div>
+    <div class="cell"><p class="title">You own everything we build.</p><p class="body">We build in accounts that belong to you and document each build, so another developer could take it over.</p></div>
+    <div class="cell"><p class="title">One team does the work.</p><p class="body">Your first call is with our CTO, who stays on the work until it’s live. There is no sales team in between.</p></div>
+    <div class="cell"><p class="title">Data rules come before the build.</p><p class="body">We agree which personal information each automation may touch and who signs it off, in line with POPIA.</p></div>
+    <div class="cell"><p class="title">Where an AI agent is involved, a person approves anything that matters.</p><p class="body">Payments, refunds, legal or HR decisions and anything that can’t be undone wait for a person.</p></div>
+    <div class="cell"><p class="title">The result is measured.</p><p class="body">We agree the measures with you before the build, take a baseline first, and report against it after launch.</p></div>
+    <div class="cell"><p class="title">We have no software of our own to sell.</p><p class="body">Where a tool has a subscription, the vendor bills you for it directly, in your name. For a ready-made agent, the monthly fee covers the running costs instead.</p></div>
+    <div class="cell"><p class="title">Ongoing work has no minimum term.</p><p class="body">It is bought as a monthly bank of hours, paid in advance, and you can stop at the end of any month.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Common questions</h2>
+  <div class="qa"><p class="q">Do we need an assessment before a build?</p><p>No. If you already know which process you want automated, we scope and price the build straight away. The assessment is for teams that know automation could help and need to know where to start.</p></div>
+  <div class="qa"><p class="q">What if we’re not ready for automation?</p><p>Then the assessment will say so, and tell you what to fix first. You don’t have to go any further with us.</p></div>
+  <div class="qa"><p class="q">What do you need from us for the assessment?</p><p>A sponsor who can make decisions, a few hours with the people who do the work, read-only access to the main systems, and a handful of real examples. It usually takes about a week from kick-off to the written report, and longer if many teams or processes are in scope.</p></div>
+  <div class="qa"><p class="q">Do we have to use you for the build?</p><p>No. The report is yours, and each scope in it is written so that any competent builder can price it.</p></div>
+  <div class="qa"><p class="q">Do we need to buy new software?</p><p>Not usually. We work with what you already have, and suggest a new tool only when what you have can’t do the job.</p></div>
+  <div class="qa"><p class="q">How long does a build take?</p><p>The timeline is fixed in writing along with the scope and the price. A single workflow can be live within one to two weeks.</p></div>
+  <div class="qa"><p class="q">What stops an AI agent from doing something it shouldn’t?</p><p>Its limits are set before the build starts and written into the scope. An agent can only touch the systems and actions its job needs. Payments, refunds, legal or HR decisions and anything that can’t be undone wait for a person. Every input, decision and action is recorded, so you can see why it did what it did.</p></div>
+  <div class="qa"><p class="q">What happens to personal information?</p><p>Before we build, we agree which personal information each automation may touch and who signs it off, in line with POPIA. Where an AI agent is involved, personal information is masked or left out wherever the task allows. For integrations, we list which services process data outside South Africa, so you can decide whether that’s acceptable.</p></div>
+  <div class="qa"><p class="q">What happens after go-live?</p><p>We measure the result against the baseline taken before the build, and report it to you. Each build is documented and sits in your own accounts, so another developer could take it over. If you want us to keep it running, support starts from R2,500 a month, with no minimum term.</p></div>
+  <div class="qa"><p class="q">Do your prices include VAT?</p><p>No. Prices exclude VAT, which is added where it applies.</p></div>
+</section>
+
+<section class="keep">
+  <h2>How to start</h2>
+  <p class="lead-in">The first step is a free 30-minute call with our CTO. It has three parts, and you can stop after any of them:</p>
+
+  <div class="steps full">
+    <span class="route" aria-hidden="true"><span class="route-line"></span></span>
+    <ol class="steps-list">
+      <li class="step"><span class="step-stop" aria-hidden="true"></span>You tell us where your business loses the most time and money.</li>
+      <li class="step"><span class="step-stop" aria-hidden="true"></span>We tell you whether automating it would pay, and roughly what it’s worth.</li>
+      <li class="step"><span class="step-stop" aria-hidden="true"></span>If it would, we suggest the next step: a ready-made agent, an assessment or a fixed-price build.</li>
+    </ol>
+  </div>
+
+  <p class="contact">To book a call, email <a href="mailto:hello@pathfinder-technologies.io">hello@pathfinder-technologies.io</a>. We reply within 24 hours.</p>
+</section>
+
+</main>
+</body>
+</html>
