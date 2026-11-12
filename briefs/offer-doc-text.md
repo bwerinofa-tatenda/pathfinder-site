@@ -1,9 +1,10 @@
 # Text of the service offering document (snapshot)
 
 Snapshot of the Claude doc "Pathfinder Technologies: service offering"
-(https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g) at its revision 13, 2026-11-12. The doc is the
-original; this file exists so the text can be checked and so the repo holds a record of it. Line
-numbers below are what the fact check cites.
+(https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g) at its revision 30, 2026-11-12. The doc is the
+original; this file exists so the text can be checked and so the repo holds a record of it.
+The fact check (`briefs/reports/offer-check.md`) cites line numbers of the revision 13 snapshot,
+which `git show 2bf3885:briefs/offer-doc-text.md` prints.
 
 ---
 
@@ -13,7 +14,7 @@ numbers below are what the fact check cites.
 
 Pathfinder Technologies builds AI agents, automation and system integrations for South African businesses, inside the software they already use.
 
-We take repetitive work off your team's desks: enquiries that wait hours for a reply, invoices typed into two systems, approvals chased by email, reports rebuilt by hand every month. Before we build anything, we work out what each change is worth to you in Rand, and we recommend only the ones that pay for themselves.
+We take repetitive work off your team's desks: enquiries that wait hours for a reply, figures re-keyed into three systems, approvals chased by email, reports assembled by hand. Before we build anything, we work out what each change is worth to you in Rand, and we recommend only the ones that pay for themselves.
 
 ## Who this is for
 
@@ -33,9 +34,9 @@ We have written up four sectors in detail: cyber security and technology firms, 
 
 ### When we are not the right choice
 
-Sometimes automation won't pay, or a simpler fix will do the job. On the first call we tell you whether an AI agent, a simpler automation or neither is the right answer, and you can stop there.
+Sometimes automation won't pay, or a simpler fix will do the job. On the first call we tell you whether automating the work would pay, and roughly what it's worth. You can stop there.
 
-We also have no software of our own to sell, and we don't resell anyone else's. If you are looking for a product to buy, we'll say which one fits and leave the purchase between you and the vendor.
+We also have no software of our own to sell, and we don't resell anyone else's. We suggest a new tool only when what you have can't do the job, and the vendor bills you for any subscription directly.
 
 ## Three ways to start
 
@@ -55,7 +56,7 @@ Set-up starts from R12,000. If you want us to keep it running, support starts fr
 
 ### The AI Readiness Assessment
 
-For a business that knows automation could help and needs to know where to start. In about a week we sit with the people who do the work, check your systems and your data, and put a Rand value on every opportunity we find. You get a written report with:
+For a business that knows automation could help and needs to know where to start. It usually takes about a week. We sit with the people who do the work, check your systems and your data, and put a Rand value on every opportunity we find. You get a written report with:
 
 - a ranked list of opportunities, each with its monthly return, build cost and payback period
 - a roadmap: what to do first, what depends on what, and what to leave alone
@@ -71,6 +72,8 @@ The fee is R15,000, fixed, and it is credited in full against your first build w
 
 If you already know which process is costing you, we skip the assessment and price the build straight away. Custom builds start from R35,000, with the scope, price and timeline fixed in writing before we start.
 
+Enterprise builds, which span several teams, systems or sites, are quoted individually. Tell us the scope on the first call and we'll price it in writing.
+
 ## What we build
 
 Each build takes one piece of work from where it starts to where it should end, through the tools you already have.
@@ -84,7 +87,7 @@ Each build takes one piece of work from where it starts to where it should end, 
 | Month-end figures | CRM, accounting package, spreadsheets | One report everyone trusts |
 | New client | Intake form, FICA checks, document store | Onboarded, with the file complete |
 
-The work falls into six services, and each stands on its own.
+Besides the assessment, the work falls into six services, and each stands on its own.
 
 | Service | What it takes off your team | What you get |
 | --- | --- | --- |
@@ -104,7 +107,7 @@ Each stage ends with something you can check before you commit to the next.
 [Drawing. Title: Every route starts with a free call, and the price is fixed before work starts.
 Boxes and labels: Free 30-minute call, with our CTO. Branch "for a standard job" to: Ready-made
 agent, Scope and price set in advance, No assessment needed; this route then goes to Go live.
-Branch "not sure where to start" to: AI Readiness Assessment, About a week, for a fixed fee, Each
+Branch "not sure where to start" to: AI Readiness Assessment, Usually about a week, fixed fee, Each
 opportunity valued in Rand. Then: Five or more opportunities with a positive return? "no" goes to:
 Fee refunded, if fewer than five. "yes" goes to: Scope, price and timeline fixed in writing before
 any work starts. Branch "If you already know the process, skip the assessment" goes from the call
@@ -112,18 +115,19 @@ straight to that box. Then: Build in stages, Tested on your real work, Paid as e
 live. Then: Go live, Your team trained. Then: Measure and support, Checked against the baseline,
 Then monitoring and fixes.]
 
-A ready-made agent goes from the call to set-up and go-live. A custom build goes through a written scope first, with or without an assessment before it. Testing gets as much time as building, and it runs on your real work before anyone relies on the result.
+A ready-made agent goes from the call to set-up and testing, then go-live. A custom build goes through a written scope first, with or without an assessment before it. Every build is run on your real work before anyone relies on it.
 
 ## Prices
 
-Every price is fixed and agreed in writing before work starts. The first call is free.
+Every price is fixed before work starts, and the scope, price and timeline of a build are agreed in writing. The first call is free.
 
 | Service | Price | What you get |
 | --- | --- | --- |
-| AI Readiness Assessment | R15,000 | Workshops with the people who do the work, a Rand value and payback time for every opportunity, and a roadmap ranked by return, in about a week. The fee is credited in full against your first build. |
+| AI Readiness Assessment | R15,000 | Workshops with the people who do the work, a Rand value and payback time for every opportunity, and a roadmap ranked by return, usually in about a week. The fee is credited in full against your first build. |
 | Ready-made WhatsApp agent | from R12,000 | Set-up of an agent that answers routine questions from your own documents, captures enquiries, books appointments and hands over to a person. Scope and price are set in advance, so no assessment is needed. |
-| Custom build | from R35,000 | One agent, automation or integration, with scope, price and timeline fixed in writing. You pay in stages as each part goes live, and we measure the result against a baseline taken first. |
-| Revenue engine audit | R12,000 | A week reviewing six areas of how you win and keep revenue, with the places where deals stall ranked by size. The fee is credited against the plan that follows. |
+| Custom build | from R35,000 | One piece of work, taken from where it starts to where it should end, with scope, price and timeline fixed in writing. You pay in stages as each part goes live, and we measure the result against a baseline taken first. |
+| Enterprise custom build | On request | For work that spans several teams, systems or sites. We scope it with you and quote a fixed price in writing. Contact us to start. |
+| Revenue engine audit | R12,000 | A week reviewing six areas of how you win and keep revenue, with the places where deals stall ranked by size. The fee is credited against the 90-day plan. |
 | Fractional AI lead | from R15,000 a month | A senior AI lead for the hours you need each month: your AI roadmap, a monthly review of what each build returns, build time, and monitoring and fixes for everything live. |
 | Support only | from R2,500 a month | Monitoring and fixes for a build that is already live. |
 
@@ -166,7 +170,7 @@ Not usually. We work with what you already have, and suggest a new tool only whe
 
 **How long does a build take?**
 
-It depends on the scope, and the timeline is fixed in writing along with the price. A single workflow can be live within one to two weeks.
+The timeline is fixed in writing along with the scope and the price. A single workflow can be live within one to two weeks.
 
 **What stops an AI agent from doing something it shouldn't?**
 
@@ -174,11 +178,11 @@ Its limits are set before the build starts and written into the scope. An agent 
 
 **What happens to personal information?**
 
-Before we build, we agree which personal information each automation may touch and who signs it off, in line with POPIA. Personal information is masked or left out wherever the task allows. We also list which services process data outside South Africa, so you can decide whether that's acceptable.
+Before we build, we agree which personal information each automation may touch and who signs it off, in line with POPIA. Where an AI agent is involved, personal information is masked or left out wherever the task allows. For integrations, we list which services process data outside South Africa, so you can decide whether that's acceptable.
 
 **What happens after go-live?**
 
-We train your team and support them while they settle in. Everything is documented and sits in your own accounts, so you can run it yourselves. If you would rather we kept it running, support starts from R2,500 a month, with no minimum term.
+We measure the result against the baseline taken before the build, and report it to you. Each build is documented and sits in your own accounts, so another developer could take it over. If you want us to keep it running, support starts from R2,500 a month, with no minimum term.
 
 **Do your prices include VAT?**
 

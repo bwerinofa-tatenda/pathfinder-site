@@ -2,13 +2,14 @@
 
 ## STATUS
 
-- **STATUS:** in progress. The owner asked (2026-11-12) for a service offering they can share: their
+- **STATUS:** written and fact-checked; it waits for the owner (see OPEN).
+  The owner asked (2026-11-12) for a service offering they can share: their
   friends who help with client acquisition use it to recommend Pathfinder, and it also goes to
   potential clients. Fable plans, writes and orchestrates; Sonnet agents do the mechanical legs.
 - **LAST UPDATED:** 2026-11-12
 - **WHERE:** a Claude doc, "Pathfinder Technologies: service offering",
   https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g (private until the owner shares it). The doc is
-  outside the tree. `briefs/offer-doc-text.md` is a snapshot of its text at revision 13.
+  outside the tree. `briefs/offer-doc-text.md` is a snapshot of its text at revision 30.
 - **PLAN:**
   1. Outline in the doc: nine sections. Done.
   2. Facts (Sonnet): every statement the site makes about the services, prices, guarantee, process
@@ -18,19 +19,21 @@
   3. Copy (Fable): each section written into the doc from the fact sheet. Done.
   4. Fact check (Sonnet): every claim in the finished doc traced to a line of the fact sheet or
      listed as unsupported. Brief `briefs/offer-check-brief.md`, report
-     `briefs/reports/offer-check.md`.
-  5. Fixes from the check, then hand over with the decisions that are the owner's.
+     `briefs/reports/offer-check.md`. Done: of 153 units, 104 supported, 9 prices match, 15
+     statements about the new offer that no site line contradicts, 10 that use one of two site
+     wordings, 8 stronger than the site, 7 unsupported.
+  5. Fixes from the check, then hand over with the decisions that are the owner's. Done: 13 of
+     the 15 stronger or unsupported statements are reworded to what the site says. The two left
+     are the sentences of the introduction paragraph (see OPEN).
 - **DONE:**
   - The fact sheet, `briefs/reports/offer-facts.md` (committed with this file).
   - All nine sections of the doc, and the drawing of the engagement flow (widget node
     `21e5f344-ab56` in the doc). Snapshot of the text: `briefs/offer-doc-text.md`.
-- **NEXT:** the fact-check agent is dispatched (general-purpose, Sonnet 5.5, high effort),
-  read-only apart from its report. Brief `briefs/offer-check-brief.md`; report
-  `briefs/reports/offer-check.md`; it reads the tree at the commit that adds the brief
-  (`git log -1 --format=%h -- briefs/offer-check-brief.md`); scope: `briefs/offer-doc-text.md`
-  against `briefs/reports/offer-facts.md` and `briefs/pricing-recommendation.md`. What it left
-  behind: `git status --short` should show only the report. When it returns: apply the fixes to
-  the doc (and to the snapshot), commit, hand over.
+  - The fact check, `briefs/reports/offer-check.md`, and its fixes, in the doc (revisions 15 to
+    30) and in the snapshot (both committed with this file). The report cites the line numbers of
+    the revision 13 snapshot: `git show 2bf3885:briefs/offer-doc-text.md`.
+- **NEXT:** nothing is running and nothing is dispatched. The next step is the owner's: the
+  decisions under OPEN. When the owner lists the site changes, plan them in `PLAN.md`.
 - **DECIDED:**
   - One document that a potential client can read from start to finish. Guidance for the people
     making introductions is written so a client can read it too.
@@ -46,8 +49,7 @@
   - The owner asked (2026-11-12) for a tier without a price, Enterprise custom builds, contact
     only, on the site, and suggested it for the document. The document has it as a row of the
     price table and a sentence under "Straight to a build". What counts as enterprise (work that
-    spans several teams, systems or sites) is this session wording, for the owner to confirm. The
-    snapshot does not have it yet; it is added when the fact check returns.
+    spans several teams, systems or sites) is this session's wording, for the owner to confirm.
   - The owner said (2026-11-12) that simpler agents, such as a WhatsApp conversational agent, cost
     far less than R35,000 and should not need an assessment, and was unsure whether to include
     them. The document includes one as "a ready-made agent", the first of three ways to start,
@@ -58,6 +60,9 @@
     the fee", with the definition of a positive return); the assessment fee "credited in full
     against your first build with us"; four sectors, as in `src/data/industries.ts`; the
     assessment "usually about a week", with the caveat of `src/data/services.ts:93`.
+  - Where the site says something of one service only, the document now says it of that service
+    only: personal information is masked where an AI agent is involved, and the list of services
+    that process data outside South Africa belongs to integrations.
 - **OPEN (for the owner):**
   - The ready-made WhatsApp agent: the price (from R12,000 to set up, support from R2,500 a
     month) is a proposal and was not researched; the scope (answers routine questions from the
@@ -71,4 +76,13 @@
     industries on the lander) are listed in section 10 of `briefs/reports/offer-facts.md`.
   - The policy statements the document repeats from the site are still unconfirmed: prices
     exclude VAT, clients own the builds, vendors bill subscriptions directly, no minimum term,
-    a reply within 24 hours.
+    a reply within 24 hours. `briefs/pricing-recommendation.md` line 18 records that the owner
+    has not confirmed the VAT statement.
+  - The introduction paragraph at the end of the document (what the person making an
+    introduction sends, and where) has no source on the site. It is this session's draft of a
+    process that is the owner's to set.
+  - What counts as an enterprise build, and that a ready-made agent is tested before go-live,
+    are also this session's wording.
+  - The owner said (2026-11-12) the site is not being updated yet because it needs a few
+    changes, the Enterprise tier with a contact button among them. The rest of that list is
+    still to come.
