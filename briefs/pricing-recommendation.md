@@ -1,7 +1,7 @@
-# Pricing recommendation (not yet applied)
+# Pricing recommendation (applied to the site 2026-11-12)
 
-Recorded 2026-11-12. These are recommendations waiting for the owner's decision. The site still shows
-the old prices. When the owner settles the figures, apply them in one change to `/pricing`
+Recorded 2026-11-12. The owner chose these figures on 2026-11-12 and the site carries them as of
+`734461e`. The rest of this file is the recommendation as it was written, before that. When the owner settles the figures, apply them in one change to `/pricing`
 (`src/pages/pricing.astro`, the `plans` list and the FAQ answers), the service pages
 (`src/data/services.ts`, each `price`) and both landers (`src/components/Lander.astro` and the
 `description` props of `ai-audit-south-africa.astro` and `automation-agency-south-africa.astro`).

@@ -52,15 +52,22 @@
     internal references, 0 broken; every page at 375, 768, 1280 and 1440 with no overflow and no
     console error (43 pages, 4 widths, 0 failures); `node tools/check-motion.cjs` printed
     `ALL 21 PASS`.
-- **NEXT:** the site changes the owner asked for on 2026-11-12 (new prices, the guarantee out,
-  the programming languages out, the Enterprise tier) are dispatched to one implementer
-  (general-purpose, Sonnet 5.5, high effort). Brief `briefs/s1-site-changes.md`; report
-  `briefs/reports/s1.md`; it reads the tree at the commit that adds the brief
-  (`git log -1 --format=%h -- briefs/s1-site-changes.md`); scope: the files under `src/` that the
-  brief names. What it left behind: `git status --short`. When it returns: `npm run build`
-  (baseline 43 pages), the six greps under the brief's "Done when", commit, then stop. The owner
-  asked for a pause before any deploy. The deploy is to Vercel, the Vercel CLI on this machine is
-  logged out, and the owner has not said preview or production. `master` is untouched.
+  - `734461e` S1, the site changes the owner asked for on 2026-11-12 (brief
+    `briefs/s1-site-changes.md` at `44a8375`, report `briefs/reports/s1.md`): the recommended
+    prices on `/pricing`, the service pages and the landers; the assessment guarantee out of
+    `CtaBand`, `Lander`, `/pricing`, the assessment's FAQ, both lander descriptions and `/terms`;
+    no programming language named on the home, About and Careers pages; an Enterprise custom
+    builds card with no price and a `Contact us` button on `/pricing`. Run on this tree: build,
+    43 pages; link check, 43 pages, 2939 internal references, 0 broken; the brief's greps over `src` and over `dist` (the only hits
+    left are the ROI calculator's hourly rate and the example roadmap's deal value, which are
+    illustrations). Not run: the overflow check and `check-motion.cjs`, which need a server.
+  - `3ed0011` and its revert `83c6d4f` cancel out: a stale scratch script ran in place of the
+    log update and rewrote part of `briefs/offer-plan.md`; the revert restored the file.
+- **NEXT:** nothing is dispatched and no agent of this step is running. The owner asked for a
+  pause before any deploy, so the site work stops here. To deploy to Vercel the owner says
+  preview or production and approves `npx vercel@latest login` in the browser: the CLI on this
+  machine is logged out, and the folder has no `.vercel` link and no git remote. `master` is
+  untouched.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
@@ -96,10 +103,14 @@
     British and South African spelling.
   - No testimonials, case studies, client logos or results figures, because Pathfinder has no
     clients yet.
-  - Claims the owner confirmed: the assessment guarantee, Make, Airtable and Pipedrive
-    certifications, Python, C# and SQL, limited new clients each month, the Rand pricing, a CTO.
-  - Prices: assessment from R5,000, build from R10,000, revenue engine audit from R3,000,
-    fractional AI lead from R2,000 a month, support from R250 a month.
+  - Claims the owner confirmed: Make, Airtable and Pipedrive certifications, limited new clients
+    each month, a CTO. On 2026-11-12 the owner withdrew two earlier ones: the assessment
+    guarantee (a risk) and the named languages Python, C# and SQL (Pathfinder is language
+    agnostic).
+  - Prices, the owner's choice on 2026-11-12 from `briefs/pricing-recommendation.md`: assessment
+    from R15,000, build from R35,000, revenue engine audit from R12,000, fractional AI lead from
+    R15,000 a month, support from R2,500 a month. They replace R5,000, R10,000, R3,000, R2,000
+    and R250.
   - Booking goes through `src/config.ts` (`bookingUrl`); empty means CTAs go to `/contact`.
   - Blog: 15 articles and 2 guides, drafted by DeepSeek and reviewed here.
 - **OPEN:**
@@ -107,31 +118,21 @@
     the one-colour logo mark, and whether the favicons should follow; the headline (two
     alternatives will be offered); the new About H1; whether the service and article copy should
     also be rewritten.
-  - Prices: the owner finds the current prices too low. Recommended prices and the competitor
-    check behind them are in `briefs/pricing-recommendation.md`, waiting for the owner's figures.
-    The site still shows the old prices.
-  - Site changes the owner has asked for (2026-11-12). None is applied: the owner said the list
-    is not complete, and nothing on the site changes until the owner says so. The service
-    offering document already has changes 1 to 3.
-    1. Add a pricing tier, Enterprise custom builds, with no price and a contact button.
-    2. Remove the assessment guarantee (the refund when fewer than five opportunities have a
-       positive return). The owner's reason: it is a risk. Where it stands:
-       `src/components/CtaBand.astro:29` to `:31`, with its `guarantee` prop (passed at
-       `src/pages/index.astro:232` and `src/components/Lander.astro:143`) and its style at `:57`;
-       `src/components/Lander.astro:60` (the lede) and `:131` to `:133` (the block, styled at
-       `:193`); `src/data/services.ts:95` (a FAQ answer); `src/pages/pricing.astro:18`, `:49`
-       and `:87`; `src/pages/terms.astro:17` to `:18` ("Our guarantee").
-    3. Remove the programming languages. The owner's reason: Pathfinder is language agnostic.
-       Where they stand: `src/pages/company/about.astro:16`;
-       `src/pages/company/careers.astro:10` and `:16` (the second is a hiring requirement);
-       `src/pages/index.astro:19` ("Airtable, SQL") and `:24` (the "Code" row). Two blog
-       articles also name languages, as tools of the trade and not as Pathfinder's own:
-       `src/content/blog/what-an-ai-automation-agency-does.md:31` to `:34` and
-       `src/content/blog/make-zapier-or-n8n.md:37` and `:79`. Whether those go is the owner's
-       call.
-    4. Not yet asked for: the ready-made WhatsApp agent (R12,000 once-off and a monthly
-       maintenance fee) is in the document, and the owner has not said whether the site
-       carries it.
+  - Prices: the site says "from" before the assessment and the revenue engine audit prices, as
+    it did before S1. The service offering document states both as flat fees. The owner says
+    which is right.
+  - Left over from the site changes of 2026-11-12 (S1, under DONE):
+    1. The Enterprise card on `/pricing` has not been looked at in a browser. The dev server is
+       not started without the owner's word, so the first look is a Vercel preview or a server
+       the owner asks for.
+    2. The Enterprise card's wording ("For work that spans several teams, systems or sites. We
+       scope it with you and quote a fixed price in writing.") is this session's.
+    3. Two blog articles still name programming languages, as tools of the trade and not as
+       Pathfinder's own: `src/content/blog/what-an-ai-automation-agency-does.md` and
+       `src/content/blog/make-zapier-or-n8n.md`. Whether those go is the owner's call.
+    4. The ready-made WhatsApp agent (R12,000 once-off, then R3,000 a month) is in the document
+       and not on the site. The owner has not said whether the site carries it.
+    5. The owner said the list of site changes is not complete.
   - Paused at the owner's request (2026-11-12): a plan for a new service, automated lead
     generation. Nothing was written for it yet.
   - Email, domain, company registration number, VAT number, physical address, Information

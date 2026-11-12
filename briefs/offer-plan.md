@@ -64,7 +64,7 @@
     site does not carry.
   - The owner chose (2026-11-12) the prices of `briefs/pricing-recommendation.md` for the
     document: assessment R15,000, builds from R35,000, revenue engine audit R12,000, fractional AI
-    lead from R15,000 a month, support from R2,500 a month. The site still shows the old prices.
+    lead from R15,000 a month, support from R2,500 a month. The site carries them too, as of `734461e`.
   - The owner chose (2026-11-12) that the document says nothing about rewards for introductions.
   - The owner asked (2026-11-12) for a tier without a price, Enterprise custom builds, contact
     only, on the site, and suggested it for the document. The document has it as a row of the
@@ -85,7 +85,7 @@
     opportunities have a positive return, goes from the document and from the site, because it
     is a risk. It is out of the document, and the refund check is out of the drawing.
   - The owner ruled (2026-11-12) that no programming languages are named, because Pathfinder is
-    language agnostic. The document says "custom code". The site still names them.
+    language agnostic. The document says "custom code", and so does the site as of `734461e`.
   - The owner ruled (2026-11-12) that the ready-made WhatsApp agent costs R12,000 once-off for
     the build, plus a monthly maintenance fee that covers the agent's running costs, such as API
     calls. The owner reported that competitors charge from R7,500 a month, and then set the
@@ -110,8 +110,8 @@
     build in accounts that belong to you". The scope (answers routine questions from the
     client's documents, captures enquiries, books appointments, hands over to a person, logs to
     the CRM or a sheet) is a draft. Whether the site should carry it too.
-  - The site's prices now differ from the document's. Changing the site waits for the owner's
-    word.
+  - The site says "from" before the assessment and the revenue engine audit prices; the
+    document states both as flat fees.
   - The document now tells a reader to book a call and gives no way to do it: no address, no
     number, no booking link. Whoever passes it on has to supply that.
   - The site's own wording conflicts (guarantee, what the fees are credited against, the list of
