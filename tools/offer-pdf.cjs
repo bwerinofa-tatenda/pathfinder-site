@@ -1,8 +1,9 @@
 // Renders offer/service-offering.html to offer/Pathfinder-Technologies-service-offering.pdf with
 // headless Chrome, and checks that every unit of briefs/offer-doc-text.md is on the page.
 //   node tools/offer-pdf.cjs
-// Exits non-zero if the font or the cover image did not load, a resource failed, or a unit of
-// text is missing.
+// Exits non-zero if the font or the cover image did not load, a resource failed, a unit of
+// text is missing, a text node uses a weight and width that has no @font-face, or the PDF holds
+// a Type 3 font (Chrome's fallback for a variable font, which Microsoft Edge renders badly).
 const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
@@ -92,12 +93,30 @@ function sourceUnits() {
     await page.evaluate(() => document.fonts.ready);
 
     const state = await page.evaluate(() => ({
-      fontOk: document.fonts.check('10pt "Archivo Variable"') && [...document.fonts].some((f) => f.status === 'loaded'),
+      fontOk: document.fonts.check('10pt "Archivo"') && [...document.fonts].some((f) => f.status === 'loaded'),
       coverWidth: (document.querySelector('.cover-plate') || {}).naturalWidth || 0,
     }));
-    if (!state.fontOk) fail('Archivo Variable did not load');
+    if (!state.fontOk) fail('Archivo did not load');
     if (!state.coverWidth) fail('the cover image has a naturalWidth of 0');
     problems.forEach(fail);
+
+    // Every weight and width a text node uses must have its own @font-face, or the browser falls
+    // back to the nearest face and the page no longer matches the fonts we embed.
+    const fontUse = await page.evaluate(() => {
+      const faces = [...document.fonts].map((f) => `${f.weight}/${parseFloat(f.stretch)}`);
+      const used = new Set();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (!n.nodeValue.trim() || !n.parentElement) continue;
+        const cs = getComputedStyle(n.parentElement);
+        used.add(`${cs.fontWeight}/${parseFloat(cs.fontStretch)}`);
+      }
+      return { faces, missing: [...used].filter((u) => !faces.includes(u)) };
+    });
+    fontUse.missing.forEach((u) => {
+      const [w, d] = u.split('/');
+      fail(`a text node uses weight ${w} at width ${d}% and no @font-face has it`);
+    });
 
     // Text check.
     const pageText = normalise(await page.evaluate(() => document.body.innerText));
@@ -122,6 +141,11 @@ function sourceUnits() {
     const pages = counts.length ? Math.max(...counts) : alt;
     console.log(`PAGES ${pages}`);
     console.log(`SIZE ${(buf.length / 1024).toFixed(0)} KB ${path.relative(root, pdfPath)}`);
+    const type3 = (raw.match(/\/Subtype\s*\/Type3/g) || []).length;
+    const embedded = (raw.match(/\/FontFile2/g) || []).length;
+    console.log(`FONTS ${embedded} embedded, ${type3} Type3`);
+    if (type3) fail(`the PDF holds ${type3} Type 3 font(s)`);
+    if (!embedded) fail('the PDF embeds no TrueType font file');
   } catch (e) {
     fail(e && e.stack ? e.stack : String(e));
   } finally {

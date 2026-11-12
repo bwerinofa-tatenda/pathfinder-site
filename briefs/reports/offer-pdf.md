@@ -109,3 +109,24 @@ Pages now:
 7. What you can hold us to (heading and all eight cells); Common questions 1 to 4.
 8. Common questions 5 to 10; How to start (three waypoints and the contact line), ending just above
    the footer.
+
+## Font fix
+
+Edge ran letters together because Chrome had embedded all 16 fonts as Type 3 glyph pictures (it can't embed a variable font). The page now loads eight static Archivo instances, one per weight and width it uses, and Chrome embeds them as real TrueType fonts.
+
+- `tools/offer-fonts.py` makes the instances from the variable woff2 with fontTools (needs brotli; run only when the font or the list changes) and writes `offer/fonts/archivo-<weight>-<width>.ttf`. The `.ttf` files are part of the deliverable, so the PDF build needs no Python.
+- `offer/service-offering.html` has eight `@font-face` rules under the family `Archivo`, each with its exact weight and width. The family name changed from `Archivo Variable` in every `font-family`. No weight, width, size or wording changed.
+- `tools/offer-pdf.cjs` checks the family name and now fails the build when (a) a text node's computed weight and width has no matching `@font-face`, or (b) the PDF holds a Type 3 font. It prints `FONTS <n> embedded, 0 Type3`.
+
+Result of `node tools/offer-pdf.cjs` (exit 0):
+
+```
+TEXT 174/174
+PAGES 8
+SIZE 2965 KB
+FONTS 8 embedded, 0 Type3
+```
+
+Before the fix the PDF held 16 Type 3 fonts and no `/FontFile2`. The PDF is 3,035,709 bytes (2,965 KB), down from 3,333,373 bytes (3,255 KB); `offer/fonts` is 8 files of about 40.8 KB each, 326,000 bytes in all (324 KB on disk).
+
+Checks: with one `font-stretch: 104%` rule changed to 110%, the build failed with "a text node uses weight 540 at width 104% and no @font-face has it" and the PDF had 7 fonts; restored, it passes again. The Type 3 regex found 16 in the previous PDF and 0 in the new one. All eight pages were rasterised and compared side by side with the previous render: same layout, same line breaks, same page breaks; only glyph edges differ.
