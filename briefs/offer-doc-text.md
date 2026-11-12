@@ -1,7 +1,7 @@
 # Text of the service offering document (snapshot)
 
 Snapshot of the Claude doc "Pathfinder Technologies: service offering"
-(https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g) at its revision 30, 2026-11-12. The doc is the
+(https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g) at its revision 39, 2026-11-12. The doc is the
 original; this file exists so the text can be checked and so the repo holds a record of it.
 The fact check (`briefs/reports/offer-check.md`) cites line numbers of the revision 13 snapshot,
 which `git show 2bf3885:briefs/offer-doc-text.md` prints.
@@ -52,7 +52,7 @@ Some jobs look much the same from one business to the next, and answering custom
 - hands over to a person, with the conversation attached, when it can't answer
 - logs each conversation to your CRM or a spreadsheet
 
-Set-up starts from R12,000. If you want us to keep it running, support starts from R2,500 a month. WhatsApp's own message fees are billed to you directly by the provider.
+The build is R12,000, once-off. After that, a monthly maintenance fee from R2,500 keeps the agent running. It covers the running costs, such as AI usage and hosting, and our monitoring and fixes.
 
 ### The AI Readiness Assessment
 
@@ -65,8 +65,6 @@ For a business that knows automation could help and needs to know where to start
 - a POPIA and security review of where personal information flows and the safeguards each build will need
 
 The fee is R15,000, fixed, and it is credited in full against your first build with us. The report is yours whether or not we do the build.
-
-> The guarantee. If the assessment finds fewer than five opportunities with a positive return, we refund the fee. An opportunity has a positive return when its measurable gain, such as time saved, less rework or faster cash collection, is greater than the cost of building and running it.
 
 ### Straight to a build
 
@@ -98,7 +96,7 @@ Besides the assessment, the work falls into six services, and each stands on its
 | Sales and marketing automation | Enquiries that wait hours or days for a reply, quotes that are never followed up, and sales time lost to typing notes into the CRM. | Lead capture and routing, lead scoring, CRM automation in Pipedrive or HubSpot, follow-up sequences with consent and opt-outs handled, campaign automation and pipeline reporting. |
 | Revenue operations | A forecast that changes on the day it's presented, and a different pipeline number from each team. | A revenue engine audit of six areas, a 90-day plan with owners and deadlines, and part-time revenue operations leadership on a monthly retainer. |
 
-We build in Make, n8n or Zapier, and write Python, C# or SQL when a no-code tool isn't the right fit. We work with the tools you already run, including Pipedrive, HubSpot, Xero, Sage, Airtable, Microsoft 365, Google Workspace, Slack and WhatsApp Business. We are certified in Make, Airtable and Pipedrive.
+We build in Make, n8n or Zapier, and write custom code when a no-code tool isn't the right fit. We work with the tools you already run, including Pipedrive, HubSpot, Xero, Sage, Airtable, Microsoft 365, Google Workspace, Slack and WhatsApp Business. We are certified in Make, Airtable and Pipedrive.
 
 ## How an engagement runs
 
@@ -108,8 +106,7 @@ Each stage ends with something you can check before you commit to the next.
 Boxes and labels: Free 30-minute call, with our CTO. Branch "for a standard job" to: Ready-made
 agent, Scope and price set in advance, No assessment needed; this route then goes to Go live.
 Branch "not sure where to start" to: AI Readiness Assessment, Usually about a week, fixed fee, Each
-opportunity valued in Rand. Then: Five or more opportunities with a positive return? "no" goes to:
-Fee refunded, if fewer than five. "yes" goes to: Scope, price and timeline fixed in writing before
+opportunity valued in Rand. Then: Scope, price and timeline fixed in writing before
 any work starts. Branch "If you already know the process, skip the assessment" goes from the call
 straight to that box. Then: Build in stages, Tested on your real work, Paid as each part goes
 live. Then: Go live, Your team trained. Then: Measure and support, Checked against the baseline,
@@ -124,7 +121,7 @@ Every price is fixed before work starts, and the scope, price and timeline of a 
 | Service | Price | What you get |
 | --- | --- | --- |
 | AI Readiness Assessment | R15,000 | Workshops with the people who do the work, a Rand value and payback time for every opportunity, and a roadmap ranked by return, usually in about a week. The fee is credited in full against your first build. |
-| Ready-made WhatsApp agent | from R12,000 | Set-up of an agent that answers routine questions from your own documents, captures enquiries, books appointments and hands over to a person. Scope and price are set in advance, so no assessment is needed. |
+| Ready-made WhatsApp agent | R12,000 once-off, then from R2,500 a month | Set-up of an agent that answers routine questions from your own documents, captures enquiries, books appointments and hands over to a person. Scope and price are set in advance, so no assessment is needed. The monthly maintenance fee covers the running costs, such as AI usage and hosting, and our monitoring and fixes. |
 | Custom build | from R35,000 | One piece of work, taken from where it starts to where it should end, with scope, price and timeline fixed in writing. You pay in stages as each part goes live, and we measure the result against a baseline taken first. |
 | Enterprise custom build | On request | For work that spans several teams, systems or sites. We scope it with you and quote a fixed price in writing. Contact us to start. |
 | Revenue engine audit | R12,000 | A week reviewing six areas of how you win and keep revenue, with the places where deals stall ranked by size. The fee is credited against the 90-day plan. |
@@ -143,7 +140,7 @@ Prices exclude VAT, which is added where it applies.
 - Data rules come before the build. We agree which personal information each automation may touch and who signs it off, in line with POPIA.
 - Where an AI agent is involved, a person approves anything that matters. Payments, refunds, legal or HR decisions and anything that can't be undone wait for a person.
 - The result is measured. We agree the measures with you before the build, take a baseline first, and report against it after launch.
-- We have no software of our own to sell. Where a tool has a subscription, the vendor bills you for it directly, in your name.
+- We have no software of our own to sell. Where a tool has a subscription, the vendor bills you for it directly, in your name. For a ready-made agent, the monthly fee covers the running costs instead.
 - Ongoing work has no minimum term. It is bought as a monthly bank of hours, paid in advance, and you can stop at the end of any month.
 
 ## Common questions
@@ -188,7 +185,7 @@ We measure the result against the baseline taken before the build, and report it
 
 No. Prices exclude VAT, which is added where it applies.
 
-## How to start, or introduce someone
+## How to start
 
 The first step is a free 30-minute call with our CTO. It has three parts, and you can stop after any of them:
 
@@ -197,5 +194,3 @@ The first step is a free 30-minute call with our CTO. It has three parts, and yo
 3. If it would, we suggest the next step: a ready-made agent, an assessment or a fixed-price build.
 
 To book a call, email hello@pathfinder-technologies.io. We reply within 24 hours.
-
-If you are introducing someone, two facts are enough: who they are, and which process costs their team the most time. Send them to the same address with the person copied in, or pass this document on and let them write to us themselves.

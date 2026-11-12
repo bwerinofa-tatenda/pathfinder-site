@@ -2,14 +2,15 @@
 
 ## STATUS
 
-- **STATUS:** written and fact-checked; it waits for the owner (see OPEN).
+- **STATUS:** written, fact-checked, and revised to the owner's first round of changes
+  (2026-11-12); it waits for the owner (see OPEN).
   The owner asked (2026-11-12) for a service offering they can share: their
   friends who help with client acquisition use it to recommend Pathfinder, and it also goes to
   potential clients. Fable plans, writes and orchestrates; Sonnet agents do the mechanical legs.
 - **LAST UPDATED:** 2026-11-12
 - **WHERE:** a Claude doc, "Pathfinder Technologies: service offering",
   https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g (private until the owner shares it). The doc is
-  outside the tree. `briefs/offer-doc-text.md` is a snapshot of its text at revision 30.
+  outside the tree. `briefs/offer-doc-text.md` is a snapshot of its text at revision 39.
 - **PLAN:**
   1. Outline in the doc: nine sections. Done.
   2. Facts (Sonnet): every statement the site makes about the services, prices, guarantee, process
@@ -32,14 +33,15 @@
   - The fact check, `briefs/reports/offer-check.md`, and its fixes, in the doc (revisions 15 to
     30) and in the snapshot (both committed with this file). The report cites the line numbers of
     the revision 13 snapshot: `git show 2bf3885:briefs/offer-doc-text.md`.
+  - The owner's first round of changes (2026-11-12), in the doc (revisions 32 to 39, and the
+    drawing redrawn without the refund check) and in the snapshot. They are listed under DECIDED.
 - **NEXT:** nothing is running and nothing is dispatched. The next step is the owner's: the
   decisions under OPEN. When the owner lists the site changes, plan them in `PLAN.md`.
 - **DECIDED:**
-  - One document that a potential client can read from start to finish. Guidance for the people
-    making introductions is written so a client can read it too.
+  - One document that a potential client can read from start to finish. It carries no guidance
+    for the people making introductions; the owner had that paragraph removed (2026-11-12).
   - Sections: what we do; who it is for; three ways to start; what we build; how an engagement
-    runs (drawn as a flow); prices; what you can hold us to; common questions; how to start or
-    introduce someone.
+    runs (drawn as a flow); prices; what you can hold us to; common questions; how to start.
   - The register follows the site: plain, specific, South African spelling, no figures that the
     site does not carry.
   - The owner chose (2026-11-12) the prices of `briefs/pricing-recommendation.md` for the
@@ -55,17 +57,29 @@
     them. The document includes one as "a ready-made agent", the first of three ways to start,
     and "from R35,000" is labelled as the price of a custom build. Its scope and its price are
     this session's proposal (see OPEN).
-  - Where the site carries two wordings, the document uses: the guarantee as on
-    `src/pages/pricing.astro:49` ("fewer than five opportunities with a positive return, we refund
-    the fee", with the definition of a positive return); the assessment fee "credited in full
+  - Where the site carries two wordings, the document uses: the assessment fee "credited in full
     against your first build with us"; four sectors, as in `src/data/industries.ts`; the
     assessment "usually about a week", with the caveat of `src/data/services.ts:93`.
   - Where the site says something of one service only, the document now says it of that service
     only: personal information is masked where an AI agent is involved, and the list of services
     that process data outside South Africa belongs to integrations.
+  - The owner ruled (2026-11-12) that the assessment guarantee, a refund when fewer than five
+    opportunities have a positive return, goes from the document and from the site, because it
+    is a risk. It is out of the document, and the refund check is out of the drawing.
+  - The owner ruled (2026-11-12) that no programming languages are named, because Pathfinder is
+    language agnostic. The document says "custom code". The site still names them.
+  - The owner ruled (2026-11-12) that the ready-made WhatsApp agent costs R12,000 once-off for
+    the build, plus a monthly maintenance fee that covers the agent's running costs, such as API
+    calls. The owner reported that competitors charge from R7,500 a month.
+  - The owner ruled (2026-11-12) that the last section is "How to start" only.
+  - The site changes the owner has asked for are listed in `PLAN.md` under OPEN.
 - **OPEN (for the owner):**
-  - The ready-made WhatsApp agent: the price (from R12,000 to set up, support from R2,500 a
-    month) is a proposal and was not researched; the scope (answers routine questions from the
+  - The ready-made WhatsApp agent: the monthly maintenance fee, "from R2,500 a month", is this
+    session's figure. The owner set the R12,000 build and asked for the fee without naming an
+    amount. The document says the fee covers the running costs (AI usage and hosting) and
+    monitoring and fixes, and it no longer says that the provider bills WhatsApp's message fees
+    directly. Whose accounts a ready-made agent runs in is open: the document still says "We
+    build in accounts that belong to you". The scope (answers routine questions from the
     client's documents, captures enquiries, books appointments, hands over to a person, logs to
     the CRM or a sheet) is a draft. Whether the site should carry it too.
   - The site's prices now differ from the document's. Changing the site waits for the owner's
@@ -78,11 +92,9 @@
     exclude VAT, clients own the builds, vendors bill subscriptions directly, no minimum term,
     a reply within 24 hours. `briefs/pricing-recommendation.md` line 18 records that the owner
     has not confirmed the VAT statement.
-  - The introduction paragraph at the end of the document (what the person making an
-    introduction sends, and where) has no source on the site. It is this session's draft of a
-    process that is the owner's to set.
   - What counts as an enterprise build, and that a ready-made agent is tested before go-live,
     are also this session's wording.
   - The owner said (2026-11-12) the site is not being updated yet because it needs a few
-    changes, the Enterprise tier with a contact button among them. The rest of that list is
-    still to come.
+    changes, the Enterprise tier with a contact button among them. The list so far
+    (the Enterprise tier, the guarantee out, the programming languages out) is in `PLAN.md`
+    under OPEN.

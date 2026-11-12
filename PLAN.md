@@ -105,9 +105,28 @@
   - Prices: the owner finds the current prices too low. Recommended prices and the competitor
     check behind them are in `briefs/pricing-recommendation.md`, waiting for the owner's figures.
     The site still shows the old prices.
-  - Site changes the owner wants before the prices go in (2026-11-12): a new pricing tier,
-    Enterprise custom builds, with no price and a contact button. The owner said a few more
-    changes are needed and has not listed them yet. Nothing on the site changes until then.
+  - Site changes the owner has asked for (2026-11-12). None is applied: the owner said the list
+    is not complete, and nothing on the site changes until the owner says so. The service
+    offering document already has changes 1 to 3.
+    1. Add a pricing tier, Enterprise custom builds, with no price and a contact button.
+    2. Remove the assessment guarantee (the refund when fewer than five opportunities have a
+       positive return). The owner's reason: it is a risk. Where it stands:
+       `src/components/CtaBand.astro:29` to `:31`, with its `guarantee` prop (passed at
+       `src/pages/index.astro:232` and `src/components/Lander.astro:143`) and its style at `:57`;
+       `src/components/Lander.astro:60` (the lede) and `:131` to `:133` (the block, styled at
+       `:193`); `src/data/services.ts:95` (a FAQ answer); `src/pages/pricing.astro:18`, `:49`
+       and `:87`; `src/pages/terms.astro:17` to `:18` ("Our guarantee").
+    3. Remove the programming languages. The owner's reason: Pathfinder is language agnostic.
+       Where they stand: `src/pages/company/about.astro:16`;
+       `src/pages/company/careers.astro:10` and `:16` (the second is a hiring requirement);
+       `src/pages/index.astro:19` ("Airtable, SQL") and `:24` (the "Code" row). Two blog
+       articles also name languages, as tools of the trade and not as Pathfinder's own:
+       `src/content/blog/what-an-ai-automation-agency-does.md:31` to `:34` and
+       `src/content/blog/make-zapier-or-n8n.md:37` and `:79`. Whether those go is the owner's
+       call.
+    4. Not yet asked for: the ready-made WhatsApp agent (R12,000 once-off and a monthly
+       maintenance fee) is in the document, and the owner has not said whether the site
+       carries it.
   - Paused at the owner's request (2026-11-12): a plan for a new service, automated lead
     generation. Nothing was written for it yet.
   - Email, domain, company registration number, VAT number, physical address, Information
