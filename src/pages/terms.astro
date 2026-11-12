@@ -8,7 +8,11 @@ import { site, placeholder } from '../config';
   lede="The terms that apply when you use this website. Work we do for you is governed by the written agreement we sign with you, not by this page."
 >
   <h2>About us</h2>
-  <p>This website is run by {site.legalName}, registration number <span class:list={[{ placeholder: !site.registrationNumber }]}>{placeholder(site.registrationNumber, 'registration number')}</span>, VAT number <span class:list={[{ placeholder: !site.vatNumber }]}>{placeholder(site.vatNumber, 'VAT number')}</span>, of <span class:list={[{ placeholder: !site.address }]}>{placeholder(site.address, 'business address')}</span>. You can contact us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  {site.showContactDetails ? (
+    <p>This website is run by {site.legalName}, registration number <span class:list={[{ placeholder: !site.registrationNumber }]}>{placeholder(site.registrationNumber, 'registration number')}</span>, VAT number <span class:list={[{ placeholder: !site.vatNumber }]}>{placeholder(site.vatNumber, 'VAT number')}</span>, of <span class:list={[{ placeholder: !site.address }]}>{placeholder(site.address, 'business address')}</span>. You can contact us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  ) : (
+    <p>This website is run by {site.legalName}. You can contact us through our <a href="/contact">contact page</a>.</p>
+  )}
 
   <h2>Information on this site</h2>
   <p>The content on this site is general information about our services. It isn't professional, legal or financial advice for your business. Figures shown in examples and in the ROI calculator are illustrations based on the numbers you enter or on stated assumptions; they are not quotes or promises of a result.</p>

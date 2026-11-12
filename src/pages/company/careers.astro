@@ -68,7 +68,11 @@ const people = [
         <div class="actions">
           <a class="btn btn-primary" href={applyHref}>Email us about a role</a>
         </div>
-        <p class="small">Or write to <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>. We use what you send only to consider you for a role, as set out in our <a class="text-link" href="/privacy">privacy notice</a>.</p>
+        {site.showContactDetails ? (
+          <p class="small">Or write to <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>. We use what you send only to consider you for a role, as set out in our <a class="text-link" href="/privacy">privacy notice</a>.</p>
+        ) : (
+          <p class="small">We use what you send only to consider you for a role, as set out in our <a class="text-link" href="/privacy">privacy notice</a>.</p>
+        )}
       </div>
     </div>
   </section>

@@ -10,7 +10,7 @@
 - **LAST UPDATED:** 2026-11-12
 - **WHERE:** a Claude doc, "Pathfinder Technologies: service offering",
   https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g (private until the owner shares it). The doc is
-  outside the tree. `briefs/offer-doc-text.md` is a snapshot of its text at revision 42.
+  outside the tree. `briefs/offer-doc-text.md` is a snapshot of its text at revision 46.
 - **PLAN:**
   1. Outline in the doc: nine sections. Done.
   2. Facts (Sonnet): every statement the site makes about the services, prices, guarantee, process
@@ -56,7 +56,7 @@
     font returns or a weight and width in use has no face. Layout unchanged.
 - **NEXT:** nothing is running and nothing is dispatched. The PDF is
   `offer/Pathfinder-Technologies-service-offering.pdf`, and `node tools/offer-pdf.cjs` rebuilds
-  it from `offer/service-offering.html`. The PDF is a copy of the doc's text at revision 42: when
+  it from `offer/service-offering.html`. The PDF is a copy of the doc's text at revision 46: when
   the doc changes, update `briefs/offer-doc-text.md` and the HTML together and rebuild. The next
   step is the owner's: the decisions under OPEN.
 - **DECIDED:**

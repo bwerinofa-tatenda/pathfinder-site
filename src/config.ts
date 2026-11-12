@@ -14,6 +14,9 @@ export const site = {
   // "Book a discovery call" button there. Empty sends visitors to /contact.
   bookingUrl: '',
   legalUpdated: '2026-11-03',
+  // The email, company details and Information Officer are not confirmed yet, so the site
+  // hides them. Set to true to show them again; the values above stay as they are.
+  showContactDetails: false,
 };
 
 export const bookingHref = site.bookingUrl || '/contact#book';

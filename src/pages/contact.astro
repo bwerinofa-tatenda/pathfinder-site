@@ -32,11 +32,13 @@ const next = [
         {site.bookingUrl && (
           <div class="actions"><a class="btn btn-primary" href={site.bookingUrl}>Choose a time</a></div>
         )}
-        <div class="direct">
-          <h3>Or email us</h3>
-          <a class="direct-mail" href={`mailto:${site.email}`}>{site.email}</a>
-          <p>We reply within 24 hours.</p>
-        </div>
+        {site.showContactDetails && (
+          <div class="direct">
+            <h3>Or email us</h3>
+            <a class="direct-mail" href={`mailto:${site.email}`}>{site.email}</a>
+            <p>We reply within 24 hours.</p>
+          </div>
+        )}
       </div>
 
       <form class="card request" action={`mailto:${site.email}`} method="post" enctype="text/plain" data-mailto={site.email}>

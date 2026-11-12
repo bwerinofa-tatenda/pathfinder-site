@@ -26,11 +26,13 @@ const cols = [
     ],
   },
 ];
-const facts = [
-  site.registrationNumber && `Reg. no. ${site.registrationNumber}`,
-  site.vatNumber && `VAT no. ${site.vatNumber}`,
-  site.address,
-].filter(Boolean);
+const facts = site.showContactDetails
+  ? [
+      site.registrationNumber && `Reg. no. ${site.registrationNumber}`,
+      site.vatNumber && `VAT no. ${site.vatNumber}`,
+      site.address,
+    ].filter(Boolean)
+  : [];
 ---
 <footer class="footer is-ink">
   <div class="wrap">
@@ -38,7 +40,9 @@ const facts = [
       <div class="footer-brand">
         <Logo />
         <p>AI agents, automation and integrations for South African businesses.</p>
-        <a class="text-link footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
+        {site.showContactDetails && (
+          <a class="text-link footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
+        )}
       </div>
       <div class="footer-cols">
         {cols.map((c) => (

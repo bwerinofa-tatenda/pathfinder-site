@@ -61,13 +61,29 @@
     43 pages; link check, 43 pages, 2939 internal references, 0 broken; the brief's greps over `src` and over `dist` (the only hits
     left are the ROI calculator's hourly rate and the example roadmap's deal value, which are
     illustrations). Not run: the overflow check and `check-motion.cjs`, which need a server.
+  - `f53bf3e` the owner's answers of 2026-11-12: the language names the blog did not need are
+    out (`how-to-choose-an-ai-automation-partner.md`, the tools table of
+    `what-an-ai-automation-agency-does.md`); `make-zapier-or-n8n.md` keeps "JavaScript and
+    Python", because it describes what n8n's Code node accepts. The Enterprise card's wording
+    is accepted.
+  - S2, committed with this entry (brief `briefs/s2-mute-contact.md` at `f128bcb`, report
+    `briefs/reports/s2.md`): the contact details are muted behind `site.showContactDetails`
+    (`false`) in `src/config.ts`, with every value kept and the full markup in each true branch:
+    the footer email and company facts, the contact page's "Or email us", the careers
+    "Or write to", and the email and placeholders on the privacy, terms and cookies pages, which
+    point to `/contact` instead. The contact form and the careers button still open an email to
+    `site.email`. Build 43 pages; link check 0 broken; the built pages carry the address only in
+    those two places and no `[...]` placeholder.
+  - Same commit: the offering states the assessment and the revenue engine audit as "from"
+    prices (doc revision 46, snapshot, `offer/service-offering.html`, PDF rebuilt: `TEXT
+    174/174`, `PAGES 8`; page 3 checked by eye).
   - `3ed0011` and its revert `83c6d4f` cancel out: a stale scratch script ran in place of the
     log update and rewrote part of `briefs/offer-plan.md`; the revert restored the file.
-- **NEXT:** S2 dispatched (general-purpose, Sonnet 5.5, high): brief `briefs/s2-mute-contact.md`, report `briefs/reports/s2.md`, reads the tree at the commit that adds the brief, scope the files the brief names; check with `git status --short`. It mutes the contact details behind `site.showContactDetails` in `src/config.ts`, values kept: footer and contact-page email, careers "Or write to", the legal-page email and placeholders; keep the contact form and careers button working. Then bring `briefs/offer-doc-text.md` and `offer/service-offering.html` to doc revision 45 ("from" on the assessment and the revenue audit) and run `node tools/offer-pdf.cjs`. Earlier: nothing is dispatched and no agent of this step is running. The owner asked for a
-  pause before any deploy, so the site work stops here. To deploy to Vercel the owner says
-  preview or production and approves `npx vercel@latest login` in the browser: the CLI on this
-  machine is logged out, and the folder has no `.vercel` link and no git remote. `master` is
-  untouched.
+- **NEXT:** nothing is dispatched and no agent is running (`git status --short` is empty). The
+  owner asked for a pause before any deploy, so the site work stops here. To deploy to Vercel the
+  owner says preview or production and approves `npx vercel@latest login` in the browser: the
+  CLI on this machine is logged out, and the folder has no `.vercel` link and no git remote.
+  `master` is untouched.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this

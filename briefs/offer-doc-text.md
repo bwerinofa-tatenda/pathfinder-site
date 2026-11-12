@@ -1,7 +1,7 @@
 # Text of the service offering document (snapshot)
 
 Snapshot of the Claude doc "Pathfinder Technologies: service offering"
-(https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g) at its revision 42, 2026-11-12. The doc is the
+(https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g) at its revision 46, 2026-11-12. The doc is the
 original; this file exists so the text can be checked and so the repo holds a record of it.
 The fact check (`briefs/reports/offer-check.md`) cites line numbers of the revision 13 snapshot,
 which `git show 2bf3885:briefs/offer-doc-text.md` prints.
@@ -64,7 +64,7 @@ For a business that knows automation could help and needs to know where to start
 - your baseline: today's volumes, hours and error rates, so the return can be measured after launch
 - a POPIA and security review of where personal information flows and the safeguards each build will need
 
-The fee is R15,000, fixed, and it is credited in full against your first build with us. The report is yours whether or not we do the build.
+The fee is from R15,000 and is credited in full against your first build with us. The report is yours whether or not we do the build.
 
 ### Straight to a build
 
@@ -120,11 +120,11 @@ Every price is fixed before work starts, and the scope, price and timeline of a 
 
 | Service | Price | What you get |
 | --- | --- | --- |
-| AI Readiness Assessment | R15,000 | Workshops with the people who do the work, a Rand value and payback time for every opportunity, and a roadmap ranked by return, usually in about a week. The fee is credited in full against your first build. |
+| AI Readiness Assessment | from R15,000 | Workshops with the people who do the work, a Rand value and payback time for every opportunity, and a roadmap ranked by return, usually in about a week. The fee is credited in full against your first build. |
 | Ready-made WhatsApp agent | R12,000 once-off, then R3,000 a month | Set-up of an agent that answers routine questions from your own documents, captures enquiries, books appointments and hands over to a person. Scope and price are set in advance, so no assessment is needed. The monthly maintenance fee covers the running costs, such as AI usage and hosting, and our monitoring and fixes. |
 | Custom build | from R35,000 | One piece of work, taken from where it starts to where it should end, with scope, price and timeline fixed in writing. You pay in stages as each part goes live, and we measure the result against a baseline taken first. |
 | Enterprise custom build | On request | For work that spans several teams, systems or sites. We scope it with you and quote a fixed price in writing. Contact us to start. |
-| Revenue engine audit | R12,000 | A week reviewing six areas of how you win and keep revenue, with the places where deals stall ranked by size. The fee is credited against the 90-day plan. |
+| Revenue engine audit | from R12,000 | A week reviewing six areas of how you win and keep revenue, with the places where deals stall ranked by size. The fee is credited against the 90-day plan. |
 | Fractional AI lead | from R15,000 a month | A senior AI lead for the hours you need each month: your AI roadmap, a monthly review of what each build returns, build time, and monitoring and fixes for everything live. |
 | Support only | from R2,500 a month | Monitoring and fixes for a build that is already live. |
 
