@@ -63,7 +63,7 @@
     illustrations). Not run: the overflow check and `check-motion.cjs`, which need a server.
   - `3ed0011` and its revert `83c6d4f` cancel out: a stale scratch script ran in place of the
     log update and rewrote part of `briefs/offer-plan.md`; the revert restored the file.
-- **NEXT:** nothing is dispatched and no agent of this step is running. The owner asked for a
+- **NEXT:** (2026-11-12, owner) mute the contact details behind a config flag in `src/config.ts`, values kept: footer and contact-page email, careers "Or write to", the legal-page email and placeholders; keep the contact form and careers button working. Then bring `briefs/offer-doc-text.md` and `offer/service-offering.html` to doc revision 45 ("from" on the assessment and the revenue audit) and run `node tools/offer-pdf.cjs`. Earlier: nothing is dispatched and no agent of this step is running. The owner asked for a
   pause before any deploy, so the site work stops here. To deploy to Vercel the owner says
   preview or production and approves `npx vercel@latest login` in the browser: the CLI on this
   machine is logged out, and the folder has no `.vercel` link and no git remote. `master` is

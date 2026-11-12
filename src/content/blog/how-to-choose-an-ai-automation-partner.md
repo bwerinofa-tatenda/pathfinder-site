@@ -10,7 +10,7 @@ Many automation projects go wrong before anything is built, when the partner is 
 
 ## Start from the problem, not the tool
 
-A partner who opens with a tool is selling a tool. A partner who opens with questions about your process is trying to understand the work. The same problem can be solved with a Make scenario, a small Python service or a change to how your team uses software you already own. The right answer depends on volume, exception rate, the systems you have and who will maintain the result.
+A partner who opens with a tool is selling a tool. A partner who opens with questions about your process is trying to understand the work. The same problem can be solved with a Make scenario, a small custom service or a change to how your team uses software you already own. The right answer depends on volume, exception rate, the systems you have and who will maintain the result.
 
 Before you discuss platforms, write the problem in one paragraph: what happens today, how often, how long it takes, what goes wrong and what it costs. Then ask the partner to repeat it back, including what they think is out of scope. If they cannot, they are already thinking about the build.
 

@@ -28,10 +28,10 @@ The distinction matters because each kind fails differently. A broken rule usual
 | --- | --- | --- |
 | Workflow automation | Send an enquiry to the right person, create a task and request approval | Make, n8n, Zapier |
 | System integration | Keep contacts, deals and invoices in step between the CRM and accounting | Make, n8n, Pipedrive, HubSpot |
-| AI agent | Read incoming email, classify the request and draft a reply for review | Model APIs, n8n, Make, Python |
-| Document processing | Pull line items and totals from supplier invoices into a sheet | OCR tools, model APIs, Python, Airtable |
-| Dashboard and reporting | Build a daily operations summary from several systems | Looker Studio, Power BI, Airtable, SQL |
-| Custom tool | Build a small internal app for a process no product covers | Python, C#, SQL |
+| AI agent | Read incoming email, classify the request and draft a reply for review | Model APIs, n8n, Make |
+| Document processing | Pull line items and totals from supplier invoices into a sheet | OCR tools, model APIs, Airtable |
+| Dashboard and reporting | Build a daily operations summary from several systems | Looker Studio, Power BI, Airtable |
+| Custom tool | Build a small internal app for a process no product covers | Custom code |
 
 A single job often uses three rows at once: a model reads the document, a workflow applies the approval rules, and an integration writes the result into the accounting system. So the useful question is which part of the process needs judgement, which part needs a rule, and which part needs a connection.
 
