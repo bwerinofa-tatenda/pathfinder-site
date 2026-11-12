@@ -35,8 +35,17 @@
     the revision 13 snapshot: `git show 2bf3885:briefs/offer-doc-text.md`.
   - The owner's first round of changes (2026-11-12), in the doc (revisions 32 to 41, and the
     drawing redrawn without the refund check) and in the snapshot. They are listed under DECIDED.
-- **NEXT:** nothing is running and nothing is dispatched. The next step is the owner's: the
-  decisions under OPEN. When the owner lists the site changes, plan them in `PLAN.md`.
+- **NEXT:** the PDF agent is dispatched (general-purpose, Sonnet 5.5, high effort). The owner
+  asked (2026-11-12) for the offering as a document and chose a branded PDF. Brief
+  `briefs/offer-pdf-brief.md`; report `briefs/reports/offer-pdf.md`; it reads the tree at the
+  commit that adds the brief (`git log -1 --format=%h -- briefs/offer-pdf-brief.md`). Scope: it
+  writes `offer/service-offering.html`, `tools/offer-pdf.cjs`,
+  `offer/Pathfinder-Technologies-service-offering.pdf` and its report, from the text of
+  `briefs/offer-doc-text.md` (revision 41) and the design system in `DESIGN.md`; no wording
+  changes, no servers, no git writes. What it left behind: `git status --short` should list only
+  `offer/`, `tools/offer-pdf.cjs` and the report. When it returns: run
+  `node tools/offer-pdf.cjs` (it must print `TEXT n/n`), look at every page of the PDF, fix or
+  send back, commit, hand the PDF to the owner.
 - **DECIDED:**
   - One document that a potential client can read from start to finish. It carries no guidance
     for the people making introductions; the owner had that paragraph removed (2026-11-12).
@@ -74,6 +83,12 @@
     maintenance fee at R3,000 a month.
   - The owner ruled (2026-11-12) that the last section is "How to start" only.
   - The site changes the owner has asked for are listed in `PLAN.md` under OPEN.
+  - The owner chose (2026-11-12) a branded PDF as the shareable form of the offering. Design
+    calls taken by this session: A4, the survey-map system of `DESIGN.md`, an ink cover over the
+    `cta` plate titled "Service offering." and dated November 2026, the heading of each section in
+    a left rail, the routes table and the three steps of the call under route lines, the drawing
+    redrawn in the site palette. The HTML is written by hand from the snapshot, and the build
+    script checks that every unit of the snapshot is in it.
 - **OPEN (for the owner):**
   - The ready-made WhatsApp agent: the price is the owner's (R12,000 once-off, then R3,000 a
     month for maintenance). The document says the fee covers the running costs (AI usage and hosting) and
