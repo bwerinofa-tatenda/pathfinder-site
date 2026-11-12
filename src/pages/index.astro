@@ -16,12 +16,11 @@ const posts = (await getPosts('article')).slice(0, 8);
 
 const stack = [
   { term: 'Automation', tools: 'Make, n8n, Zapier' },
-  { term: 'Data', tools: 'Airtable, SQL' },
+  { term: 'Data', tools: 'Airtable' },
   { term: 'CRM and sales', tools: 'Pipedrive, HubSpot' },
   { term: 'Finance', tools: 'Xero, Sage' },
   { term: 'Workplace', tools: 'Microsoft 365, Google Workspace, Slack' },
   { term: 'Messaging', tools: 'WhatsApp Business' },
-  { term: 'Code', tools: 'Python, C#' },
 ];
 
 const capabilities = [
@@ -229,7 +228,7 @@ const principles = [
     </div>
   </section>
 
-  <CtaBand guarantee={false} />
+  <CtaBand />
 </Base>
 
 <style>

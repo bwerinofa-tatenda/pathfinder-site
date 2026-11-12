@@ -5,13 +5,11 @@ import { bookingHref } from '../config';
 interface Props {
   title?: string;
   body?: string;
-  guarantee?: boolean;
   secondary?: { href: string; label: string } | null;
 }
 const {
   title = 'Tell us where the work gets stuck',
   body = 'The first call is free and it’s with our CTO. You’ll hear where we’d start, and whether automation is worth it for a business your size.',
-  guarantee = true,
   secondary = { href: '/pricing', label: 'See pricing' },
 } = Astro.props;
 ---
@@ -26,11 +24,6 @@ const {
         <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
         {secondary && <a class="btn btn-secondary" href={secondary.href}>{secondary.label}</a>}
       </div>
-      {guarantee && (
-        <p class="cta-guarantee">
-          If the AI Readiness Assessment finds fewer than five automation opportunities that pay for themselves, we refund the fee.
-        </p>
-      )}
     </div>
   </div>
 </section>
@@ -54,14 +47,6 @@ const {
   .cta-copy { display: grid; gap: 24px; justify-items: start; max-width: 640px; }
   .cta-copy h2 { font-size: var(--fs-h1); line-height: 1; max-width: 14ch; }
   .cta-copy .actions { margin-top: 8px; }
-  .cta-guarantee {
-    max-width: 52ch;
-    margin-top: 8px;
-    padding-top: 24px;
-    border-top: 1px solid var(--rule);
-    color: var(--fg-muted);
-    font-size: var(--fs-sm);
-  }
   @media (max-width: 719px) {
     .cta-shade { background: rgba(10, 28, 46, 0.82); }
   }

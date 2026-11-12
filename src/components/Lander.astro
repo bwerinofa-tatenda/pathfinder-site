@@ -22,8 +22,8 @@ const { title, description, h1, thing, intro, plate } = Astro.props;
 
 const facts = [
   { value: 'About a week', label: 'from kick-off to roadmap' },
-  { value: 'From R5,000', label: 'fixed fee, agreed before we start' },
-  { value: 'Five or more', label: 'opportunities with a positive return, or your fee back' },
+  { value: 'From R15,000', label: 'fixed fee, agreed before we start' },
+  { value: 'Credited in full', label: 'against your first build with us' },
 ];
 
 const benefits = [
@@ -42,7 +42,7 @@ const deliverables = [
 ];
 
 const faq: QA[] = [
-  { q: 'How much does it cost?', a: 'From R5,000, as a fixed fee agreed before we start, excluding VAT where it applies. The fee is credited in full against your first build with us.' },
+  { q: 'How much does it cost?', a: 'From R15,000, as a fixed fee agreed before we start, excluding VAT where it applies. The fee is credited in full against your first build with us.' },
   { q: 'What if we’re not ready?', a: 'Then the audit will say so, and tell you what to fix first. You don’t have to go any further with us.' },
   { q: 'How long does it take?', a: 'About a week from kick-off to the written roadmap.' },
   { q: 'Do you build it too?', a: 'Yes, if you want us to. Each build in the roadmap is scoped well enough that you could get it priced by us or by anyone else.' },
@@ -57,7 +57,7 @@ const faq: QA[] = [
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>{h1}</h1>
-        <p class="lede">A costed roadmap in about a week, for a fixed fee from R5,000. If we can’t find at least five opportunities that pay for themselves, we refund the fee.</p>
+        <p class="lede">A costed roadmap in about a week, for a fixed fee from R15,000, credited in full against your first build with us.</p>
         <div class="actions">
           <a class="btn btn-primary" href={bookingHref}>Book a discovery call</a>
           <a class="btn btn-secondary" href="#what-you-get">What you get</a>
@@ -128,10 +128,6 @@ const faq: QA[] = [
     <div class="wrap split">
       <div class="section-head">
         <h2>Questions before you book</h2>
-        <div class="guarantee">
-          <h3>The guarantee</h3>
-          <p>If the audit doesn’t find at least five automation opportunities with a positive return, each with a documented ROI estimate, we refund the fee.</p>
-        </div>
       </div>
       <Faq items={faq} />
     </div>
@@ -140,7 +136,6 @@ const faq: QA[] = [
   <CtaBand
     title="Talk it through with our CTO"
     body={`Thirty minutes, free. By the end you’ll know whether an ${thing} audit is worth doing for your business.`}
-    guarantee={false}
     secondary={null}
   />
 </Base>
@@ -190,6 +185,4 @@ const faq: QA[] = [
   .facts div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--rule); }
   .facts dt { font-weight: 500; white-space: nowrap; }
   .facts dd { margin: 0; color: var(--fg-muted); font-size: var(--fs-sm); text-align: right; }
-  .guarantee { margin-top: 32px; display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--rule-strong); }
-  .guarantee p { color: var(--fg); }
 </style>

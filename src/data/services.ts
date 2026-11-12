@@ -25,11 +25,11 @@ export const serviceList: Service[] = [
     slug: 'ai-readiness-assessment',
     title: 'AI Readiness Assessment',
     description:
-      'A fixed-fee assessment that shows where AI and automation will save your business the most time and money, with an ROI estimate for every opportunity. From R5,000, credited against your build.',
+      'A fixed-fee assessment that shows where AI and automation will save your business the most time and money, with an ROI estimate for every opportunity. From R15,000, credited against your build.',
     h1: 'AI Readiness Assessment',
     lede:
       'In about a week we find where AI and automation would save your business time and money, put a Rand value on each opportunity, and rank them so you know what to build first.',
-    price: { from: 'R5,000', note: 'Fixed fee, credited in full against your first build.' },
+    price: { from: 'R15,000', note: 'Fixed fee, credited in full against your first build.' },
     problem: {
       title: 'Most wasted automation spend starts in the wrong place',
       intro:
@@ -92,7 +92,6 @@ export const serviceList: Service[] = [
     faq: [
       { q: 'How long does it take?', a: 'Usually about a week from kick-off to the written report. It takes longer if many teams or processes are in scope.' },
       { q: 'What do you need from us?', a: 'A sponsor who can make decisions, a few hours with the people who do the work, read-only access to the main systems, and a handful of real examples.' },
-      { q: 'How does the guarantee work?', a: 'If the assessment finds fewer than five opportunities with a positive return, meaning the measurable gain outweighs the cost to build and run it, we refund your fee.' },
       { q: 'Do we have to use you for the build?', a: 'No. The report is yours, and each scope in it is written so any competent builder can price it.' },
     ],
     closing: {
@@ -108,7 +107,7 @@ export const serviceList: Service[] = [
     h1: 'AI agents',
     lede:
       'An AI agent takes on work that needs a little judgement: reading emails and documents, answering customers and updating your systems, at any hour. Your team handles more volume with the same headcount, and a person approves anything that matters.',
-    price: { from: 'R10,000', note: 'Fixed-price builds, scoped before we start.' },
+    price: { from: 'R35,000', note: 'Fixed-price builds, scoped before we start.' },
     problem: {
       title: 'Where ordinary automation stops',
       intro:
@@ -192,7 +191,7 @@ export const serviceList: Service[] = [
     h1: 'Operational automation',
     lede:
       'We automate the internal work that slows a growing team down: approvals, onboarding, supplier invoices and month-end reporting. You take on more work without adding people to the back office.',
-    price: { from: 'R10,000', note: 'Fixed-price builds, paid in milestones.' },
+    price: { from: 'R35,000', note: 'Fixed-price builds, paid in milestones.' },
     problem: {
       title: 'What running operations by hand costs',
       intro:
@@ -274,7 +273,7 @@ export const serviceList: Service[] = [
     h1: 'System and data integration',
     lede:
       'We connect your CRM, accounting package and spreadsheets so information is typed in once, the reports agree with each other, and decisions rest on current numbers.',
-    price: { from: 'R10,000', note: 'Fixed-price builds, scoped before we start.' },
+    price: { from: 'R35,000', note: 'Fixed-price builds, scoped before we start.' },
     problem: {
       title: 'What disconnected systems cost you',
       intro:
@@ -358,7 +357,7 @@ export const serviceList: Service[] = [
     h1: 'Secure AI implementation',
     lede:
       'Your staff are probably using AI already. We write the policy, set up the safeguards and add human checks where they matter, so they can keep using it within POPIA.',
-    price: { from: 'R10,000', note: 'Fixed-price builds, scoped before we start.' },
+    price: { from: 'R35,000', note: 'Fixed-price builds, scoped before we start.' },
     problem: {
       title: 'The cost of getting AI wrong',
       intro:
@@ -432,7 +431,7 @@ export const serviceList: Service[] = [
     h1: 'Sales and marketing automation',
     lede:
       'We automate lead follow-up, CRM updates and campaigns in Pipedrive or HubSpot. Every enquiry gets a reply within minutes and every quote is followed up on schedule, so your salespeople spend more of the day selling.',
-    price: { from: 'R10,000', note: 'Fixed-price builds, scoped before we start.' },
+    price: { from: 'R35,000', note: 'Fixed-price builds, scoped before we start.' },
     problem: {
       title: 'Where your revenue leaks',
       intro:
@@ -502,11 +501,11 @@ export const serviceList: Service[] = [
     slug: 'revenue-operations',
     title: 'Revenue Operations',
     description:
-      'Revenue operations for growing B2B businesses: a revenue engine audit from R3,000, a 90-day plan and fractional RevOps leadership, for growth you can forecast. South Africa.',
+      'Revenue operations for growing B2B businesses: a revenue engine audit from R12,000, a 90-day plan and fractional RevOps leadership, for growth you can forecast. South Africa.',
     h1: 'Revenue operations for growing businesses',
     lede:
       'You have a sales team, a CRM and a growth target. What you probably don’t have is someone who owns how they fit together. We build the revenue engine behind your number, so growth stops depending on the founder closing every deal.',
-    price: { from: 'R3,000', note: 'Revenue engine audit. Fixed fee, credited against the next step.' },
+    price: { from: 'R12,000', note: 'Revenue engine audit. Fixed fee, credited against the next step.' },
     problem: {
       title: 'Why growth stalls at the sales engine',
       intro:
@@ -580,7 +579,7 @@ export const serviceList: Service[] = [
       { q: 'What is fractional RevOps?', a: 'A senior revenue operations lead working part-time in your business on a monthly retainer. It suits companies that need the expertise before they can justify a full-time hire.' },
       { q: 'How is revenue operations different from sales operations?', a: 'Sales operations supports the sales team. Revenue operations covers the whole path to revenue, including marketing, sales, customer success and the data between them.' },
       { q: 'Do you work with HubSpot and Pipedrive?', a: 'Yes. We are Pipedrive certified and build in HubSpot too. We can also work with the CRM your team already uses.' },
-      { q: 'What does it cost?', a: 'The revenue engine audit starts from R3,000. The 90-day plan and fractional support are scoped after the audit, and the audit fee is credited against them.' },
+      { q: 'What does it cost?', a: 'The revenue engine audit starts from R12,000. The 90-day plan and fractional support are scoped after the audit, and the audit fee is credited against them.' },
       { q: 'How quickly will we see results?', a: 'The audit gives you a clear picture within a week. Quick fixes such as lead routing and reporting usually land in the first month of the plan; bigger structural changes take longer.' },
     ],
     closing: {

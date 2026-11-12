@@ -9,17 +9,16 @@ import { bookingHref } from '../config';
 const plans = [
   {
     name: 'AI Readiness Assessment',
-    price: 'R5,000',
+    price: 'R15,000',
     unit: '',
     for: 'For owners who suspect automation would save money and want to know where before they spend on it.',
     items: ['Workshops with the people who do the work', 'A Rand value and payback time for every opportunity', 'A roadmap ranked by return, in about a week', 'Credited in full against your first build'],
     link: { href: '/services/ai-readiness-assessment', label: 'See the assessment' },
     featured: true,
-    guarantee: true,
   },
   {
     name: 'Design, build and deploy',
-    price: 'R10,000',
+    price: 'R35,000',
     unit: '',
     for: 'For when you already know which process is costing you.',
     items: ['Scope, price and timeline fixed in writing before we start', 'Paid in stages as each part goes live', 'Measured against a baseline we take first'],
@@ -27,7 +26,7 @@ const plans = [
   },
   {
     name: 'Revenue engine audit',
-    price: 'R3,000',
+    price: 'R12,000',
     unit: '',
     for: 'For B2B sales teams who don’t trust their forecast.',
     items: ['A week reviewing six areas of how you win and keep revenue', 'Where deals stall and revenue leaks, ranked by size', 'Credited against the 90-day plan'],
@@ -35,41 +34,40 @@ const plans = [
   },
   {
     name: 'Fractional AI lead',
-    price: 'R2,000',
+    price: 'R15,000',
     unit: 'a month',
     for: 'A senior AI lead for the hours you need each month.',
     items: ['Your AI roadmap and the rules for using AI safely', 'A monthly review of what each build returns', 'Build time every month', 'Monitoring and fixes for everything live', 'Changes when your business changes'],
-    note: 'Support on its own, for monitoring and fixes on a live build, starts from R250 a month.',
+    note: 'Support on its own, for monitoring and fixes on a live build, starts from R2,500 a month.',
   },
 ];
 
 const faq = {
   start: [
     { q: 'Do we need an assessment before a build?', a: 'No. If you already know which process you want automated, we can scope and price the build straight away. The assessment is for teams that know automation could help but need to know where to start. Its fee is credited against any build we deliver for you.' },
-    { q: 'How does the guarantee work?', a: 'If the assessment does not identify at least five automation opportunities with a positive return, we refund the fee. An opportunity has a positive return when its measurable gain, such as time saved, less rework or faster cash collection, is greater than the cost of building and running it.' },
     { q: 'What happens after the assessment?', a: 'You get a ranked list of opportunities and a recommended roadmap. If you go ahead, we agree the scope, price and success measure for the build before any work starts.' },
     { q: 'Where do you work?', a: 'Anywhere in South Africa. Most of the work is done remotely, and workshops can be run on site by arrangement.' },
   ],
   builds: [
-    { q: 'How is a build priced and paid for?', a: 'Every build has a fixed scope and a fixed price, agreed in writing before we start, from R10,000. The price depends on the processes involved and the systems we connect. You pay in stages tied to delivery milestones.' },
+    { q: 'How is a build priced and paid for?', a: 'Every build has a fixed scope and a fixed price, agreed in writing before we start, from R35,000. The price depends on the processes involved and the systems we connect. You pay in stages tied to delivery milestones.' },
     { q: 'Do we need particular software?', a: 'Not usually. We work with what you already have and only suggest a new tool when what you have can’t do the job. Where a tool has a subscription, the vendor bills you for it directly, in your name.' },
     { q: 'Who owns what you build?', a: 'You do. We build in accounts that belong to you and document everything, so another developer could take it over.' },
     { q: 'How do you measure success?', a: 'Against measures agreed before the build, such as hours saved, error rates, cycle times or response times. We take a baseline first so the change can be checked.' },
     { q: 'Do your prices include VAT?', a: 'Prices on this page exclude VAT, which is added where it applies.' },
   ],
   ongoing: [
-    { q: 'What does the fractional AI lead include?', a: 'A senior lead who owns your AI roadmap and governance, a monthly review, build time each month, and support for everything we have built: monitoring, fixes, exception handling and changes. It starts from R2,000 a month. If you only need a live build kept running, support starts from R250 a month.' },
+    { q: 'What does the fractional AI lead include?', a: 'A senior lead who owns your AI roadmap and governance, a monthly review, build time each month, and support for everything we have built: monitoring, fixes, exception handling and changes. It starts from R15,000 a month. If you only need a live build kept running, support starts from R2,500 a month.' },
     { q: 'Is there a minimum term?', a: 'No. Ongoing work is bought as a monthly bank of hours, paid in advance, and you can stop at the end of any month.' },
   ],
 };
 ---
 <Base
   title="Pricing"
-  description="Fixed prices in Rand, agreed before we start. AI Readiness Assessment from R5,000, builds from R10,000, revenue engine audit from R3,000 and a fractional AI lead from R2,000 a month."
+  description="Fixed prices in Rand, agreed before we start. AI Readiness Assessment from R15,000, builds from R35,000, revenue engine audit from R12,000 and a fractional AI lead from R15,000 a month."
 >
   <PageHero
     title="Prices in Rand, fixed before any work starts."
-    lede="The assessment starts at R5,000 and is credited in full against your first build. If you already know what you want automated, we can price the build straight away, from R10,000."
+    lede="The assessment starts at R15,000 and is credited in full against your first build. If you already know what you want automated, we can price the build straight away, from R35,000."
     secondary={null}
     note="The first call is free and takes 30 minutes."
   />
@@ -84,7 +82,6 @@ const faq = {
             <p class="plan-for">{p.for}</p>
             <ul class="ticks">{p.items.map((i) => <li>{i}</li>)}</ul>
             <div class="plan-foot">
-              {p.guarantee && <p class="plan-note"><strong>If we find fewer than five opportunities with a positive return, we refund the fee.</strong></p>}
               {p.note && <p class="plan-note">{p.note}</p>}
               <a class:list={['btn', p.featured ? 'btn-primary' : 'btn-secondary']} href={bookingHref}>Book a discovery call</a>
               {p.link && <a class="text-link" href={p.link.href}>{p.link.label}</a>}
@@ -92,6 +89,13 @@ const faq = {
           </article>
         ))}
       </div>
+      <article class="card plan-enterprise">
+        <div class="plan-enterprise-copy">
+          <h2 class="plan-name">Enterprise custom builds</h2>
+          <p class="plan-for">For work that spans several teams, systems or sites. We scope it with you and quote a fixed price in writing.</p>
+        </div>
+        <a class="btn btn-secondary" href="/contact">Contact us</a>
+      </article>
       <p class="plans-note">Prices exclude VAT, which is added where it applies. Software subscriptions are billed to you directly by the vendor.</p>
     </div>
   </section>
@@ -146,6 +150,9 @@ const faq = {
   .plan-foot { display: grid; gap: 14px; margin-top: auto; padding-top: 8px; justify-items: start; }
   .plan-foot .btn { width: 100%; }
   .plan-note { font-size: var(--fs-label); color: var(--fg-muted); }
-  .plan-note strong { color: var(--fg); font-weight: 600; }
+  /* The tier without a price: one wide card under the four plans. */
+  .plan-enterprise { margin-top: 16px; padding: 28px; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+  .plan-enterprise-copy { display: grid; gap: 10px; max-width: 62ch; }
+  .plan-enterprise .plan-name { min-height: 0; }
   .plans-note { margin-top: 24px; font-size: var(--fs-sm); color: var(--fg-muted); }
 </style>
