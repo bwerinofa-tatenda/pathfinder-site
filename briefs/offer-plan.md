@@ -2,8 +2,8 @@
 
 ## STATUS
 
-- **STATUS:** written, fact-checked, and revised to the owner's first round of changes
-  (2026-11-12); it waits for the owner (see OPEN).
+- **STATUS:** written, fact-checked, revised to the owner's first round of changes
+  (2026-11-12), and set as a branded PDF; it waits for the owner (see OPEN).
   The owner asked (2026-11-12) for a service offering they can share: their
   friends who help with client acquisition use it to recommend Pathfinder, and it also goes to
   potential clients. Fable plans, writes and orchestrates; Sonnet agents do the mechanical legs.
@@ -40,17 +40,18 @@
     script prints `TEXT 175/175`. The agent's report is `briefs/reports/offer-pdf.md`. This
     session looked at all 8 pages (rasterised with `pypdfium2` into the scratchpad, because the
     Read tool can't render a PDF on this machine) and found three layout faults, listed in NEXT.
-- **NEXT:** the same PDF agent is resumed for a fix round (Sonnet 5.5, high effort). It reads the
-  tree at the commit that adds `offer/` (`git log -1 --format=%h -- offer/service-offering.html`).
-  Scope, in `offer/service-offering.html` only: (1) the ring at the start of each route-table row
-  on page 4 has the line running through it, so it gets the clean ring of the "How to start"
-  stops; (2) the tools paragraph that closes "What we build" is stranded at the top of page 5 and
-  should end page 4; (3) "What you can hold us to" splits two cells on page 6 and six on page 7,
-  so all eight go on one page, and the document stays at 8 pages. It appends a "Fix round"
-  section to `briefs/reports/offer-pdf.md`. What it left behind: `git status --short` should
-  list only the HTML, the PDF and the report as modified. When it returns: run
-  `node tools/offer-pdf.cjs` (it must print `TEXT 175/175` and `PAGES 8`), rasterise and look at
-  every page, commit, hand the PDF to the owner.
+  - The PDF's fix round (committed with this file). The rings of the routes table are clean, and
+    "What you can hold us to" is whole on page 7, with Prices alone on page 6. The script prints
+    `TEXT 175/175` and `PAGES 8`, and this session looked at the four pages that changed (4, 6, 7
+    and 8; the other four rasterise byte for byte as before). One fault stays: the paragraph that
+    closes "What we build" sits at the top of page 5, because page 4 is 11mm short of holding it
+    and the agent found that tightening the tables split it across the two pages.
+- **NEXT:** nothing is running and nothing is dispatched. The PDF is
+  `offer/Pathfinder-Technologies-service-offering.pdf`, and `node tools/offer-pdf.cjs` rebuilds
+  it from `offer/service-offering.html`. The PDF is a copy of the doc's text at revision 41: when
+  the doc changes, update `briefs/offer-doc-text.md` and the HTML together and rebuild (the script
+  fails if a unit of the snapshot is missing from the page). The next step is the owner's: the
+  decisions under OPEN, which the PDF carries exactly as the doc does.
 - **DECIDED:**
   - One document that a potential client can read from start to finish. It carries no guidance
     for the people making introductions; the owner had that paragraph removed (2026-11-12).

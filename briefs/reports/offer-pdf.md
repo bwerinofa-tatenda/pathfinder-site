@@ -68,3 +68,44 @@ The cover counts as page 1, so the first inner page is numbered 2.
 - The rings of the route table are small (9px) and, with the line through them, read as hollow dots;
   that matches the site.
 - I did not run the script against a deliberately broken page to see `TEXT` fall below the total.
+
+## Fix round
+
+Script output after the fix round (exit 0):
+
+```
+TEXT 175/175
+PAGES 8
+SIZE 3264 KB offer\Pathfinder-Technologies-service-offering.pdf
+```
+
+1. **Route table ring (done).** The start ring and the end dot now have `z-index: 1`, so they paint
+   over the route line. The ring is a clean white-filled ring with an ink border and no line inside
+   it, as the first two stops of "How to start". Checked by zooming on rows 1 to 3 of page 4. The
+   filled dot at the right end is unchanged. (This also supersedes the earlier note that the line
+   crosses the ring.)
+2. **"We build in Make, n8n or Zapier" paragraph (not done, left at the top of page 5).** I took the
+   row padding of both tables on page 4 down in even steps (route table rows 1.7/2.7mm to 1.1/1.8mm,
+   services rows 2.3mm to 1.6mm, space under the tables 4.5mm to 3.5mm). That was enough room for 2
+   of the paragraph's 4 lines, so it split across pages 4 and 5, which is worse. Making room for the
+   other 2 lines (about 11mm) needed more than this, and at 1.1mm the route table was already
+   cramped (each row's text sat right under its line). I put the padding back to the first-pass
+   values, so the paragraph is whole at the top of page 5 again, as before.
+3. **"What you can hold us to" (done).** The section has `break-before: page`, so page 6 holds
+   Prices alone. Its heading has `grid-column: 1 / -1` (class `wide`), so it runs across the full
+   width on one line. The row gap between the cells went from 6mm to 4.5mm. The questions already
+   break between pairs only, never inside one. The document stays at 8 pages and "How to start"
+   stays whole on page 8 with its heading, the three stops and the contact line.
+
+Pages now:
+
+1. Cover.
+2. What we do; Who this is for.
+3. Three ways to start.
+4. What we build: route table and services table (all six rows).
+5. The "We build in Make, n8n or Zapier" paragraph; How an engagement runs (drawing and the
+   paragraph under it).
+6. Prices (table and the two closing paragraphs), alone; about a third of the page is empty.
+7. What you can hold us to (heading and all eight cells); Common questions 1 to 4.
+8. Common questions 5 to 10; How to start (three waypoints and the contact line), ending just above
+   the footer.
