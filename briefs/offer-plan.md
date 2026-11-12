@@ -49,12 +49,17 @@
   - The contact details are out (committed with this file), at the owner's request (2026-11-12):
     the closing line of "How to start" in the doc (revision 42) and in the snapshot, and that line
     and the address on the cover in the PDF. The script prints `TEXT 174/174` and `PAGES 8`.
-- **NEXT:** nothing is running and nothing is dispatched. The PDF is
-  `offer/Pathfinder-Technologies-service-offering.pdf`, and `node tools/offer-pdf.cjs` rebuilds
-  it from `offer/service-offering.html`. The PDF is a copy of the doc's text at revision 42: when
-  the doc changes, update `briefs/offer-doc-text.md` and the HTML together and rebuild (the script
-  fails if a unit of the snapshot is missing from the page). The next step is the owner's: the
-  decisions under OPEN, which the PDF carries exactly as the doc does.
+- **NEXT:** the PDF agent is dispatched (general-purpose, Sonnet 5.5, high effort). The owner
+  asked (2026-11-12) for the offering as a document and chose a branded PDF. Brief
+  `briefs/offer-pdf-brief.md`; report `briefs/reports/offer-pdf.md`; it reads the tree at the
+  commit that adds the brief (`git log -1 --format=%h -- briefs/offer-pdf-brief.md`). Scope: it
+  writes `offer/service-offering.html`, `tools/offer-pdf.cjs`,
+  `offer/Pathfinder-Technologies-service-offering.pdf` and its report, from the text of
+  `briefs/offer-doc-text.md` (revision 41) and the design system in `DESIGN.md`; no wording
+  changes, no servers, no git writes. What it left behind: `git status --short` should list only
+  `offer/`, `tools/offer-pdf.cjs` and the report. When it returns: run
+  `node tools/offer-pdf.cjs` (it must print `TEXT n/n`), look at every page of the PDF, fix or
+  send back, commit, hand the PDF to the owner.
 - **DECIDED:**
   - One document that a potential client can read from start to finish. It carries no guidance
     for the people making introductions; the owner had that paragraph removed (2026-11-12).
@@ -92,6 +97,12 @@
     maintenance fee at R3,000 a month.
   - The owner ruled (2026-11-12) that the last section is "How to start" only.
   - The site changes the owner has asked for are listed in `PLAN.md` under OPEN.
+  - The owner chose (2026-11-12) a branded PDF as the shareable form of the offering. Design
+    calls taken by this session: A4, the survey-map system of `DESIGN.md`, an ink cover over the
+    `cta` plate titled "Service offering." and dated November 2026, the heading of each section in
+    a left rail, the routes table and the three steps of the call under route lines, the drawing
+    redrawn in the site palette. The HTML is written by hand from the snapshot, and the build
+    script checks that every unit of the snapshot is in it.
   - The owner chose (2026-11-12) a branded PDF as the shareable form of the offering. Design
     calls taken by this session: A4, the survey-map system of `DESIGN.md`, an ink cover over the
     `cta` plate titled "Service offering." and dated November 2026, the heading of each section in
