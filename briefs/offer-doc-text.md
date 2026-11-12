@@ -1,7 +1,7 @@
 # Text of the service offering document (snapshot)
 
 Snapshot of the Claude doc "Pathfinder Technologies: service offering"
-(https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g) at its revision 41, 2026-11-12. The doc is the
+(https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g) at its revision 42, 2026-11-12. The doc is the
 original; this file exists so the text can be checked and so the repo holds a record of it.
 The fact check (`briefs/reports/offer-check.md`) cites line numbers of the revision 13 snapshot,
 which `git show 2bf3885:briefs/offer-doc-text.md` prints.
@@ -192,5 +192,3 @@ The first step is a free 30-minute call with our CTO. It has three parts, and yo
 1. You tell us where your business loses the most time and money.
 2. We tell you whether automating it would pay, and roughly what it's worth.
 3. If it would, we suggest the next step: a ready-made agent, an assessment or a fixed-price build.
-
-To book a call, email hello@pathfinder-technologies.io. We reply within 24 hours.

@@ -10,7 +10,7 @@
 - **LAST UPDATED:** 2026-11-12
 - **WHERE:** a Claude doc, "Pathfinder Technologies: service offering",
   https://claude.ai/artifact/Bw34zVjPhDfkgvjEeWGm7g (private until the owner shares it). The doc is
-  outside the tree. `briefs/offer-doc-text.md` is a snapshot of its text at revision 41.
+  outside the tree. `briefs/offer-doc-text.md` is a snapshot of its text at revision 42.
 - **PLAN:**
   1. Outline in the doc: nine sections. Done.
   2. Facts (Sonnet): every statement the site makes about the services, prices, guarantee, process
@@ -46,9 +46,12 @@
     and 8; the other four rasterise byte for byte as before). One fault stays: the paragraph that
     closes "What we build" sits at the top of page 5, because page 4 is 11mm short of holding it
     and the agent found that tightening the tables split it across the two pages.
+  - The contact details are out (committed with this file), at the owner's request (2026-11-12):
+    the closing line of "How to start" in the doc (revision 42) and in the snapshot, and that line
+    and the address on the cover in the PDF. The script prints `TEXT 174/174` and `PAGES 8`.
 - **NEXT:** nothing is running and nothing is dispatched. The PDF is
   `offer/Pathfinder-Technologies-service-offering.pdf`, and `node tools/offer-pdf.cjs` rebuilds
-  it from `offer/service-offering.html`. The PDF is a copy of the doc's text at revision 41: when
+  it from `offer/service-offering.html`. The PDF is a copy of the doc's text at revision 42: when
   the doc changes, update `briefs/offer-doc-text.md` and the HTML together and rebuild (the script
   fails if a unit of the snapshot is missing from the page). The next step is the owner's: the
   decisions under OPEN, which the PDF carries exactly as the doc does.
@@ -95,6 +98,10 @@
     a left rail, the routes table and the three steps of the call under route lines, the drawing
     redrawn in the site palette. The HTML is written by hand from the snapshot, and the build
     script checks that every unit of the snapshot is in it.
+  - The owner ruled (2026-11-12) that the document carries no contact details. The line "To
+    book a call, email hello@pathfinder-technologies.io. We reply within 24 hours." is out of the
+    doc and the PDF, and the address is off the PDF's cover. "Contact us to start" in the
+    Enterprise row stays: it names no address.
 - **OPEN (for the owner):**
   - The ready-made WhatsApp agent: the price is the owner's (R12,000 once-off, then R3,000 a
     month for maintenance). The document says the fee covers the running costs (AI usage and hosting) and
@@ -105,13 +112,12 @@
     the CRM or a sheet) is a draft. Whether the site should carry it too.
   - The site's prices now differ from the document's. Changing the site waits for the owner's
     word.
-  - Contact details: the document gives `hello@pathfinder-technologies.io`, which `PLAN.md` lists
-    as a placeholder, and no booking link, because `bookingUrl` in `src/config.ts` is empty.
+  - The document now tells a reader to book a call and gives no way to do it: no address, no
+    number, no booking link. Whoever passes it on has to supply that.
   - The site's own wording conflicts (guarantee, what the fees are credited against, the list of
     industries on the lander) are listed in section 10 of `briefs/reports/offer-facts.md`.
   - The policy statements the document repeats from the site are still unconfirmed: prices
-    exclude VAT, clients own the builds, vendors bill subscriptions directly, no minimum term,
-    a reply within 24 hours. `briefs/pricing-recommendation.md` line 18 records that the owner
+    exclude VAT, clients own the builds, vendors bill subscriptions directly, no minimum term. `briefs/pricing-recommendation.md` line 18 records that the owner
     has not confirmed the VAT statement.
   - What counts as an enterprise build, and that a ready-made agent is tested before go-live,
     are also this session's wording.
