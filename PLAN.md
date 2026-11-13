@@ -7,7 +7,7 @@
   it should look like a proper technology solutions site; no figures on the home page; copy
   updated where needed; a small specialised project makes the graphics. Fable plans, Sonnet
   implements.
-- **LAST UPDATED:** 2026-11-12
+- **LAST UPDATED:** 2026-11-13
 - **DIRECTION:** `DESIGN.md` is the design system. In short: the site is drawn as a survey map.
   One WebGL engine (`src/visuals/terrain.ts`) draws a contour landscape and finds routes across
   it; the home hero runs it live, and every other image is a still of it (a "plate"), made by the
@@ -79,11 +79,16 @@
     174/174`, `PAGES 8`; page 3 checked by eye).
   - `3ed0011` and its revert `83c6d4f` cancel out: a stale scratch script ran in place of the
     log update and rewrote part of `briefs/offer-plan.md`; the revert restored the file.
-- **NEXT:** nothing is dispatched and no agent is running (`git status --short` is empty). The
-  owner asked for a pause before any deploy, so the site work stops here. To deploy to Vercel the
-  owner says preview or production and approves `npx vercel@latest login` in the browser: the
-  CLI on this machine is logged out, and the folder has no `.vercel` link and no git remote.
-  `master` is untouched.
+  - Deployed 2026-11-13 from `9e6bc5c` with `npx vercel@latest deploy --yes` (CLI 65.15.0, Vercel
+    account `tbwerinofa263-5241`, project `pathfinder-site`, deployment
+    `dpl_GAtg85zSFk9vMaMHWcX5i8MQUvi4`). A preview was intended, but Vercel assigns a project's
+    first deployment to production, so it is public at `https://pathfinder-site-ten.vercel.app`.
+    `/`, `/pricing`, `/contact` and `/company/careers` return 200 and an unknown path 404; the
+    pricing page carries the Enterprise card. The CLI added `.vercel` to `.gitignore`.
+- **NEXT:** nothing is dispatched and no agent is running. The owner decides whether the public
+  `vercel.app` address stays up (to take it down: `npx vercel@latest remove
+  dpl_GAtg85zSFk9vMaMHWcX5i8MQUvi4 --yes`). Later deploys from this folder are previews unless
+  `--prod` is passed. No custom domain is attached. `master` is untouched.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
