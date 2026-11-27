@@ -40,7 +40,7 @@ const facts = site.showContactDetails
       <div class="footer-brand">
         <Logo />
         <p>AI agents, automation and integrations for South African businesses.</p>
-        {site.showContactDetails && (
+        {site.email && (
           <a class="text-link footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
         )}
       </div>

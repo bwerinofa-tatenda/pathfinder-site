@@ -9,9 +9,9 @@ import { site, placeholder } from '../config';
 >
   <h2>About us</h2>
   {site.showContactDetails ? (
-    <p>This website is run by {site.legalName}, registration number <span class:list={[{ placeholder: !site.registrationNumber }]}>{placeholder(site.registrationNumber, 'registration number')}</span>, VAT number <span class:list={[{ placeholder: !site.vatNumber }]}>{placeholder(site.vatNumber, 'VAT number')}</span>, of <span class:list={[{ placeholder: !site.address }]}>{placeholder(site.address, 'business address')}</span>. You can contact us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <p>This website is run by {site.legalName}, registration number <span class:list={[{ placeholder: !site.registrationNumber }]}>{placeholder(site.registrationNumber, 'registration number')}</span>, VAT number <span class:list={[{ placeholder: !site.vatNumber }]}>{placeholder(site.vatNumber, 'VAT number')}</span>, of <span class:list={[{ placeholder: !site.address }]}>{placeholder(site.address, 'business address')}</span>. You can contact us {site.email ? <>at <a href={`mailto:${site.email}`}>{site.email}</a></> : <>through our <a href="/contact">contact page</a></>}.</p>
   ) : (
-    <p>This website is run by {site.legalName}. You can contact us through our <a href="/contact">contact page</a>.</p>
+    <p>This website is run by {site.legalName}. You can contact us {site.email ? <>at <a href={`mailto:${site.email}`}>{site.email}</a></> : <>through our <a href="/contact">contact page</a></>}.</p>
   )}
 
   <h2>Information on this site</h2>

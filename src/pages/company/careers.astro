@@ -3,7 +3,10 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { site } from '../../config';
 
-const applyHref = `mailto:${site.email}?subject=${encodeURIComponent('Careers at Pathfinder Technologies')}`;
+const applyHref = site.email
+  ? `mailto:${site.email}?subject=${encodeURIComponent('Careers at Pathfinder Technologies')}`
+  : '/contact';
+const applyLabel = site.email ? 'Email us about a role' : 'Contact us about a role';
 
 const work = [
   { title: 'Work you can measure', body: 'You’ll work on the processes that slow businesses down, such as invoices, onboarding, CRM and reporting. Every project starts from a measured baseline, so you can see what your work changed.' },
@@ -28,7 +31,7 @@ const people = [
     cta={false}
   >
     <div class="actions">
-      <a class="btn btn-primary" href={applyHref}>Email us about a role</a>
+      <a class="btn btn-primary" href={applyHref}>{applyLabel}</a>
       <a class="btn btn-secondary" href="/company/about">About Pathfinder</a>
     </div>
   </PageHero>
@@ -64,11 +67,11 @@ const people = [
         <h2>Tell us what you've built</h2>
       </div>
       <div class="apply">
-        <p>We don't run a jobs board. Email us a short note about what you've built, a CV or LinkedIn profile, and the kind of work you want to do. We'll get in touch when there's a fit, for a current role or a future one.</p>
+        <p>{site.email ? "We don't run a jobs board. Email us a short note about what you've built, a CV or LinkedIn profile, and the kind of work you want to do. We'll get in touch when there's a fit, for a current role or a future one." : "We don't run a jobs board. Send us a short note through our contact page about what you've built, a CV or LinkedIn profile, and the kind of work you want to do. We'll get in touch when there's a fit, for a current role or a future one."}</p>
         <div class="actions">
-          <a class="btn btn-primary" href={applyHref}>Email us about a role</a>
+          <a class="btn btn-primary" href={applyHref}>{applyLabel}</a>
         </div>
-        {site.showContactDetails ? (
+        {site.email ? (
           <p class="small">Or write to <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>. We use what you send only to consider you for a role, as set out in our <a class="text-link" href="/privacy">privacy notice</a>.</p>
         ) : (
           <p class="small">We use what you send only to consider you for a role, as set out in our <a class="text-link" href="/privacy">privacy notice</a>.</p>

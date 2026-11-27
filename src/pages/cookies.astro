@@ -17,7 +17,7 @@ import { site } from '../config';
   <p>If we add analytics or any other cookie that isn't strictly necessary, we will update this notice first and ask for your consent before setting it.</p>
 
   <h2>Questions</h2>
-  {site.showContactDetails ? (
+  {site.email ? (
     <p>Email <a href={`mailto:${site.email}`}>{site.email}</a>. See also our <a href="/privacy">privacy notice</a>.</p>
   ) : (
     <p>Use our <a href="/contact">contact page</a>. See also our <a href="/privacy">privacy notice</a>.</p>

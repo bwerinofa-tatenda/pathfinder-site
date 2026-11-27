@@ -13,11 +13,10 @@ import { site, placeholder } from '../config';
   ) : (
     <p>{site.legalName} is the responsible party for the personal information described in this notice.</p>
   )}
-  {site.showContactDetails ? (
-    <p>Our Information Officer is <span class:list={[{ placeholder: !site.informationOfficer }]}>{placeholder(site.informationOfficer, 'Information Officer name')}</span>, who can be reached at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-  ) : (
-    <p>You can reach our Information Officer through our <a href="/contact">contact page</a>.</p>
+  {site.showContactDetails && (
+    <p>Our Information Officer is <span class:list={[{ placeholder: !site.informationOfficer }]}>{placeholder(site.informationOfficer, 'Information Officer name')}</span>.</p>
   )}
+  <p>You can reach our Information Officer {site.email ? <>at <a href={`mailto:${site.email}`}>{site.email}</a></> : <>through our <a href="/contact">contact page</a></>}.</p>
 
   <h2>What we collect</h2>
   <ul>
@@ -31,7 +30,7 @@ import { site, placeholder } from '../config';
   <p>We use your information to reply to you, to prepare for and hold a discovery call, to deliver work you have engaged us for, to consider you for a role, and to meet our legal obligations. We process it because you have asked us to, because it is needed for a contract with you, or because we have a legitimate interest in running our business. We don't sell personal information, and we don't use it for direct marketing without your consent.</p>
 
   <h2>Who we share it with</h2>
-  <p>We share personal information only with service providers who help us run the business, such as our email and file-storage providers, and only as far as they need it. Some of these providers store data outside South Africa. Where they do, we use providers bound by laws or agreements that give a level of protection comparable to POPIA, as section 72 of the Act requires.</p>
+  <p>We share personal information only with service providers who help us run the business, such as our email and file-storage providers and the provider that delivers our contact form (Web3Forms), and only as far as they need it. Some of these providers store data outside South Africa. Where they do, we use providers bound by laws or agreements that give a level of protection comparable to POPIA, as section 72 of the Act requires.</p>
 
   <h2>How long we keep it</h2>
   <p>We keep enquiry and call details for up to 12 months after our last contact, unless you become a client. Client records are kept for as long as the engagement lasts and for as long afterwards as tax and other laws require. Applications are kept for up to 12 months so we can consider you for future roles, unless you ask us to delete them sooner.</p>
@@ -40,7 +39,7 @@ import { site, placeholder } from '../config';
   <p>We use access controls, multi-factor authentication, encryption in transit and the principle of least privilege on the systems we use and build. If we have reason to believe your personal information has been accessed without authorisation, we will notify you and the Information Regulator as POPIA requires.</p>
 
   <h2>Your rights</h2>
-  <p>You may ask us what personal information we hold about you, ask us to correct or delete it, object to how we use it, or withdraw consent you have given. {site.showContactDetails ? <>Email <a href={`mailto:${site.email}`}>{site.email}</a></> : <>Contact us through our <a href="/contact">contact page</a></>} and we will respond within a reasonable time.</p>
+  <p>You may ask us what personal information we hold about you, ask us to correct or delete it, object to how we use it, or withdraw consent you have given. {site.email ? <>Email <a href={`mailto:${site.email}`}>{site.email}</a></> : <>Contact us through our <a href="/contact">contact page</a></>} and we will respond within a reasonable time.</p>
   <p>If you are not satisfied with our response, you may complain to the Information Regulator (South Africa) at <a href="https://inforegulator.org.za">inforegulator.org.za</a>.</p>
 
   <h2>Changes to this notice</h2>
