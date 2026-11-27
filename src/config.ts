@@ -3,7 +3,9 @@
 export const site = {
   name: 'Pathfinder Technologies',
   legalName: 'Pathfinder Technologies',
-  url: 'https://pathfinder-technologies.io',
+  // Keep this in step with astro.config.mjs. Set PUBLIC_SITE_URL when the final
+  // domain is live; until then the working Vercel URL is the canonical one.
+  url: import.meta.env.PUBLIC_SITE_URL || 'https://pathfinder-site-ten.vercel.app',
   email: 'hello@pathfinder-technologies.io',
   phone: null as string | null,
   registrationNumber: null as string | null,
