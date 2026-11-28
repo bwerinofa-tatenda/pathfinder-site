@@ -2,7 +2,7 @@
 
 **Purpose:** fix the contact form, the dead email link, the missing lead capture, and put the site on a real domain.
 
-**Last updated:** 27 November 2026
+**Last updated:** 28 November 2026
 
 ---
 
@@ -24,7 +24,7 @@
 | Canonical URL in code | `https://pathfinder-site-ten.vercel.app` by default; set `PUBLIC_SITE_URL` for the final domain |
 | GitHub repo | `tatenda-dev/pathfinder-site` (private), `master` is the default branch |
 
-**Done without paying (27 Nov 2026):**
+**Done without paying (27–28 Nov 2026):**
 
 - [x] Canonical tags, the sitemap and social preview URLs point at the live Vercel URL, not the dead domain
 - [x] `PUBLIC_SITE_URL` support, so the final domain is one env var and a redeploy
