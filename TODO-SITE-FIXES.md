@@ -13,15 +13,45 @@
 | Live site | `https://pathfinder-site-ten.vercel.app` |
 | Vercel project | `pathfinder-site`, team `tbwerinofa263-5241` |
 | Source folder | `pathfinder-site/`, branch `revamp` |
-| Site email in code | `hello@pathfinder-technologies.io` |
-| Email domain | **Dead** — no DNS, no MX records, does not resolve |
-| Booking link | Empty (`site.bookingUrl = ''`), so no "Choose a time" button |
-| Contact form | `mailto:` only — no backend, no database |
+| Site email in code | No default — set `PUBLIC_CONTACT_EMAIL` to a working mailbox |
+| Email domain | **Still unregistered** — do not use `hello@pathfinder-technologies.io` |
+| Booking link | Empty — set `PUBLIC_BOOKING_URL` to a Cal.com link |
+| Contact form | Web3Forms-ready; falls back to `mailto:` when an email is set; otherwise shows a "being connected" notice |
 | Vercel domain | None attached |
-| Vercel env vars | None |
+| Vercel env vars | None yet |
 | Vercel database | None |
-| Vercel Git connection | Not connected — deploys are manual |
-| Canonical URL in code | `https://pathfinder-technologies.io` — same dead domain |
+| Vercel Git connection | Not connected — the GitHub repo exists, but Vercel needs a one-time GitHub login connection |
+| Canonical URL in code | `https://pathfinder-site-ten.vercel.app` by default; set `PUBLIC_SITE_URL` for the final domain |
+| GitHub repo | `tatenda-dev/pathfinder-site` (private), `master` is the default branch |
+
+**Done without paying (27 Nov 2026):**
+
+- [x] Canonical tags, the sitemap and social preview URLs point at the live Vercel URL, not the dead domain
+- [x] `PUBLIC_SITE_URL` support, so the final domain is one env var and a redeploy
+- [x] `robots.txt` is generated at build time and lists the sitemap
+- [x] Dead `mailto:` references removed; no `mailto:null` in the built HTML
+- [x] Contact form is Web3Forms-ready and has a `mailto:` fallback when an email is configured
+- [x] Booking link is env-driven, so Cal.com can be switched on without code changes
+- [x] Private GitHub repo created and both `revamp` and `master` pushed
+- [x] SEO change deployed to production and verified live
+
+**Still to do — free (no payment):**
+
+- [ ] Choose a working email address for `PUBLIC_CONTACT_EMAIL` (a temporary Gmail or existing address is fine)
+- [ ] Create the Web3Forms form and copy its access key, or use the email-only fallback
+- [ ] Create the Cal.com account and copy the booking link
+- [ ] Set the Vercel env vars and redeploy
+- [ ] Add the one-time GitHub login connection in Vercel, then connect `tatenda-dev/pathfinder-site`
+- [ ] Test the live form, booking buttons, email links and legal pages
+- [ ] Optional: create Neon + Resend for database-backed lead storage
+
+**Still to do — paid or deferred:**
+
+- [ ] Buy the domain (`.co.za` at xneelo, or `.io` at Porkbun)
+- [ ] Create the mailbox on the real domain
+- [ ] Point DNS at Vercel and attach the custom domain
+- [ ] Set `PUBLIC_SITE_URL` to the real domain and redeploy
+- [ ] Update the email signatures and sales email in the workspace root
 
 **What "done" looks like:**
 
@@ -34,10 +64,10 @@
 
 **Two kinds of work:**
 
-- **Manual (you):** accounts, payments, DNS, verifying emails, clicking through dashboards.
-- **Code (me, when you say go):** config changes, form handler, build, deploy, Git connection.
+- **Manual (you):** payments, account creation, OAuth consent, DNS, verifying emails.
+- **Code (me):** the site code is ready; the remaining work is setting env vars, redeploying, connecting Git and testing.
 
-**Time estimate:** about 2 hours of actual work, spread over a day because DNS and email verification need time to propagate.
+**Time estimate:** about 1 hour of actual work, spread over a day because DNS and email verification need time to propagate.
 
 **How to read this:** you do **not** need every checkbox. Each phase has options A/B/C — pick one and ignore the rest. The quick path below is the minimum.
 
@@ -51,8 +81,8 @@ If you just want the shortest route, do these six things in order:
 2. **Point it at Vercel** — add the domain in Vercel, then add the A/CNAME records at xneelo (or move DNS to Cloudflare first for easier automation). See [Phase 2](#phase-2--point-the-domain-at-vercel).
 3. **Create the mailbox** — Zoho Mail Free, `hello@yourdomain.co.za`. See [Phase 3](#phase-3--set-up-hello).
 4. **Create the free accounts** — Cal.com for booking, Web3Forms for the form. See [Phase 4](#phase-4--set-up-calcom) and [Phase 5](#phase-5--set-up-the-contact-form-web3forms).
-5. **Send me three things** — the domain, the Cal.com link, and the Web3Forms access key. I'll update the code, build and deploy. See [Phase 6](#phase-6--update-the-site-code) and [Phase 7](#phase-7--build-and-deploy).
-6. **Connect Git to Vercel** — so future changes deploy on push. See [Phase 8](#phase-8--connect-git-to-vercel-stop-deploying-by-hand).
+5. **Send me the free details** — a working email address (temporary is fine), the Cal.com link, and the Web3Forms access key. I'll set the Vercel env vars, build and deploy. See [Phase 6](#phase-6--set-the-sites-environment-variables) and [Phase 7](#phase-7--build-and-deploy).
+6. **Connect Git to Vercel** — the repo is ready; the one manual step is adding a GitHub login connection to Vercel. See [Phase 8](#phase-8--connect-git-to-vercel-stop-deploying-by-hand).
 
 Then work through [Phase 9](#phase-9--test-everything) as the acceptance test.
 
@@ -70,9 +100,9 @@ Legend: ✅ I can do it · 🟡 one manual step first · ❌ you must do it
 | 3. Email | 🟡 | Account signup, Zoho verification click, mailbox creation. DNS records are automated if DNS is API-managed. Inbox send/receive testing is manual on Zoho Free (no IMAP); it can be automated with Zoho Mail Lite or Porkbun Email. |
 | 4. Cal.com | 🟡 | Account, Google Calendar OAuth, API key. Event type and schedule can be created through the API. |
 | 5. Web3Forms | 🟡 | Account, form, recipient verification, access key. Form code and a POST test are automated. |
-| 6. Code | ✅ | Nothing, once you send the domain, Cal.com link and Web3Forms key |
+| 6. Env vars | ✅ | Nothing, once you send the working email, Cal.com link and Web3Forms key. The code already reads them. |
 | 7. Deploy | ✅ | Nothing. The Vercel CLI is already authenticated. |
-| 8. Git | ✅ / 🟡 | Repo creation, commit, push and merge are automated with `gh`. Vercel Git connect is automated; a one-time Vercel GitHub App approval may be needed. |
+| 8. Git | ✅ / 🟡 | Repo creation, commit, push and merge are done with `gh`. Vercel's GitHub login connection is a one-time OAuth step that must be done in the dashboard. |
 | 9. Tests | ✅ / 🟡 | DNS, TLS, HTTP, canonical, sitemap, robots, links, form POST and 404 checks are automated. Inbox delivery and a real booking are manual unless we add inbox API access or Playwright. |
 | 10. Database | 🟡 | Neon and Resend signup plus API keys. Project, database, table, env vars, function, deploy and row check are automated. |
 
@@ -312,166 +342,44 @@ Free plan limits: 250 submissions/month, 1 recipient, 30-day submission history,
 
 ---
 
-## Phase 6 — Update the site code
+## Phase 6 — Set the site's environment variables
 
-These are the changes I can make for you. If you want to do them yourself, the exact spots are below.
+The code is ready. It reads these values at build time, so you do not need to edit any source files.
 
-### 6.1 `src/config.ts`
+| Variable | What to set it to | What it changes |
+|---|---|---|
+| `PUBLIC_SITE_URL` | `https://yourdomain.co.za` (no trailing slash) | Canonical tags, sitemap, OG URLs |
+| `PUBLIC_CONTACT_EMAIL` | `hello@yourdomain.co.za`, or a temporary working address | `mailto:` links, footer, legal pages, form fallback |
+| `PUBLIC_BOOKING_URL` | Your Cal.com link | "Choose a time" button and every "Book a discovery call" CTA |
+| `PUBLIC_WEB3FORMS_KEY` | Web3Forms access key | Contact form posts to Web3Forms |
 
-Change these values:
+- [ ] In Vercel, open the `pathfinder-site` project → **Settings → Environment Variables**
+- [ ] Add each variable for **Production** (add **Preview** too if you want preview deploys to work)
+- [ ] Set at least `PUBLIC_CONTACT_EMAIL` or `PUBLIC_WEB3FORMS_KEY`; otherwise the contact page shows a "being connected" notice instead of a form
+- [ ] Redeploy after saving (env vars are read at build time)
+- [ ] To test locally, copy `.env.example` to `.env`, fill it in, and run `npm run build`
 
-```ts
-export const site = {
-  name: 'Pathfinder Technologies',
-  legalName: 'Pathfinder Technologies',
-  url: 'https://yourdomain.co.za',          // ← your real domain
-  email: 'hello@yourdomain.co.za',          // ← your real mailbox
-  phone: null as string | null,
-  registrationNumber: null as string | null,
-  vatNumber: null as string | null,
-  address: null as string | null,
-  informationOfficer: null as string | null,
-  bookingUrl: 'https://cal.com/pathfinder-technologies/discovery-call', // ← Cal.com link
-  legalUpdated: '2026-11-27',
-  showContactDetails: true,                 // ← see warning below
-};
-```
+**What the code does now:**
 
-**Warning about `showContactDetails`:**
-Setting it to `true` shows the email everywhere, but it also makes the legal pages show bracketed placeholders for any missing company details:
+- `src/config.ts` reads `PUBLIC_SITE_URL`, `PUBLIC_CONTACT_EMAIL`, `PUBLIC_BOOKING_URL` and `PUBLIC_WEB3FORMS_KEY`.
+- `src/pages/contact.astro` uses Web3Forms when a key exists, falls back to a `mailto:` form when an email exists, and otherwise shows a setup notice.
+- `src/pages/robots.txt.ts` generates `robots.txt` from `Astro.site`, so it follows `PUBLIC_SITE_URL`.
+- `src/components/Footer.astro`, `careers.astro`, `privacy.astro`, `terms.astro` and `cookies.astro` only show an email when `PUBLIC_CONTACT_EMAIL` is set; otherwise they point to `/contact`.
 
-- `[registration number]`
-- `[VAT number]`
-- `[business address]`
-- `[Information Officer name]`
+**About `showContactDetails`:** it now controls only the company details (registration number, VAT number, address, Information Officer). Email visibility follows `PUBLIC_CONTACT_EMAIL`, so you can show the email without exposing placeholder company details.
 
-If those are not ready, either fill them in or ask me to split the setting into `showEmail` and `showCompanyDetails` so the email can be visible without the placeholders.
-
-### 6.2 `astro.config.mjs`
-
-```js
-export default defineConfig({
-  site: 'https://yourdomain.co.za',   // ← same domain, no trailing slash
-  trailingSlash: 'ignore',
-  build: { format: 'directory' },
-  integrations: [sitemap()],
-});
-```
-
-Both `site.url` and `astro.config.mjs` must match, or canonical URLs and the sitemap will disagree.
-
-### 6.3 `src/pages/contact.astro`
-
-Replace the existing `<form ...>...</form>` block with this:
-
-```astro
-<form
-  class="card request"
-  action="https://api.web3forms.com/submit"
-  method="POST"
-  data-contact-form
->
-  <input type="hidden" name="access_key" value="YOUR-WEB3FORMS-ACCESS-KEY" />
-  <input type="hidden" name="subject" value="Discovery call request from the website" />
-  <input type="hidden" name="from_name" value="Pathfinder Technologies website" />
-  <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" />
-
-  <h3>Request a call</h3>
-  <div class="row">
-    <label><span class="label">Name</span><input name="name" autocomplete="name" required /></label>
-    <label><span class="label">Company</span><input name="company" autocomplete="organization" /></label>
-  </div>
-  <div class="row">
-    <label><span class="label">Work email</span><input name="email" type="email" autocomplete="email" required /></label>
-    <label><span class="label">Phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" /></label>
-  </div>
-  <label><span class="label">Which process costs your team the most time?</span><textarea name="process" rows="5" required></textarea></label>
-  <label><span class="label">Times that suit you <span class="opt">(optional)</span></span><input name="times" placeholder="For example: weekday mornings" /></label>
-
-  <button class="btn btn-primary" type="submit">Send request</button>
-  <p class="form-note" data-form-status role="status" aria-live="polite" hidden></p>
-  <p class="form-note">
-    We use these details only to reply to you, as set out in our <a class="text-link" href="/privacy">privacy notice</a>.
-  </p>
-</form>
-```
-
-Add this CSS inside the existing `<style>` block:
-
-```css
-.botcheck { display: none; }
-```
-
-Replace the existing mailto `<script>` with:
-
-```astro
-<script>
-  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
-  const status = document.querySelector<HTMLElement>('[data-form-status]');
-  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
-
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!status || !button) return;
-
-    status.hidden = false;
-    button.disabled = true;
-    status.textContent = 'Sending…';
-
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      });
-      const result = await response.json();
-
-      if (response.ok && result.success) {
-        form.reset();
-        status.textContent = 'Thank you. We will reply within one working day.';
-      } else {
-        status.textContent =
-          result.message || 'Something went wrong. Please email hello@yourdomain.co.za.';
-      }
-    } catch {
-      status.textContent =
-        'Something went wrong. Please email hello@yourdomain.co.za.';
-    } finally {
-      button.disabled = false;
-    }
-  });
-</script>
-```
-
-No-JS fallback: the form still posts to Web3Forms and shows its default success page. If you want a branded fallback, add:
-
-```html
-<input type="hidden" name="redirect" value="https://yourdomain.co.za/contact?sent=1" />
-```
-
-### 6.4 Add `public/robots.txt`
-
-```txt
-User-agent: *
-Allow: /
-
-Sitemap: https://yourdomain.co.za/sitemap-index.xml
-```
-
-### 6.5 Sweep for the old domain
-
-Run:
+### 6.1 Confirm the old domain is gone
 
 ```powershell
 cd "C:\Users\Tatenda Bwerinofa\Projects\automationsandintegrations\pathfinder-site"
 git grep -n "pathfinder-technologies.io" -- src astro.config.mjs public
 ```
 
-Update any live references. It is fine to leave the old domain in `PLAN.md` and `briefs/` — those are historical records.
+The command should return nothing. It is fine to leave the old domain in `PLAN.md`, `briefs/` and `TODO-SITE-FIXES.md` — those are historical records.
 
-### 6.6 Outside the site (optional)
+### 6.2 Outside the site (optional)
 
-These files also carry the dead address:
+These files in the workspace root also carry the dead address:
 
 - `email-signatures/pathfinder/signature.html`
 - `sales/example-email/front-desk-overview.html`
@@ -482,6 +390,8 @@ Update them when the new mailbox is live.
 
 ## Phase 7 — Build and deploy
 
+- [x] The SEO-only deploy is already live: canonical tags, sitemap and `robots.txt` use the Vercel URL
+- [ ] Set the env vars in Phase 6 first if you want the contact and booking changes live
 - [ ] Open a terminal in `pathfinder-site`
 - [ ] Run `npm run build`
 - [ ] Confirm the build completes without errors and still produces 43 pages
@@ -495,37 +405,26 @@ If the domain is already attached in Vercel, the new deployment will appear on i
 
 ## Phase 8 — Connect Git to Vercel (stop deploying by hand)
 
-Right now the Vercel project is **not connected to a Git repository**, so every change needs a manual `vercel deploy`. Fix that once and future changes deploy on push.
+The GitHub side is done:
 
-The `revamp` branch is 34 commits ahead of `master`, and `master` is an ancestor of `revamp`, so a fast-forward merge is clean.
+- [x] Private repo `tatenda-dev/pathfinder-site` created
+- [x] `revamp` and `master` pushed
+- [x] `master` set as the default branch
 
-- [ ] Create a private repository on GitHub, for example `pathfinder-site`
-- [ ] In `pathfinder-site`, add the remote:
+Vercel still needs a one-time GitHub login connection. `vercel git connect` returned:
 
-```powershell
-git remote add origin https://github.com/YOUR-USERNAME/pathfinder-site.git
-git push -u origin revamp
-```
-
-- [ ] Merge the revamp into `master` so the production branch is current:
-
-```powershell
-git checkout master
-git merge --ff-only revamp
-git push -u origin master
-git checkout revamp
-```
+> You need to add a Login Connection to your GitHub account first.
 
 - [ ] In Vercel, open the `pathfinder-site` project
 - [ ] Go to **Settings → Git**
+- [ ] Connect your GitHub account (Vercel → Account Settings → Login Connections → GitHub) if prompted
 - [ ] Click **Connect Git Repository**
-- [ ] Choose the GitHub repo
+- [ ] Choose `tatenda-dev/pathfinder-site`
 - [ ] Set the **production branch** to `master`
 - [ ] Save
+- [ ] Or, after the login connection exists, run `npx vercel git connect --yes` in `pathfinder-site`
 
-**Do not connect the repo with `master` as the production branch before merging** — Vercel would deploy the old pre-revamp site.
-
-After this, every push to `master` deploys to production, and pushes to other branches create previews.
+`master` is current, so connecting it will not deploy the old pre-revamp site. After this, every push to `master` deploys to production; other branches create previews.
 
 ---
 
@@ -547,12 +446,13 @@ After this, every push to `master` deploys to production, and pushes to other br
 
 ### Contact form
 
-- [ ] Submit from desktop; you receive the email
-- [ ] Submit from a phone; you receive the email
-- [ ] The success message appears without leaving the page
+- [ ] If `PUBLIC_WEB3FORMS_KEY` is set: submit from desktop and phone; you receive the email
+- [ ] If only `PUBLIC_CONTACT_EMAIL` is set: the form opens your email app with the message filled in; send it and confirm it arrives
+- [ ] If neither is set: the contact page shows the "being connected" notice (expected until Phase 6)
+- [ ] The success message appears without leaving the page (Web3Forms path)
 - [ ] Required fields block an empty submit
-- [ ] The submission appears in the Web3Forms dashboard
-- [ ] Test with JavaScript disabled — the native POST still works
+- [ ] The submission appears in the Web3Forms dashboard (Web3Forms path)
+- [ ] Test with JavaScript disabled — the native POST still works (Web3Forms path)
 - [ ] Check the spam folder for the notification email
 
 ### Booking
@@ -564,15 +464,16 @@ After this, every push to `master` deploys to production, and pushes to other br
 
 ### Contact and careers
 
-- [ ] The contact page shows `hello@yourdomain.co.za` (if `showContactDetails` is on)
-- [ ] The footer shows the email (if on)
-- [ ] The careers "Email us about a role" button opens the new address
-- [ ] The privacy, terms and cookies pages show the right contact details
+- [ ] The contact page shows the email if `PUBLIC_CONTACT_EMAIL` is set
+- [ ] The footer shows the email if it is set
+- [ ] With an email, the careers button says "Email us about a role" and opens the address
+- [ ] Without an email, the careers button says "Contact us about a role" and goes to `/contact`
+- [ ] The privacy, terms and cookies pages show the email if set, otherwise they link to `/contact`
 
 ### SEO and sharing
 
-- [ ] View source → `<link rel="canonical">` uses the new domain
-- [ ] `/sitemap-index.xml` lists the new domain
+- [ ] View source → `<link rel="canonical">` uses `PUBLIC_SITE_URL` if set, otherwise the Vercel URL
+- [ ] `/sitemap-index.xml` lists the same domain
 - [ ] `/robots.txt` returns 200
 - [ ] The OG image URL loads
 - [ ] Paste the homepage into a social preview debugger (LinkedIn, WhatsApp, X) and check the card
@@ -673,13 +574,15 @@ Fill this in as you go. Keep it with your passwords.
 ## Accounts and keys to save
 
 - [ ] Registrar login (xneelo or Porkbun)
-- [ ] Vercel account
+- [x] Vercel account
+- [x] GitHub repo: <https://github.com/tatenda-dev/pathfinder-site>
+- [ ] Vercel GitHub login connection (one-time OAuth)
+- [ ] Working email address for `PUBLIC_CONTACT_EMAIL`
 - [ ] Zoho Mail admin login
 - [ ] Cal.com login
 - [ ] Web3Forms account and Access Key
 - [ ] Neon account and `DATABASE_URL` (if used)
 - [ ] Resend account and `RESEND_API_KEY` (if used)
-- [ ] GitHub account and repo URL
 
 ---
 
@@ -706,28 +609,26 @@ Fill this in as you go. Keep it with your passwords.
 - Test with the browser console open and look for the fetch error
 
 **"Choose a time" button is missing**
-- `bookingUrl` must be non-empty in `src/config.ts`
-- Rebuild and redeploy after changing it
+- `PUBLIC_BOOKING_URL` must be set in Vercel (or in `.env` for a local build)
+- Redeploy after changing it; env vars are read at build time
 
 **Canonical still points at the old domain**
-- Check both `src/config.ts` and `astro.config.mjs`
-- Rebuild; canonical URLs are generated at build time
+- Set `PUBLIC_SITE_URL` in Vercel and redeploy
+- The fallback is the live Vercel URL, not `pathfinder-technologies.io`
 - Hard-refresh the page
 
 **Vercel deploys the old site after Git connection**
-- The production branch is probably `master` before the merge
-- Merge `revamp` into `master` and push, or set the production branch to `revamp`
+- Set the production branch to `master`; it is current and contains the revamp
+- Do not point production at an old branch
 
 ---
 
-## What I can do when you're ready
+## What remains for me
 
-- Update `src/config.ts` and `astro.config.mjs`
-- Replace the mailto form with Web3Forms and test it
-- Build, deploy, and verify the site
-- Connect the Git repo to Vercel
+- Set the Vercel env vars and redeploy once you send the free details
+- Connect the Git repo after the one-time Vercel GitHub login connection
 - Add the optional Neon + Resend database handler
 - Update the email signature and sales email template
-- Split `showContactDetails` into `showEmail` and `showCompanyDetails` if you want the email visible before the legal details are ready
+- Attach the domain and update `PUBLIC_SITE_URL` after the domain is bought
 
-Just send me the domain, the Cal.com link and the Web3Forms access key, and I'll do the code and deploy.
+Just send me a working email address, the Cal.com link and the Web3Forms access key, and I'll finish the free part and redeploy.

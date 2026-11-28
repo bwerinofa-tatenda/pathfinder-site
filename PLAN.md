@@ -89,6 +89,15 @@
   `vercel.app` address stays up (to take it down: `npx vercel@latest remove
   dpl_GAtg85zSFk9vMaMHWcX5i8MQUvi4 --yes`). Later deploys from this folder are previews unless
   `--prod` is passed. No custom domain is attached. `master` is untouched.
+- **2026-11-28 — free work while payments wait:** the owner deferred paid work. Canonical tags,
+  the sitemap and `robots.txt` now use `https://pathfinder-site-ten.vercel.app` by default and
+  follow `PUBLIC_SITE_URL`; the dead `mailto:` links are gone; the contact form is Web3Forms-ready
+  with a `mailto:` fallback; booking is driven by `PUBLIC_BOOKING_URL`. The SEO fix is deployed to
+  production (`dpl_7Qi5iRkVFfZv7d5GS3esd2EUy5F2`). The private repo
+  `https://github.com/tatenda-dev/pathfinder-site` now holds `revamp` and `master`; `master` is the
+  default branch. Vercel's Git connection is blocked on a one-time GitHub login connection. Still
+  needed before the contact/booking changes go live: a working email address, a Web3Forms access
+  key, a Cal.com link, and the Vercel env vars. See `TODO-SITE-FIXES.md`.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
