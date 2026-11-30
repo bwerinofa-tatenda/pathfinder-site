@@ -20,7 +20,7 @@
 | Vercel domain | None attached; the `vercel.app` URL is live |
 | Vercel env vars | All four set for Production and Preview |
 | Vercel database | None (optional later) |
-| Vercel Git connection | Connected to `bwerinofa-tatenda/pathfinder-site`; production branch `master`; push-to-deploy test in progress |
+| Vercel Git connection | Connected to `bwerinofa-tatenda/pathfinder-site`; production branch `master`; push-to-deploy verified |
 | Canonical URL in code | `PUBLIC_SITE_URL` = `https://pathfinder-site-ten.vercel.app`; change it when a custom domain is attached |
 | GitHub repo | `bwerinofa-tatenda/pathfinder-site` (private); `master` is default. An earlier copy remains at `tatenda-dev/pathfinder-site` |
 
@@ -37,13 +37,14 @@
 - [x] Production deployed; all 42 sitemap pages return 200 with the live email and booking link
 - [x] Live form tested in a real browser: Web3Forms returned 200 JSON and the page showed the success message
 - [x] Vercel Git connected to `bwerinofa-tatenda/pathfinder-site` with `master` as production branch
+- [x] First push to `master` auto-deployed production (deployment `dpl_rkN6aUJgzUzcWMNJFWZC755EfHyt`)
+- [x] Commit authors switched to the GitHub noreply address, so Vercel can map them to the connected GitHub account
 - [x] SEO, contact and booking changes deployed to production and verified live
 - [x] Email signature and sales email updated to the Gmail address and live URL
 
 **Still to do — free (no payment):**
 
 - [ ] Confirm the Gmail spelling (`pathfindertechnilogies01@gmail.com` — note "technilogies") and check inbox/spam for the Web3Forms test lead(s) named `AUTOMATED TEST - ignore`
-- [ ] Confirm the first Git push to `master` creates a production deployment automatically
 - [ ] Optional: submit the form from a phone, test with JavaScript disabled, and make a real Cal.com test booking
 - [ ] Optional: create Neon + Resend for database-backed lead storage
 
@@ -62,11 +63,11 @@
 - [x] The contact form shows a success message after a real browser submit
 - [x] "Book a discovery call" opens a working Cal.com page with availability
 - [x] Canonical URLs, sitemap and social preview image use the configured site URL
+- [x] Pushing to the production branch deploys automatically
 - [ ] `https://yourdomain.co.za` loads with a valid certificate
 - [ ] `hello@yourdomain.co.za` receives and sends mail
 - [ ] The contact form emails you and shows a success message (delivery still to confirm)
 - [ ] Canonical URLs, sitemap and social preview image use the real domain
-- [ ] Pushing to the production branch deploys automatically
 
 **Two kinds of work:**
 
@@ -112,7 +113,7 @@ Legend: ✅ I can do it · 🟡 one manual step first · ❌ you must do it
 | 4. Cal.com | ✅ | Account and event type exist; availability can be changed in Cal.com. |
 | 5. Web3Forms | ✅ | Account, form and key exist; the live form returned success. Inbox delivery is still to confirm. |
 | 6. Env vars | ✅ | Done for Production and Preview. |
-| 7. Deploy | ✅ | Done via the CLI; Git auto-deploy is being verified. |
+| 7. Deploy | ✅ | CLI deploy and push-to-deploy to `master` are both verified. |
 | 8. Git | ✅ | Connected to `bwerinofa-tatenda/pathfinder-site`; no manual step left. |
 | 9. Tests | ✅ / 🟡 | DNS, TLS, HTTP, canonical, sitemap, robots, links, form POST and 404 checks are automated. Inbox delivery and a real booking are manual unless we add inbox API access or Playwright. |
 | 10. Database | 🟡 | Neon and Resend signup plus API keys. Project, database, table, env vars, function, deploy and row check are automated. |
@@ -396,11 +397,11 @@ Replace the Gmail address and `vercel.app` URL in both files when the custom mai
 
 - [x] Env vars set in Phase 6 before deploying
 - [x] `npm run build` completes without errors and produces 43 pages
-- [x] Production deployment `dpl_6CHFmnckAPNJ9wnXcz3vHJLJPkWx` is aliased to `https://pathfinder-site-ten.vercel.app`
+- [x] Production deployment `dpl_rkN6aUJgzUzcWMNJFWZC755EfHyt` is aliased to `https://pathfinder-site-ten.vercel.app` (the earlier CLI deploy was `dpl_6CHFmnckAPNJ9wnXcz3vHJLJPkWx`)
 - [x] The contact page carries the Web3Forms action and key, the Cal.com link and the Gmail `mailto:`
 - [x] All 42 sitemap pages return 200 with the live email and booking link; 404 works
 - [x] Canonical tags, `robots.txt`, sitemap and OG URLs use `PUBLIC_SITE_URL`
-- [ ] Auto-deploy verification after the first Git push to `master`
+- [x] Auto-deploy verified: commit `ac89bf2` on `master` built and deployed automatically
 - [ ] Re-deploy on the custom domain after it is attached
 
 No custom domain is attached yet. The `vercel.app` URL is the live site.
@@ -415,9 +416,11 @@ No custom domain is attached yet. The `vercel.app` URL is the live site.
 - [x] `revamp` and `master` pushed; `master` is the default branch
 - [x] Vercel project connected with `npx vercel git connect https://github.com/bwerinofa-tatenda/pathfinder-site.git --yes`
 - [x] Production branch set to `master`
-- [ ] First push to `master` creates a production deployment (verifying)
+- [x] First push to `master` created production deployment `dpl_rkN6aUJgzUzcWMNJFWZC755EfHyt`
 
-**Why the first attempt failed:** Vercel's GitHub login is connected to `bwerinofa-tatenda`, not `tatenda-dev`. The original repo was under `tatenda-dev`, so Vercel's GitHub App could not see it. The project now uses the repo under the connected account. The original `tatenda-dev/pathfinder-site` remains as a backup.
+**Why the first Git connection failed:** Vercel's GitHub login is connected to `bwerinofa-tatenda`, not `tatenda-dev`. The original repo was under `tatenda-dev`, so Vercel's GitHub App could not see it. The project now uses the repo under the connected account. The original `tatenda-dev/pathfinder-site` remains as a backup.
+
+**Why the first auto-deploys were blocked:** the commit author was `tbwerinofa263@gmail.com`, which is not linked to the connected GitHub account. Vercel could not map the author to a Git account. The repository now uses `71181629+bwerinofa-tatenda@users.noreply.github.com`; future commits deploy. Keep that email in the local git config for this repo.
 
 After this, every push to `master` deploys to production; other branches create previews. `master` is current and contains the revamp.
 
@@ -433,6 +436,7 @@ After this, every push to `master` deploys to production; other branches create 
 - [x] Canonical tags, sitemap and `robots.txt` use the live URL
 - [x] Cal.com returns 200 and shows available times on weekdays
 - [x] No dead `pathfinder-technologies.io`, old Calendly link or `mailto:null` remains
+- [x] A push to `master` built and deployed production automatically
 - [ ] Gmail inbox delivery: check inbox and spam for the test lead(s) named `AUTOMATED TEST - ignore`
 - [ ] Real Cal.com test booking
 
@@ -637,7 +641,6 @@ Fill this in as you go. Keep it with your passwords.
 **Free — confirmations and optional checks:**
 
 - [ ] Confirm the Gmail spelling and check inbox/spam for the `AUTOMATED TEST - ignore` lead(s)
-- [ ] Confirm the first push to `master` creates a production deployment
 - [ ] Optional: submit the form from a phone, test with JavaScript disabled, make a real Cal.com booking
 - [ ] Optional: add the Neon + Resend database handler
 

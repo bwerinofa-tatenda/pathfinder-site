@@ -88,8 +88,8 @@
     `/`, `/pricing`, `/contact` and `/company/careers` return 200 and an unknown path 404; the
     pricing page carries the Enterprise card. The CLI added `.vercel` to `.gitignore`.
 - **NEXT:** the free launch is complete. Remaining work: confirm the Gmail spelling and inbox
-  delivery, confirm the first push-to-deploy on `master`, and wait for the owner's paid
-  domain/mailbox decision. Then attach the custom domain, update `PUBLIC_SITE_URL` and
+  delivery, and wait for the owner's paid domain/mailbox decision. Then attach the custom domain,
+  update `PUBLIC_SITE_URL` and
   `PUBLIC_CONTACT_EMAIL`, redeploy, and replace the Gmail address in the signature and sales
   email. Optional: Neon + Resend lead storage. The public `vercel.app` address stays up until a
   custom domain replaces it.
@@ -106,17 +106,20 @@
   `PUBLIC_SITE_URL=https://pathfinder-site-ten.vercel.app`,
   `PUBLIC_CONTACT_EMAIL=pathfindertechnilogies01@gmail.com`,
   `PUBLIC_BOOKING_URL=https://cal.com/pathfinder-technologies-lixgqx/30min`, and the Web3Forms
-  access key. Production deployment `dpl_6CHFmnckAPNJ9wnXcz3vHJLJPkWx` is live. The contact page
+  access key. Production deployment `dpl_rkN6aUJgzUzcWMNJFWZC755EfHyt` is live. The contact page
   carries the Web3Forms action/key, the Cal.com button and the Gmail `mailto:`; a real browser test
   returned `200 application/json` and the success message. The Cal.com page returns 200 and shows
   weekday availability. All 42 sitemap pages return 200 with the email and booking link; there is no
   `pathfinder-technologies.io`, old Calendly link or `mailto:null` left. Vercel's GitHub login is
   connected to `bwerinofa-tatenda`, while the original repo was under `tatenda-dev`; the project now
   uses a new private repo at `https://github.com/bwerinofa-tatenda/pathfinder-site` with `revamp` and
-  `master`, `master` as default and production branch, and Vercel connected. The first
-  push-to-deploy test is in progress. The email signature and sales email now use the Gmail address
-  and live URL. Still to confirm: the Gmail spelling "technilogies" and whether the test lead reached
-  the inbox; the paid domain/mailbox phase remains. See `TODO-SITE-FIXES.md`.
+  `master`, `master` as default and production branch, and Vercel connected. The first auto-deploys
+  were blocked because the commit author `tbwerinofa263@gmail.com` is not linked to the connected
+  GitHub account; the repo now uses `71181629+bwerinofa-tatenda@users.noreply.github.com`, and commit
+  `ac89bf2` on `master` built and deployed production automatically. The email signature and sales
+  email now use the Gmail address and live URL. Still to confirm: the Gmail spelling "technilogies"
+  and whether the test lead reached the inbox; the paid domain/mailbox phase remains. See
+  `TODO-SITE-FIXES.md`.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
