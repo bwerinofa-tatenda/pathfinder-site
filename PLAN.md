@@ -106,7 +106,8 @@
   `PUBLIC_SITE_URL=https://pathfinder-site-ten.vercel.app`,
   `PUBLIC_CONTACT_EMAIL=pathfindertechnilogies01@gmail.com`,
   `PUBLIC_BOOKING_URL=https://cal.com/pathfinder-technologies-lixgqx/30min`, and the Web3Forms
-  access key. Production deployment `dpl_rkN6aUJgzUzcWMNJFWZC755EfHyt` is live. The contact page
+  access key. Production is live at `https://pathfinder-site-ten.vercel.app`; the first Git
+  auto-deploy built commit `ac89bf2`. The contact page
   carries the Web3Forms action/key, the Cal.com button and the Gmail `mailto:`; a real browser test
   returned `200 application/json` and the success message. The Cal.com page returns 200 and shows
   weekday availability. All 42 sitemap pages return 200 with the email and booking link; there is no

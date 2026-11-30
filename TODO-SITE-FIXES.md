@@ -397,7 +397,7 @@ Replace the Gmail address and `vercel.app` URL in both files when the custom mai
 
 - [x] Env vars set in Phase 6 before deploying
 - [x] `npm run build` completes without errors and produces 43 pages
-- [x] Production deployment `dpl_rkN6aUJgzUzcWMNJFWZC755EfHyt` is aliased to `https://pathfinder-site-ten.vercel.app` (the earlier CLI deploy was `dpl_6CHFmnckAPNJ9wnXcz3vHJLJPkWx`)
+- [x] Production is live at `https://pathfinder-site-ten.vercel.app`; the first Git auto-deploy was `dpl_rkN6aUJgzUzcWMNJFWZC755EfHyt` from commit `ac89bf2`, and later pushes deploy the same way (the earlier CLI deploy was `dpl_6CHFmnckAPNJ9wnXcz3vHJLJPkWx`)
 - [x] The contact page carries the Web3Forms action and key, the Cal.com link and the Gmail `mailto:`
 - [x] All 42 sitemap pages return 200 with the live email and booking link; 404 works
 - [x] Canonical tags, `robots.txt`, sitemap and OG URLs use `PUBLIC_SITE_URL`
