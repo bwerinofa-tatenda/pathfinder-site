@@ -9,7 +9,7 @@
   it should look like a proper technology solutions site; no figures on the home page; copy
   updated where needed; a small specialised project makes the graphics. Fable plans, Sonnet
   implements.
-- **LAST UPDATED:** 2026-11-30
+- **LAST UPDATED:** 2026-12-01
 - **DIRECTION:** `DESIGN.md` is the design system. In short: the site is drawn as a survey map.
   One WebGL engine (`src/visuals/terrain.ts`) draws a contour landscape and finds routes across
   it; the home hero runs it live, and every other image is a still of it (a "plate"), made by the
@@ -87,8 +87,8 @@
     first deployment to production, so it is public at `https://pathfinder-site-ten.vercel.app`.
     `/`, `/pricing`, `/contact` and `/company/careers` return 200 and an unknown path 404; the
     pricing page carries the Enterprise card. The CLI added `.vercel` to `.gitignore`.
-- **NEXT:** the free launch is complete. Remaining work: confirm the Gmail spelling and inbox
-  delivery, and wait for the owner's paid domain/mailbox decision. Then attach the custom domain,
+- **NEXT:** the free launch is complete. Remaining work: confirm inbox delivery, and wait for the
+  owner's paid domain/mailbox decision. Then attach the custom domain,
   update `PUBLIC_SITE_URL` and
   `PUBLIC_CONTACT_EMAIL`, redeploy, and replace the Gmail address in the signature and sales
   email. Optional: Neon + Resend lead storage. The public `vercel.app` address stays up until a
@@ -104,7 +104,7 @@
   key, a Cal.com link, and the Vercel env vars. See `TODO-SITE-FIXES.md`.
 - **2026-11-30 — free launch live:** the four public env vars are set for Production and Preview:
   `PUBLIC_SITE_URL=https://pathfinder-site-ten.vercel.app`,
-  `PUBLIC_CONTACT_EMAIL=pathfindertechnilogies01@gmail.com`,
+  `PUBLIC_CONTACT_EMAIL=pathfindertechnologies01@gmail.com`,
   `PUBLIC_BOOKING_URL=https://cal.com/pathfinder-technologies-lixgqx/30min`, and the Web3Forms
   access key. Production is live at `https://pathfinder-site-ten.vercel.app`; the first Git
   auto-deploy built commit `ac89bf2`. The contact page
@@ -118,9 +118,13 @@
   were blocked because the commit author `tbwerinofa263@gmail.com` is not linked to the connected
   GitHub account; the repo now uses `71181629+bwerinofa-tatenda@users.noreply.github.com`, and commit
   `ac89bf2` on `master` built and deployed production automatically. The email signature and sales
-  email now use the Gmail address and live URL. Still to confirm: the Gmail spelling "technilogies"
-  and whether the test lead reached the inbox; the paid domain/mailbox phase remains. See
-  `TODO-SITE-FIXES.md`.
+  email now use the Gmail address and live URL. Still to confirm: whether the test lead reached the
+  inbox; the paid domain/mailbox phase remains. See `TODO-SITE-FIXES.md`.
+- **2026-12-01 — email correction:** the owner confirmed the address is
+  `pathfindertechnologies01@gmail.com`, not `pathfindertechnilogies01@gmail.com`. Updated
+  `PUBLIC_CONTACT_EMAIL` for Vercel Production and Preview, the email signature, its README, the
+  sales email, `TODO-SITE-FIXES.md` and this log. Production is rebuilt from `master` with the
+  corrected address. Web3Forms recipient delivery is still to confirm.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this

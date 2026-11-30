@@ -2,7 +2,7 @@
 
 **Purpose:** fix the contact form, the dead email link, the missing lead capture, and put the site on a real domain.
 
-**Last updated:** 30 November 2026
+**Last updated:** 1 December 2026
 
 ---
 
@@ -13,7 +13,7 @@
 | Live site | `https://pathfinder-site-ten.vercel.app` |
 | Vercel project | `pathfinder-site`, team `tbwerinofa263-5241` |
 | Source folder | `pathfinder-site/`; `revamp` is the working branch and `master` is production |
-| Site email in code | `PUBLIC_CONTACT_EMAIL` set to `pathfindertechnilogies01@gmail.com` |
+| Site email in code | `PUBLIC_CONTACT_EMAIL` set to `pathfindertechnologies01@gmail.com` |
 | Email domain | **Still unregistered**. The Gmail address is the temporary public contact address; do not use `hello@pathfinder-technologies.io` |
 | Booking link | `PUBLIC_BOOKING_URL` set to `https://cal.com/pathfinder-technologies-lixgqx/30min` |
 | Contact form | Web3Forms live with an access key; falls back to `mailto:`; shows a setup notice only when neither is set |
@@ -24,7 +24,7 @@
 | Canonical URL in code | `PUBLIC_SITE_URL` = `https://pathfinder-site-ten.vercel.app`; change it when a custom domain is attached |
 | GitHub repo | `bwerinofa-tatenda/pathfinder-site` (private); `master` is default. An earlier copy remains at `tatenda-dev/pathfinder-site` |
 
-**Done without paying (27–30 Nov 2026):**
+**Done without paying (27 Nov–1 Dec 2026):**
 
 - [x] Canonical tags, the sitemap and social preview URLs point at the live Vercel URL, not the dead domain
 - [x] `PUBLIC_SITE_URL` support, so the final domain is one env var and a redeploy
@@ -41,10 +41,11 @@
 - [x] Commit authors switched to the GitHub noreply address, so Vercel can map them to the connected GitHub account
 - [x] SEO, contact and booking changes deployed to production and verified live
 - [x] Email signature and sales email updated to the Gmail address and live URL
+- [x] Corrected the public address to `pathfindertechnologies01@gmail.com` and updated it in Vercel Production and Preview
 
 **Still to do — free (no payment):**
 
-- [ ] Confirm the Gmail spelling (`pathfindertechnilogies01@gmail.com` — note "technilogies") and check inbox/spam for the Web3Forms test lead(s) named `AUTOMATED TEST - ignore`
+- [ ] Check the Gmail inbox and spam for the Web3Forms test lead(s) named `AUTOMATED TEST - ignore` (the public address is now `pathfindertechnologies01@gmail.com`)
 - [ ] Optional: submit the form from a phone, test with JavaScript disabled, and make a real Cal.com test booking
 - [ ] Optional: create Neon + Resend for database-backed lead storage
 
@@ -87,7 +88,7 @@ The free launch is complete:
 1. **Live site** — `https://pathfinder-site-ten.vercel.app`
 2. **Contact form** — Web3Forms key set in Vercel; tested from a browser
 3. **Booking** — Cal.com link set; the page has available times
-4. **Email** — `pathfindertechnilogies01@gmail.com` shown in the footer, contact page, careers and legal pages
+4. **Email** — `pathfindertechnologies01@gmail.com` shown in the footer, contact page, careers and legal pages
 5. **Git** — Vercel is connected to `bwerinofa-tatenda/pathfinder-site`; `master` is production
 
 The paid path, when you are ready:
@@ -352,7 +353,7 @@ The code is ready. It reads these values at build time, so you do not need to ed
 | Variable | Current value | What it changes |
 |---|---|---|
 | `PUBLIC_SITE_URL` | `https://pathfinder-site-ten.vercel.app` | Canonical tags, sitemap, OG URLs |
-| `PUBLIC_CONTACT_EMAIL` | `pathfindertechnilogies01@gmail.com` | `mailto:` links, footer, legal pages, form fallback |
+| `PUBLIC_CONTACT_EMAIL` | `pathfindertechnologies01@gmail.com` | `mailto:` links, footer, legal pages, form fallback |
 | `PUBLIC_BOOKING_URL` | `https://cal.com/pathfinder-technologies-lixgqx/30min` | "Choose a time" button and every "Book a discovery call" CTA |
 | `PUBLIC_WEB3FORMS_KEY` | `abfc3370-a317-4eca-8ae0-93117ccd6ca3` | Contact form posts to Web3Forms |
 
@@ -590,7 +591,7 @@ Fill this in as you go. Keep it with your passwords.
 - [x] GitHub repo connected: <https://github.com/bwerinofa-tatenda/pathfinder-site>
 - [x] Backup repo: <https://github.com/tatenda-dev/pathfinder-site>
 - [x] Vercel GitHub login connection
-- [x] Working email address for `PUBLIC_CONTACT_EMAIL`: `pathfindertechnilogies01@gmail.com` (confirm spelling and delivery)
+- [x] Working email address for `PUBLIC_CONTACT_EMAIL`: `pathfindertechnologies01@gmail.com` (delivery still to confirm)
 - [ ] Zoho Mail admin login (paid phase)
 - [x] Cal.com login and event link
 - [x] Web3Forms account and access key (set in Vercel)
@@ -640,7 +641,7 @@ Fill this in as you go. Keep it with your passwords.
 
 **Free — confirmations and optional checks:**
 
-- [ ] Confirm the Gmail spelling and check inbox/spam for the `AUTOMATED TEST - ignore` lead(s)
+- [ ] Check inbox/spam for the `AUTOMATED TEST - ignore` lead(s) at `pathfindertechnologies01@gmail.com`
 - [ ] Optional: submit the form from a phone, test with JavaScript disabled, make a real Cal.com booking
 - [ ] Optional: add the Neon + Resend database handler
 
