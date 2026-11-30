@@ -2,12 +2,14 @@
 
 ## STATUS
 
-- **STATUS:** in progress: the "survey map" revamp, on branch `revamp` (`master` untouched).
+- **STATUS:** live in free mode: the "survey map" revamp is on `master` and deployed at
+  `https://pathfinder-site-ten.vercel.app`. Contact, booking, email and Git auto-deploy are
+  configured. Paid domain/mailbox work remains.
   Owner feedback 2026-11-11: the site reads as AI-generated in its palette, design, copy and feel;
   it should look like a proper technology solutions site; no figures on the home page; copy
   updated where needed; a small specialised project makes the graphics. Fable plans, Sonnet
   implements.
-- **LAST UPDATED:** 2026-11-13
+- **LAST UPDATED:** 2026-11-30
 - **DIRECTION:** `DESIGN.md` is the design system. In short: the site is drawn as a survey map.
   One WebGL engine (`src/visuals/terrain.ts`) draws a contour landscape and finds routes across
   it; the home hero runs it live, and every other image is a still of it (a "plate"), made by the
@@ -85,10 +87,12 @@
     first deployment to production, so it is public at `https://pathfinder-site-ten.vercel.app`.
     `/`, `/pricing`, `/contact` and `/company/careers` return 200 and an unknown path 404; the
     pricing page carries the Enterprise card. The CLI added `.vercel` to `.gitignore`.
-- **NEXT:** nothing is dispatched and no agent is running. The owner decides whether the public
-  `vercel.app` address stays up (to take it down: `npx vercel@latest remove
-  dpl_GAtg85zSFk9vMaMHWcX5i8MQUvi4 --yes`). Later deploys from this folder are previews unless
-  `--prod` is passed. No custom domain is attached. `master` is untouched.
+- **NEXT:** the free launch is complete. Remaining work: confirm the Gmail spelling and inbox
+  delivery, confirm the first push-to-deploy on `master`, and wait for the owner's paid
+  domain/mailbox decision. Then attach the custom domain, update `PUBLIC_SITE_URL` and
+  `PUBLIC_CONTACT_EMAIL`, redeploy, and replace the Gmail address in the signature and sales
+  email. Optional: Neon + Resend lead storage. The public `vercel.app` address stays up until a
+  custom domain replaces it.
 - **2026-11-28 — free work while payments wait:** the owner deferred paid work. Canonical tags,
   the sitemap and `robots.txt` now use `https://pathfinder-site-ten.vercel.app` by default and
   follow `PUBLIC_SITE_URL`; the dead `mailto:` links are gone; the contact form is Web3Forms-ready
@@ -98,6 +102,21 @@
   default branch. Vercel's Git connection is blocked on a one-time GitHub login connection. Still
   needed before the contact/booking changes go live: a working email address, a Web3Forms access
   key, a Cal.com link, and the Vercel env vars. See `TODO-SITE-FIXES.md`.
+- **2026-11-30 — free launch live:** the four public env vars are set for Production and Preview:
+  `PUBLIC_SITE_URL=https://pathfinder-site-ten.vercel.app`,
+  `PUBLIC_CONTACT_EMAIL=pathfindertechnilogies01@gmail.com`,
+  `PUBLIC_BOOKING_URL=https://cal.com/pathfinder-technologies-lixgqx/30min`, and the Web3Forms
+  access key. Production deployment `dpl_6CHFmnckAPNJ9wnXcz3vHJLJPkWx` is live. The contact page
+  carries the Web3Forms action/key, the Cal.com button and the Gmail `mailto:`; a real browser test
+  returned `200 application/json` and the success message. The Cal.com page returns 200 and shows
+  weekday availability. All 42 sitemap pages return 200 with the email and booking link; there is no
+  `pathfinder-technologies.io`, old Calendly link or `mailto:null` left. Vercel's GitHub login is
+  connected to `bwerinofa-tatenda`, while the original repo was under `tatenda-dev`; the project now
+  uses a new private repo at `https://github.com/bwerinofa-tatenda/pathfinder-site` with `revamp` and
+  `master`, `master` as default and production branch, and Vercel connected. The first
+  push-to-deploy test is in progress. The email signature and sales email now use the Gmail address
+  and live URL. Still to confirm: the Gmail spelling "technilogies" and whether the test lead reached
+  the inbox; the paid domain/mailbox phase remains. See `TODO-SITE-FIXES.md`.
 - **RUNNING OUTSIDE THE TREE:** the dev server the implementers use, on `http://127.0.0.1:8760`
   (`npx astro dev --port 8760 --host 127.0.0.1`); the studio server on `http://127.0.0.1:8750`
   (`npm run studio`); the old build's preview on `http://127.0.0.1:8742`. All three are this
@@ -165,8 +184,9 @@
     5. The owner said the list of site changes is not complete.
   - Paused at the owner's request (2026-11-12): a plan for a new service, automated lead
     generation. Nothing was written for it yet.
-  - Email, domain, company registration number, VAT number, physical address, Information
-    Officer name, booking URL: owner to supply. They are placeholders in `src/config.ts`.
+  - Domain, company registration number, VAT number, physical address, Information Officer name:
+    owner to supply. The public email (Gmail) and booking URL are supplied and set in Vercel; the
+    domain is still unregistered. Company details remain placeholders in `src/config.ts`.
   - Policy assumptions to confirm: clients own the builds, vendors bill subscriptions directly,
     prices exclude VAT, remote anywhere in SA, assessment takes about a week, ongoing work is a
     monthly bank of hours with no minimum term, 24-hour email reply, NDA available on request.
